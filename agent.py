@@ -663,7 +663,9 @@ def video_yasa(q, cfg):
         if ambient:
             af = "lowpass=f=3500,aecho=0.8:0.85:700|1100:0.4|0.3," + af
         cmd += ["-map", f"{ai}:a", "-af", af, "-ac", "2"]
-    cmd += ["-t", d, "-c:v", "libx264", "-preset", "veryfast", "-crf", "23"]
+    # Bitreyt chegarasi: detalli fon (4K dengiz, quyosh) faylni juda katta qilib, GitHub vaqtincha
+    # havolasi "file is too large" (422) berardi. 6 Mbit/s — Instagram uchun yetarli, 60 s ham ~45 MB.
+    cmd += ["-t", d, "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "6M", "-bufsize", "12M"]
     if music or ambient:
         cmd += ["-c:a", "aac", "-b:a", "128k"]
     cmd += ["-movflags", "+faststart", str(out)]
