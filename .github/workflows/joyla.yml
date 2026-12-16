@@ -33,7 +33,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: Instagram tokenini tekshirish
+        id: tok
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://graph.instagram.com/me?fields=id&access_token=$IG_ACCESS_TOKEN")
+          if [ "$code" = "200" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Instagram tokeni ishlamayapti (HTTP $code). Joylash o'tkazib yuborildi — IG_ACCESS_TOKEN secret'ini yangilang."
+          fi
       - name: Agentni ishga tushirish
+        if: ${{ steps.tok.outputs.ok == 'true' }}
         run: python agent.py ${{ (github.event_name == 'workflow_dispatch' && inputs.faqat_test) && '--test' || '--now' }}
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -43,7 +54,7 @@ jobs:
           VIDEO_REPO: ${{ secrets.VIDEO_REPO }}
           VIDEO_REPO_TOKEN: ${{ secrets.VIDEO_REPO_TOKEN }}
       - name: Izohlarga javob yozish (faollik agenti)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.faqat_test) }}
+        if: ${{ steps.tok.outputs.ok == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.faqat_test) }}
         continue-on-error: true
         run: python faollik.py
         env:
