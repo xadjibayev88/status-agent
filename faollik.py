@@ -26,23 +26,32 @@ BASE = Path(__file__).resolve().parent
 
 # ---- Javoblar (xohlasangiz config.json ga "izoh_javoblari": [...] qo'shib almashtiring) ----
 UMUMIY = [
-    "Rahmat! ❤️ Har kuni yangi statuslar bor, kuzatib boring ✨",
-    "Sizga yoqqanidan xursandmiz 🙏 Yaqinlaringizga ham yuboring 💌",
-    "Katta rahmat! 🤍 Qaysi mavzuda status ko'proq bo'lsin?",
-    "Rahmat, fikringiz biz uchun muhim 🌿",
-    "❤️🙏 Obuna bo'lib qoling, ertaga yana zo'r status bo'ladi!",
-    "Juda to'g'ri aytdingiz 👌 Rahmat!",
-    "Rahmat! Saqlab qo'ying, kerak bo'lib qoladi 🔖",
+    "Rahmat, shu gapingiz kunimizni yorutdi ❤️", "Sizga yoqqanidan xursandmiz 🙏", "Qaysi mavzuda status ko'proq bo'lsin?",
+    "Fikringiz uchun rahmat 🌿", "Juda to'g'ri aytdingiz 👌", "Saqlab qo'ying, bir kuni kerak bo'lib qoladi 🔖",
+    "Shu so'zlar sizga ham tegibdi-da 🤍", "Yaqin odamingizga ham yuboring 💌", "Ba'zan bitta gap yetarli bo'ladi", "Siz ham shunday o'ylaysizmi?",
+    "Yozganingiz uchun minnatdormiz", "Hayotda shunaqasi ko'p uchraydi…", "Bu haqda o'zingiz nima degan bo'lardingiz?", "Izohingizni o'qib jilmaydik 😊",
+    "Demak, bekorga joylamabmiz ✨", "Dilingizdagini topgan bo'lsak, xursandmiz", "Buni kimga atab yuborardingiz?", "Mana shunaqa izohlar kuch beradi 💪",
+    "Ko'pchilik shu holatdan o'tgan 🍂", "E'tiboringiz uchun rahmat 🌸", "Keyingisi ham dilingizga yaqin bo'lsin", "Shu fikrda biz ham qolamiz 🤝",
+    "Eng yoqqan qatoringiz qaysi bo'ldi?", "Bir daqiqa to'xtab o'ylashga arziydi 🌙",
 ]
-QISQA = ["❤️🙏", "🤍✨", "🙏🌿", "Rahmat! ❤️", "🫶"]
+QISQA = ["❤️🙏", "🤍✨", "🙏🌿", "Rahmat! ❤️", "🫶", "😊🌸", "💫", "🤝", "Bizdan ham 🤍", "🌙✨", "☺️", "🍃"]
 SAVOL = [
-    "Yaxshi savol! 🙏 Direktga yozing, albatta javob beramiz 💬",
-    "Rahmat savolingiz uchun! Keyingi statuslarda bu haqida ham bo'ladi ✨",
+    "Yaxshi savol, direktga yozing, javob beramiz 💬", "Buni direktda batafsilroq gaplashaylik 🙏", "Savolingizni ko'rdik, direktga yozib yuboring",
+    "Qisqa aytib bo'lmaydi, direktda kutamiz 💌", "O'rinli savol. Direktga yozsangiz, javob beramiz",
 ]
 MUSIQA = [
-    "Musiqa nomini direktga yozib yuboramiz 🎵 Rahmat!",
-    "Bu musiqa bizga ham juda yoqadi 🎶 Rahmat!",
+    "Musiqa nomini direktda so'rang, yozib yuboramiz 🎵", "Bu kuy bizga ham juda yoqadi 🎶", "Qo'shiq uchun direktga yozing 🎧",
+    "Musiqasini sezganingizdan xursandmiz 🎼",
 ]
+
+
+def har_xil(variantlar, yaqinda):
+    """Yaqinda yozilgan javoblarda eng kam uchragan variantlardan birini tanlaydi (takror bo'lmasin)."""
+    soni = {v: yaqinda.count(v) for v in variantlar}
+    eng_kam = min(soni.values())
+    tanlov = random.choice([v for v in variantlar if soni[v] == eng_kam])
+    yaqinda.append(tanlov)
+    return tanlov
 
 
 def log(msg):
@@ -61,17 +70,18 @@ def load_cfg():
     return cfg
 
 
-def javob_tanla(text, cfg):
+def javob_tanla(text, cfg, yaqinda=None):
+    yaqinda = [] if yaqinda is None else yaqinda
     t = (text or "").lower().strip()
     if cfg.get("izoh_javoblari"):
-        return random.choice(cfg["izoh_javoblari"])
+        return har_xil(cfg["izoh_javoblari"], yaqinda)
     if any(w in t for w in ("musiqa", "music", "qo'shiq", "qoshiq", "песня", "музыка", "song")):
-        return random.choice(MUSIQA)
+        return har_xil(MUSIQA, yaqinda)
     if "?" in t:
-        return random.choice(SAVOL)
+        return har_xil(SAVOL, yaqinda)
     if len(re.sub(r"[\W_]+", "", t)) <= 3:  # faqat emoji yoki juda qisqa izoh
-        return random.choice(QISQA)
-    return random.choice(UMUMIY)
+        return har_xil(QISQA, yaqinda)
+    return har_xil(UMUMIY, yaqinda)
 
 
 def main():
@@ -100,11 +110,12 @@ def main():
         return
 
     yozildi = jami = oldin = 0
+    yaqinda = []  # shu ishda yozilgan va postlarda oldin yozilgan javoblarimiz
     postlar = media.get("data", [])
     log(f"Akkaunt: @{mening}, tekshiriladigan Reels: {len(postlar)} ta")
     for m in postlar:
         r = requests.get(f"{api}/{m['id']}/comments", headers=hdr, timeout=30,
-                         params={"fields": "id,text,username,replies{username}", "limit": 50}).json()
+                         params={"fields": "id,text,username,replies{username,text}", "limit": 50}).json()
         if "error" in r:
             msg = r["error"].get("message", "")
             log(f"Izohlarni o'qib bo'lmadi: {msg}")
@@ -117,6 +128,8 @@ def main():
         izohlar = r.get("data", [])
         if izohlar:
             log(f"  Post {m['id']}: {len(izohlar)} ta izoh")
+        yaqinda += [x.get("text", "") for c in izohlar for x in (c.get("replies") or {}).get("data", [])
+                    if (x.get("username") or "").lower() == mening]
         for c in izohlar:
             if (c.get("username") or "").lower() == mening:
                 continue
@@ -125,7 +138,7 @@ def main():
             if any((x.get("username") or "").lower() == mening for x in javoblar):
                 oldin += 1
                 continue
-            matn = javob_tanla(c.get("text"), cfg)
+            matn = javob_tanla(c.get("text"), cfg, yaqinda)
             p = requests.post(f"{api}/{c['id']}/replies", headers=hdr,
                               data={"message": matn}, timeout=30)
             if p.ok:
