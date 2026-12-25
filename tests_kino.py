@@ -1,6 +1,8 @@
 """Kino tanlovi va token tekshiruvi sinovi:  python -m unittest tests_kino  (internet va brauzer kerak emas)."""
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import agent
@@ -25,6 +27,24 @@ class Tanlov(unittest.TestCase):
 
     def test_hamma_qoshiq_tahlil_qilingan(self):
         self.assertEqual({p.name for p in k.BASE.glob("*.mp3")} - set(TAHLIL), set())
+
+    def test_bolaklar_kadrma_kadr_ulanadi(self):
+        for dav in (9.08, 14.93, 16.6, 33.97, 2.0):
+            for n in (1, 6):
+                o = [k.oraliq(dav, i, n) for i in range(n)]
+                self.assertEqual(o[0][0], 0)
+                self.assertEqual(round(o[-1][1] * k.FPS), round(dav * k.FPS))
+                self.assertTrue(all(abs(a[1] - b[0]) < 1e-9 for a, b in zip(o, o[1:])))
+
+    def test_boshqa_topshiriq_bolagi_ulanmaydi(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "bolak_00.mp4").write_bytes(b"x")
+            (p / "ish.json").write_text(json.dumps({"ish": {"a": 1}, "dav": 5, "jami": 1}))
+            self.assertEqual(len(k.tayyor_bolaklar({"a": 1}, 5, p)), 1)
+            self.assertIsNone(k.tayyor_bolaklar({"a": 2}, 5, p))
+            (p / "bolak_00.mp4").unlink()
+            self.assertIsNone(k.tayyor_bolaklar({"a": 1}, 5, p))
 
     def test_notogri_korinish(self):
         with mock.patch.dict("os.environ", {"KINO_OLAM": "yoq:rang"}), self.assertRaises(ValueError):

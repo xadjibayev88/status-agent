@@ -5,7 +5,7 @@ Egasi o'zbekcha yozadi; javoblar o'zbekcha (lotin). Bu repo **@h6yotiy** Instagr
 - `agent.py` — video yasash va joylash; `matnlar.json` — iqtiboslar navbati (har biri muallifi tasdiqlangan bo'lishi shart, `iqtibos-muharriri` agenti to'ldiradi).
 - **Video usuli — «Kino» (egasi 2026-12-25: qo'shiqlar tayyor, videolar boshqacha usulda)**: `kino_yasa.py` → `kino/render.mjs` (Three.js, brauzerda). 5 dunyo, 20 rang: `suv`, `nur`, `qogoz`, `deraza`, `qum` (`kino/olam/`); ketma-ket ikki video bir xil dunyoda bo'lmaydi. So'zlar qo'shiq zarbiga tushadi (`musiqa.json`; yangi qo'shiqdan keyin `pip install librosa && python musiqa_tahlil.py`). Yiqilsa eski usul (`video_yasa`) zaxirada; ataylab eski usul: `USUL=eski`.
 - Yangi dunyo qo'shish: `kino/olam/<nom>.js` (`qur(ish)` → `{D, J, kadr(t)}`, hamma narsa faqat `t` dan), nomini `kino_yasa.OLAMLAR` ga yozish. Tekshirish kadrlari: `node kino/render.mjs ish.json x.mp4 --rasm 1,5,9`. Qo'lyozma shriftda ’ belgisi faqat `yozma.js` dagi `qalam()` orqali.
-- Token: `python agent.py --tekshir` — o'lik bo'lsa workflow video yasamaydi (kuniga bitta qizil belgi). Sinov: `python -m unittest tests_kino`; Actions → «Status joylash» → `faqat_test`, `korinish`, `soniya`.
+- Token: `python agent.py --tekshir` — o'lik bo'lsa workflow video yasamaydi va bitta issue ochadi (tiklansa o'zi yopadi). Sinov: `python -m unittest tests_kino`; Actions → «Status joylash» → `faqat_test`, `korinish`, `soniya`.
 - `musicN.mp3` + `musicN.srt` — musiqa va uning subtitri juft turadi.
 - Workflow'lar: `joyla.yml` (jadval bo'yicha joylash), `qolda.yml` (qo'lda), `subtitr.yml`.
 

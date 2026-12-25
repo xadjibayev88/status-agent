@@ -27,7 +27,7 @@ vec3 osmon(vec3 d,float aks){
 
 export async function qur(ish) {
   const P = RANG[ish.rang] || RANG.oydin, r = rng(ish.urug || 7), oyD = new THREE.Vector3((r() < 0.5 ? -1 : 1) * lerp(0.05, 0.15, r()), 0.375, -1).normalize(), KES = { value: 0 };
-  const K = new Kino({ blur: ish.blur || 3, fps: ish.fps, bloom: 0.42, chegara: 0.95, vinyet: 0.42, don: 0.03, ekspozitsiya: 1.05 });
+  const K = new Kino({ blur: ish.blur || 2, fps: ish.fps, bloom: 0.42, chegara: 0.95, vinyet: 0.42, don: 0.03, ekspozitsiya: 1.05 });
   const font = await shrift(ish.shrift || '/kino/shrift/Playfair-800.ttf');
   const M = matn3d(font, ish.matn, { bw: 3.95, bh: ish.muallif ? 3.05 : 3.4, lh: 1.17, depth: 0.2, bevel: 0.022, maxSize: 0.92 });
   const J = reja(ish, M.sozlar.length, { boshi: 0.12 }), ku = kuch(ish), za = zarb(ish);

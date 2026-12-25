@@ -27,45 +27,115 @@ on:
         type: string
         default: ""
 
+permissions:
+  contents: read
+  issues: write
+
 concurrency:
   group: joyla
   cancel-in-progress: false
 
+env:
+  BOLAKLAR: 6   # video nechta mashinada parallel chiziladi (chiz → matrix bilan bir xil bo'lsin)
+
 jobs:
-  joyla:
+  tayyor:
+    name: Tekshiruv
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 5
+    outputs:
+      token: ${{ steps.tekshir.outputs.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            fonts
+          sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r requirements.txt
+      - run: pip install -q -r requirements.txt
       - name: Instagram tokenini tekshirish
         id: tekshir
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.faqat_test) }}
         run: python agent.py --tekshir
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      - name: Token haqida bitta eslatma (issue)
+        if: ${{ always() && github.event_name == 'schedule' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HOLAT: ${{ steps.tekshir.outputs.token }}
+          SARLAVHA: "Instagram tokeni eskirgan: @h6yotiy videolari chiqmayapti"
+        run: |
+          n=$(gh issue list --state open --search "\"$SARLAVHA\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$HOLAT" = "olik" ] && [ -z "$n" ]; then gh issue create --title "$SARLAVHA" --body-file .github/eslatma/ig.md
+          elif [ "$HOLAT" = "ok" ] && [ -n "$n" ]; then gh issue close "$n" --comment "Token yana ishlayapti, videolar chiqmoqda."; fi
+
+  chiz:
+    name: Chizish
+    needs: tayyor
+    if: needs.tayyor.outputs.token != 'olik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        bolak: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
       - uses: actions/setup-node@v4
-        if: steps.tekshir.outputs.token != 'olik'
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: kino/package-lock.json
       - uses: actions/cache@v4
-        if: steps.tekshir.outputs.token != 'olik'
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ hashFiles('kino/package-lock.json') }}
       - name: Kino dvigateli (Three.js + brauzer)
-        if: steps.tekshir.outputs.token != 'olik'
-        # o'rnatilmasa ham ish to'xtamaydi: agent eski usulda video yasaydi
-        continue-on-error: true
         working-directory: kino
         run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Bo'lakni chizish
+        run: python kino_yasa.py --bolak ${{ matrix.bolak }} --jami "$BOLAKLAR" || python kino_yasa.py --bolak ${{ matrix.bolak }} --jami "$BOLAKLAR"
+        env:
+          KINO_OLAM: ${{ inputs.korinish }}
+          KINO_SONIYA: ${{ inputs.faqat_test && inputs.soniya || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bolak-${{ matrix.bolak }}
+          path: chiqish/bolaklar/
+          retention-days: 1
+
+  joyla:
+    name: Yig'ish va joylash
+    needs: [tayyor, chiz]
+    # bo'lak chizilmay qolsa ham kun bo'sh o'tmaydi: agent eski usulda video yasaydi
+    if: ${{ always() && needs.tayyor.result == 'success' && needs.tayyor.outputs.token != 'olik' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: bolak-*
+          path: chiqish/bolaklar
+          merge-multiple: true
       - name: Agentni ishga tushirish
-        if: steps.tekshir.outputs.token != 'olik'
         run: python agent.py ${{ (github.event_name == 'workflow_dispatch' && inputs.faqat_test) && '--test' || '--now' }}
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -77,7 +147,7 @@ jobs:
           KINO_OLAM: ${{ inputs.korinish }}
           KINO_SONIYA: ${{ inputs.faqat_test && inputs.soniya || '' }}
       - name: Izohlarga javob yozish (faollik agenti)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.faqat_test) && steps.tekshir.outputs.token != 'olik' }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.faqat_test) }}
         continue-on-error: true
         run: python faollik.py
         env:

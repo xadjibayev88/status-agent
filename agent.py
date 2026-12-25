@@ -17,7 +17,7 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageStat
@@ -757,10 +757,8 @@ def tekshir(cfg):
         return 0
     yol = ("Instagram tokeni ishlamayapti — parol almashganda o'chadi. Yangilash: developers.facebook.com → ilova → Instagram → "
            "API setup → Generate token, keyin shu repo → Settings → Secrets and variables → Actions → IG_ACCESS_TOKEN.")
-    # Kuniga 9 ta emas, bitta qizil belgi: ertalabki ishga tushishda yiqiladi, qolganlarida ogohlantirish xolos.
-    birinchi = datetime.now(timezone.utc).hour < 5 or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-    print(f"::{'error' if birinchi else 'warning'} title=Instagram tokeni eskirgan::{yol} ({izoh})", flush=True)
-    return 1 if birinchi else 0
+    print(f"::error title=Instagram tokeni eskirgan::{yol} ({izoh})", flush=True)
+    return 0   # ish yiqilmaydi: egasiga bitta eslatma (issue) workflow'ning o'zidan ochiladi
 
 
 # ---- Cloudinary: Instagram video_url ni oladi, shuning uchun vaqtincha ochiq havola kerak ----
