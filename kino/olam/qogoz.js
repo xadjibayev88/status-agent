@@ -2,10 +2,10 @@
 import { THREE, Kino, W, H, clamp, lerp, seg, ss, eo, prujina, rng, joyla, reja, kuch, zarb, okina, GLSL_SHOVQIN } from '../lib/kino.js';
 
 const RANG = {
-  samarqand: { q: ['#e9b45a', '#3fa7c4', '#256fb0', '#1c4a92', '#142c6b'], os: ['#070d2c', '#1b3f86'], oy: '#ffe9b0', sh: ['#1a3a7c', '#0f2459', '#081438'], ch: '#ffc766', harf: '#fff6e2', parcha: '#ffffff', tur: 'qor' },
-  anor: { q: ['#f3b08a', '#e2655a', '#bf2f42', '#8c1734', '#5b0d28'], os: ['#1c0312', '#5a1230'], oy: '#ffd9a6', sh: ['#6d1836', '#430c26', '#1f0413'], ch: '#ffb45a', harf: '#fff1e4', parcha: '#ffc2a8', tur: 'barg' },
-  chinor: { q: ['#f4c673', '#e0913a', '#b7601f', '#7f3b16', '#4d210f'], os: ['#160a08', '#5a2a16'], oy: '#ffe2a0', sh: ['#6b3318', '#3e1b0e', '#1a0a06'], ch: '#ffd070', harf: '#fff4df', parcha: '#f0a23c', tur: 'barg' },
-  bahor: { q: ['#fbd3dc', '#f093ab', '#5fae9a', '#2f7d80', '#1b5264'], os: ['#0a2036', '#256277'], oy: '#fff0d6', sh: ['#1f5a6b', '#123c4f', '#081f2f'], ch: '#ffd58c', harf: '#fffaf4', parcha: '#ffd3e0', tur: 'gul' },
+  samarqand: { q: ['#e9b45a', '#3fa7c4', '#256fb0', '#1c4a92', '#142c6b'], os: ['#0d1a4a', '#3a6bb8'], oy: '#ffe9b0', sh: ['#3f6cb4', '#23488f', '#122a5e'], ch: '#ffc766', harf: '#fff6e2', parcha: '#ffffff', tur: 'qor' },
+  anor: { q: ['#f3b08a', '#e2655a', '#bf2f42', '#8c1734', '#5b0d28'], os: ['#3a0a24', '#a03a50'], oy: '#ffd9a6', sh: ['#a83e55', '#702038', '#3f0f22'], ch: '#ffb45a', harf: '#fff1e4', parcha: '#ffc2a8', tur: 'barg' },
+  chinor: { q: ['#f4c673', '#e0913a', '#b7601f', '#7f3b16', '#4d210f'], os: ['#331611', '#a2562c'], oy: '#ffe2a0', sh: ['#a65a2e', '#6e351b', '#391a0d'], ch: '#ffd070', harf: '#fff4df', parcha: '#f0a23c', tur: 'barg' },
+  bahor: { q: ['#fbd3dc', '#f093ab', '#5fae9a', '#2f7d80', '#1b5264'], os: ['#12385a', '#4a95a6'], oy: '#fff0d6', sh: ['#4c93a0', '#2a6677', '#14394c'], ch: '#ffd58c', harf: '#fffaf4', parcha: '#ffd3e0', tur: 'gul' },
 };
 export const ranglar = Object.keys(RANG);
 const kol = (h) => { const c = new THREE.Color(h); return new THREE.Vector3(c.r, c.g, c.b); };
@@ -25,8 +25,8 @@ function shahar(r) { // 3 qatlam: qizil = shakl, yashil = derazadagi chiroq
 
 export async function qur(ish) {
   const P = RANG[ish.rang] || RANG.samarqand, r = rng(ish.urug || 5), D = ish.uzunlik, NQ = 5, ff = new FontFace('Qog', `url(${ish.shrift || '/kino/shrift/Playfair-800.ttf'})`); document.fonts.add(await ff.load());
-  const K = new Kino({ blur: 1, fps: ish.fps, bloom: 0.34, chegara: 0.9, vinyet: 0.34, don: 0.022, ekspozitsiya: 1.06, toyinganlik: 1.1 });
-  const [cv, g] = kanvas(); g.font = '100px Qog'; const len = (s) => g.measureText(s).width / 100, J0 = joyla(okina(ish.matn), len, 800, ish.muallif ? 640 : 720, 1.12, 168, 6), sz = J0.size, y0 = 760 - (J0.n * 1.12 * sz) / 2 + sz * 0.84, soz = [];
+  const K = new Kino({ blur: 1, fps: ish.fps, bloom: 0.26, chegara: 0.95, vinyet: 0.26, don: 0.02, ekspozitsiya: 1.12, toyinganlik: 0.86 });
+  const [cv, g] = kanvas(); g.font = '100px Qog'; const len = (s) => g.measureText(s).width / 100, J0 = joyla(okina(ish.matn), len, 800, ish.muallif ? 590 : 680, 1.12, 168, 6), sz = J0.size, y0 = 775 - (J0.n * 1.12 * sz) / 2 + sz * 0.84, soz = [];
   J0.qator.forEach(([a, b], k) => { const ln = J0.words.slice(a, b), full = len(ln.join(' ')) * sz; let x = W / 2 - full / 2; ln.forEach((w) => { const e = len(w) * sz; soz.push({ w, x, y: y0 + k * 1.12 * sz, e, f: sz }); x += e + len(' ') * sz; }); });
   const J = reja(ish, soz.length, { boshi: 0.25 }); soz.forEach((s, i) => { s.t = J.T[i]; }); if (ish.muallif) { const w = '— ' + okina(ish.muallif), f = Math.min(54, 560 / len(w)); soz.push({ w, x: W / 2 - len(w) * f / 2, y: y0 + (J0.n - 1) * 1.12 * sz + f * 1.9, e: len(w) * f, f, t: J.muallif }); }
   const ku = kuch(ish), za = zarb(ish), mt = tex(cv), sh = shahar(r), PN = 40, bit = Array.from({ length: PN }, () => ({ x: r() * W, y: r() * H, s: lerp(9, 30, r() * r()), v: lerp(50, 150, r()), a: r() * 7, w: lerp(-1.6, 1.6, r()), k: r() }));
@@ -39,16 +39,16 @@ export async function qur(ish) {
     float soya(sampler2D s,vec2 q,float k){return textureLod(s,q-S*k,2.2+k).r;}
     void main(){vec2 p=vec2((v.x-.5),(v.y-.585)/.5625);float tek=qog(vec2(v.x,v.y/.5625));vec3 c;float s=1.;
       // eng ichkari: osmon va oy
-      vec2 c0=v+cm*.25;vec2 om=vec2(c0.x-ox,(c0.y-.795)/.5625);float dl=length(om);c=mix(o2,o1,smoothstep(-.25,.62,p.y))*(.95+.08*tek);
-      for(int i=4;i>0;i--){float R=.075+float(i)*.062;float d=dl-R*(1.+.02*ee);c=mix(c,mix(c,oy,.13),smoothstep(.0012,-.0012,d));c*=1.-.16*smoothstep(.016,.0,d)*step(0.,d);}
-      c=mix(c,oy*1.45*(.92+.1*tek),smoothstep(.0012,-.0012,dl-.075));c+=oy*.12*exp(-dl*5.)*(1.+.3*ee);
+      vec2 c0=v+cm*.25;vec2 om=vec2(c0.x-ox,(c0.y-.862)/.5625);float dl=length(om);c=mix(o2,o1,smoothstep(-.25,.62,p.y))*(.95+.08*tek);
+      for(int i=4;i>0;i--){float R=.062+float(i)*.040;float d=dl-R*(1.+.02*ee);c=mix(c,mix(c,oy,.13),smoothstep(.0012,-.0012,d));c*=1.-.16*smoothstep(.016,.0,d)*step(0.,d);}
+      c=mix(c,oy*1.12*(.92+.1*tek),smoothstep(.0012,-.0012,dl-.062));c+=oy*.07*exp(-dl*6.)*(1.+.3*ee);
       // yulduzlar
       vec2 g=p*26.+cm*4.;vec2 gi=floor(g);float h=hs(gi);if(h>.86&&p.y>-.05){vec2 o=(vec2(hs(gi+3.),hs(gi+9.))-.5)*.6;float tw=.55+.45*sin(tt*(1.+h*2.)+h*60.);c+=oy*smoothstep(.07*(h-.8)*5.,.0,length(fract(g)-.5-o))*tw*1.2*smoothstep(.1,.2,dl);}
       // shahar qatlamlari
       vec2 q0=v+cm*.4,q1=v+cm*.75,q2=v+cm*1.15;vec4 A=texture(a0,q0),B=texture(a1,q1),C=texture(a2,q2);
       c*=1.-.5*soya(a0,q0,1.)*(1.-A.r);c=mix(c,sc[0]*tek*(1.05-.25*(1.-v.y)),A.r);
-      c*=1.-.55*soya(a1,q1,1.)*(1.-B.r);c=mix(c,sc[1]*tek,B.r);float lk=.8+.2*sin(tt*3.+v.x*40.)*.4+.25*ee;c=mix(c,ch*1.5*lk,B.g*B.r);
-      c+=ch*.10*textureLod(a1,q1,5.5).g;c*=1.-.6*soya(a2,q2,1.4)*(1.-C.r);c=mix(c,sc[2]*tek,C.r);c=mix(c,ch*1.6*lk,C.g*C.r);
+      c*=1.-.55*soya(a1,q1,1.)*(1.-B.r);c=mix(c,sc[1]*tek,B.r);float lk=.8+.2*sin(tt*3.+v.x*40.)*.4+.25*ee;c=mix(c,ch*.92*lk,B.g*B.r);
+      c+=ch*.10*textureLod(a1,q1,5.5).g;c*=1.-.6*soya(a2,q2,1.4)*(1.-C.r);c=mix(c,sc[2]*tek,C.r);c=mix(c,ch*.98*lk,C.g*C.r);
       // qog'oz halqalar: ichkaridan oldinga
       for(int i=${NQ - 1};i>=0;i--){vec2 pp=p+cm*(1.5+.45*float(${NQ - 1}-i));float d=tesh(pp,i);float ds=tesh(pp-vec2(S.x,S.y/.5625)*2.1,i);
         c*=1.-.62*smoothstep(.03,-.012,ds)*step(0.,d);float in_=smoothstep(-.0009,.0009,d);
@@ -63,8 +63,8 @@ export async function qur(ish) {
       chiq=vec4(max(c,0.),1.);}` });
   const chizK = (t) => {
     g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; g.fillStyle = g.strokeStyle = '#0f0'; bit.forEach((b) => parcha(b, t)); g.fillStyle = '#f00'; g.textBaseline = 'alphabetic';
-    for (const s of soz) { const x = t - s.t + 0.06; if (x <= 0) continue; const k = clamp(prujina(x, 2.6, 7.5), 0, 1.12), q = 1 - seg(t, D - 0.9, D - 0.35); if (k * q <= 0.01) continue; g.save(); g.translate(s.x + s.e / 2, s.y); g.transform(1, 0, (1 - k) * 0.5, 1, 0, 0); g.scale(1, k * q); g.font = `${s.f}px Qog`; g.textAlign = 'center'; g.globalCompositeOperation = 'source-over'; g.fillText(s.w, 0, 0); g.restore(); }
+    for (const s of soz) { const x = t - s.t + 0.06; if (x <= 0) continue; const k = clamp(prujina(x, 9, 0.66), 0, 1.12), q = 1 - seg(t, D - 0.9, D - 0.35); if (k * q <= 0.01) continue; g.save(); g.translate(s.x + s.e / 2, s.y); g.transform(1, 0, (1 - k) * 0.5, 1, 0, 0); g.scale(1, k * q); g.font = `${s.f}px Qog`; g.textAlign = 'center'; g.globalCompositeOperation = 'source-over'; g.fillText(s.w, 0, 0); g.restore(); }
     mt.needsUpdate = true;
   };
-  return { D, J, kadr: (t) => { K.f.qora.value = 0; K.kadr(t, (s, target) => { chizK(s); u.tt.value = s; u.zz.value = za(s); u.ee.value = ku(s); const yop = seg(s, D - 0.7, D); for (let i = 0; i < NQ; i++) u.op.value[i] = clamp(prujina(s + 0.32 - i * 0.1, 1.5, 5.2), 0, 1.2) * (1 - ss(clamp(yop * 1.6 - (NQ - 1 - i) * 0.1))) + 0.0001; u.cm.value.set(Math.sin(s * 0.23) * 0.012, Math.cos(s * 0.19) * 0.008); K.pass(mat, target); }); } };
+  return { D, J, kadr: (t) => { K.f.qora.value = 0; K.kadr(t, (s, target) => { chizK(s); u.tt.value = s; u.zz.value = za(s); u.ee.value = ku(s); const yop = seg(s, D - 0.7, D); for (let i = 0; i < NQ; i++) u.op.value[i] = clamp(prujina(s + 0.32 - i * 0.1, 5.2, 0.72), 0, 1.2) * (1 - ss(clamp(yop * 1.6 - (NQ - 1 - i) * 0.1))) + 0.0001; u.cm.value.set(Math.sin(s * 0.23) * 0.012, Math.cos(s * 0.19) * 0.008); K.pass(mat, target); }); } };
 }

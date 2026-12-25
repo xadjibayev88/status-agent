@@ -1,5 +1,6 @@
 // «Deraza»: yomg'irli kecha, terlagan oynaga barmoq bilan yozilgan so'zlar. Harfdan tomchi oqadi, tokchada issiq choy.
 import { THREE, Kino, W, H, clamp, lerp, seg, ss, eo, eio, rng, joyla, reja, kuch, zarb, okina, GLSL_SHOVQIN } from '../lib/kino.js';
+import { qalam } from '../lib/yozma.js';
 
 const RANG = {
   kecha: { fon: ['#050b1c', '#0a1a3a'], tum: '#7f9cc4', ch: ['#ffb15a', '#ff7a3c', '#ffd89a', '#6fb7ff', '#ff4f5e', '#9fe0ff'], k: 1 },
@@ -29,7 +30,7 @@ export async function qur(ish) {
   const K = new Kino({ blur: 1, fps: ish.fps, bloom: 0.42, chegara: 0.8, vinyet: 0.45, don: 0.04, ekspozitsiya: 1.12, abber: 0.0018 });
   // --- yozuv: niqob kanvasi
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { willReadFrequently: false }), FS = 100;
-  g.font = `${FS}px Qolda`; const len = (s) => g.measureText(s).width / FS, matn = okina(ish.matn).replace(/[ʻʼ]/g, '’');
+  g.font = `${FS}px Qolda`; const { len, yoz: sozYoz } = qalam(g, FS), matn = okina(ish.matn), mual = ish.muallif ? '— ' + okina(ish.muallif) : '', mualE = mual ? len(mual) : 0;
   const J0 = joyla(matn, len, 860, ish.muallif ? 780 : 860, 0.98, 250, 7), sz = J0.size, y0 = 780 - (J0.n * 0.98 * sz) / 2 + sz * 0.72, soz = [];
   J0.qator.forEach(([a, b], k) => { const ln = J0.words.slice(a, b), full = len(ln.join(' ')) * sz; let x = W / 2 - full / 2 + (r() - 0.5) * 40; ln.forEach((w, i) => { const e = len(w) * sz; soz.push({ w, x, y: y0 + k * 0.98 * sz + (r() - 0.5) * 12, e, a: (r() - 0.5) * 0.035 }); x += e + len(' ') * sz; }); });
   const J = reja(ish, soz.length, { boshi: 0.1 }), ku = kuch(ish), za = zarb(ish); soz.forEach((s, i) => { s.t = J.T[i]; s.d = clamp(s.w.length * 0.055, 0.2, 0.5); s.oq = Array.from({ length: r() < 0.62 ? 1 : 2 }, () => ({ x: s.x + s.e * lerp(0.12, 0.9, r()), y: s.y - sz * lerp(0, 0.12, r()), L: lerp(90, 330, r() * r()), t: s.t + s.d + lerp(0.3, 1.6, r()), f: r() * 9, v: lerp(1.6, 4, r()) })); });
@@ -37,9 +38,9 @@ export async function qur(ish) {
   const yurakT = J.final - 0.6;
   const yoz = (t) => {
     g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; g.lineJoin = g.lineCap = 'round'; g.font = `${sz}px Qolda`; g.textBaseline = 'alphabetic';
-    for (const s of soz) { const p = eio(seg(t, s.t - 0.05, s.t + s.d)) * 0.999; if (p <= 0) continue; g.save(); if (p < 0.998) { g.beginPath(); const X = s.x - 20 + (s.e + 40) * p; g.moveTo(s.x - 40, 0); g.lineTo(X + 26, 0); g.lineTo(X - 26, H); g.lineTo(s.x - 40, H); g.clip(); } g.translate(s.x, s.y); g.rotate(s.a); g.strokeStyle = g.fillStyle = '#f00'; g.lineWidth = sz * 0.058; g.strokeText(s.w, 0, 0); g.fillText(s.w, 0, 0); g.restore();
+    for (const s of soz) { const p = eio(seg(t, s.t - 0.05, s.t + s.d)) * 0.999; if (p <= 0) continue; g.save(); if (p < 0.998) { g.beginPath(); const X = s.x - 20 + (s.e + 40) * p; g.moveTo(s.x - 40, 0); g.lineTo(X + 26, 0); g.lineTo(X - 26, H); g.lineTo(s.x - 40, H); g.clip(); } g.translate(s.x, s.y); g.rotate(s.a); g.strokeStyle = g.fillStyle = '#f00'; g.lineWidth = sz * 0.058; sozYoz(s.w, sz); g.restore();
       for (const o of s.oq) { const q = eo(seg(t, o.t, o.t + o.v)); if (q <= 0) continue; g.strokeStyle = '#0f0'; g.fillStyle = '#0f0'; g.lineWidth = 9; g.beginPath(); g.moveTo(o.x, o.y); const n = 12; let X = o.x, Y = o.y; for (let i = 1; i <= n; i++) { Y = o.y + o.L * q * i / n; X = o.x + Math.sin(Y * 0.018 + o.f) * 5; g.lineTo(X, Y); } g.stroke(); g.beginPath(); g.ellipse(X, Y, 10, 14, 0, 0, 7); g.fill(); } }
-    if (ish.muallif) { const p = eio(seg(t, J.muallif, J.muallif + 0.7)); if (p > 0) { const s2 = Math.min(92, 700 / len('— ' + ish.muallif)); g.save(); g.font = `${s2}px Qolda`; const e = len('— ' + ish.muallif) * s2, x = W / 2 - e / 2, y = y0 + (J0.n - 1) * 0.98 * sz + s2 * 1.5; g.beginPath(); g.rect(0, 0, x + (e + 30) * p, H); g.clip(); g.strokeStyle = g.fillStyle = '#f00'; g.lineWidth = 6; g.strokeText('— ' + okina(ish.muallif).replace(/[ʻʼ]/g, '’'), x, y); g.fillText('— ' + okina(ish.muallif).replace(/[ʻʼ]/g, '’'), x, y); g.restore(); } }
+    if (ish.muallif) { const p = eio(seg(t, J.muallif, J.muallif + 0.7)); if (p > 0) { const s2 = Math.min(92, 700 / mualE); g.save(); g.font = `${s2}px Qolda`; const e = mualE * s2, x = W / 2 - e / 2, y = y0 + (J0.n - 1) * 0.98 * sz + s2 * 1.5; g.beginPath(); g.rect(0, 0, x + (e + 30) * p, H); g.clip(); g.strokeStyle = g.fillStyle = '#f00'; g.lineWidth = 6; g.translate(x, y); sozYoz(mual, s2); g.restore(); } }
     else { const p = eio(seg(t, yurakT, yurakT + 0.9)); if (p > 0) { const cx = W / 2 + 6, cy = y0 + (J0.n - 1) * 0.98 * sz + 150; g.save(); g.strokeStyle = '#f00'; g.lineWidth = 22; g.beginPath(); const n = 60; for (let i = 0; i <= n * p; i++) { const a = (i / n) * Math.PI * 2 + 0.12, x = cx + 62 * Math.pow(Math.sin(a), 3) * 1.06, y = cy - 4.1 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore(); } }
     mt.needsUpdate = true;
   };

@@ -1,0 +1,10 @@
+{
+  "name": "kino",
+  "private": true,
+  "type": "module",
+  "description": "@h6yotiy video sahnalari: Three.js (WebGL) + Playwright",
+  "dependencies": {
+    "playwright": "1.63.0",
+    "three": "0.170.0"
+  }
+}

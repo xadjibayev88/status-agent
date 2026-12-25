@@ -17,7 +17,7 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageStat
@@ -728,6 +728,41 @@ def token_yangila(cfg, st, force=False):
         log(f"Token yangilashda xato: {e}")
 
 
+def token_holati(cfg):
+    """"ok" | "olik" (Instagram tokenni rad etdi) | "nomalum" (tarmoq xatosi: ishni to'xtatmaymiz)."""
+    import requests
+    if not cfg.get("access_token"):
+        return "olik", "IG_ACCESS_TOKEN qo'yilmagan"
+    try:
+        r = requests.get(f"https://{cfg.get('graph_host', 'graph.instagram.com')}/me",
+                         params={"fields": "username", "access_token": cfg["access_token"]}, timeout=30)
+        if r.ok:
+            return "ok", r.json().get("username", "")
+        e = r.json().get("error", {})
+        if e.get("code") == 190 or e.get("type") == "OAuthException":
+            return "olik", str(e.get("message", ""))[:200]
+        return "nomalum", f"HTTP {r.status_code}"
+    except Exception as e:  # noqa: BLE001
+        return "nomalum", type(e).__name__
+
+
+def tekshir(cfg):
+    """Video yasashdan oldin: token o'lik bo'lsa 10 daqiqalik render bekorga ketmasin, xabar bitta va aniq bo'lsin."""
+    holat, izoh = token_holati(cfg)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"token={holat}\n")
+    if holat != "olik":
+        log(f"Instagram token: {holat} ({izoh})")
+        return 0
+    yol = ("Instagram tokeni ishlamayapti — parol almashganda o'chadi. Yangilash: developers.facebook.com → ilova → Instagram → "
+           "API setup → Generate token, keyin shu repo → Settings → Secrets and variables → Actions → IG_ACCESS_TOKEN.")
+    # Kuniga 9 ta emas, bitta qizil belgi: ertalabki ishga tushishda yiqiladi, qolganlarida ogohlantirish xolos.
+    birinchi = datetime.now(timezone.utc).hour < 5 or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    print(f"::{'error' if birinchi else 'warning'} title=Instagram tokeni eskirgan::{yol} ({izoh})", flush=True)
+    return 1 if birinchi else 0
+
+
 # ---- Cloudinary: Instagram video_url ni oladi, shuning uchun vaqtincha ochiq havola kerak ----
 def cloud_parse(cfg):
     url = (cfg.get("cloudinary_url") or "").strip().strip("\"'")
@@ -928,6 +963,13 @@ def bitta_status(cfg, st, joylash):
     STIL_NOMI = stillar.tanla(st["stillar"], forced, os.environ.get("GITHUB_RUN_NUMBER"))
     premium_on = os.environ.get("PREMIUM", "0") == "1"   # 2026-11-18: egasi talabi bilan eski uslub (stillar + fon video + musiqa) standart. Premium: PREMIUM=1
     video = None
+    # 2026-12-25 (egasi: «qo'shiqlar tayyor, videolar boshqacha usulda»): standart — «Kino» dunyolari. Eski usul: USUL=eski
+    if not premium_on and os.environ.get("USUL", "kino") == "kino":
+        try:
+            import kino_yasa
+            video, MUQOVA_S = kino_yasa.yasa(q, cfg, log=log)
+        except Exception as e:  # noqa: BLE001 — kun bo'sh o'tmasin, eski usul zaxirada
+            log(f"⚠️ Kino video yasalmadi ({type(e).__name__}: {e}), eski uslubga o'tamiz")
     if premium_on:
         try:
             import premium
@@ -983,11 +1025,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true", help="video yasaydi, joylamaydi")
     ap.add_argument("--now", action="store_true", help="hoziroq bitta joylaydi")
+    ap.add_argument("--tekshir", action="store_true", help="faqat Instagram tokenini tekshiradi")
     ap.add_argument("--fayl", help="tayyor videoni joylash (qolda/...mp4), o'zi yasamaydi")
     ap.add_argument("--matn", help="tayyor video uchun tavsif fayli (.txt)")
     ap.add_argument("--muqova", type=float, default=2.0, help="muqova kadri, soniyada")
     a = ap.parse_args()
 
+    if a.tekshir:
+        sys.exit(tekshir(load_cfg()))
     if a.fayl:  # egasi yuborgan tayyor video: faqat joylaymiz
         global MUQOVA_S
         cfg = load_cfg()

@@ -8,7 +8,7 @@ let chromium; for (const b of [path.join(NM, 'x.js'), import.meta.url, '/']) { t
 chromium ??= createRequire('/opt/node22/lib/x.js')('playwright').chromium;
 const ish = JSON.parse(fs.readFileSync(A[0], 'utf8')), chiq = path.resolve(A[1]), fps = +opt('fps', ish.fps || 30); ish.fps = fps;
 const MT = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.bin': 'application/octet-stream' };
-const QOSH = path.resolve(path.dirname(A[0]));
+const QOSH = path.resolve(path.dirname(A[0])), FF = process.env.FFMPEG || 'ffmpeg';
 const srv = http.createServer((q, s) => {
   const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/ish.json') { s.writeHead(200, { 'content-type': 'application/json' }); return s.end(JSON.stringify(ish)); }
   const [asos, qolgan] = u.startsWith('/node_modules/') ? [NM, u.slice(14)] : u.startsWith('/kino/') ? [KINO, u.slice(6)] : u.startsWith('/ish/') ? [QOSH, u.slice(5)] : [ROOT, u.slice(1)];
@@ -31,12 +31,12 @@ if (opt('rasm')) {
 }
 const N = Math.round(((+opt('gacha', ish.uzunlik)) - (+opt('dan', 0))) * fps), F0 = Math.round(+opt('dan', 0) * fps), IS = Math.min(+opt('ishchi', Math.max(1, Math.floor(os.cpus().length / 2))), N), per = Math.ceil(N / IS), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'kino-'));
 await Promise.all(Array.from({ length: IS }, async (_, w) => {
-  const a = w * per, z = Math.min(N, a + per); if (a >= z) return; const { b, p, xato } = await sahifa();
-  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', path.join(TMP, `b${w}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const a = w * per, z = Math.min(N, a + per); if (a >= z) return; const { b, p, xato } = await sahifa(); if (!w) fs.writeFileSync(chiq + '.json', JSON.stringify(await p.evaluate('window.REJA')));
+  const ff = spawn(FF, ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'fast', '-crf', '14', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', path.join(TMP, `b${w}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
   const tugadi = new Promise((r, x) => { ff.on('close', (c) => (c ? x(new Error('ffmpeg ' + c)) : r())); ff.on('error', x); });
   for (let f = a; f < z; f++) { await p.evaluate((t) => window.render(t), (F0 + f) / fps); if (!ff.stdin.write(await p.screenshot({ type: 'jpeg', quality: 95 }))) await new Promise((r) => ff.stdin.once('drain', r)); if (f === a && xato()) throw new Error('sahna xatosi: ' + xato()); if ((f - a) % 90 === 0) console.log(`ishchi ${w}: ${f - a}/${z - a} ${sek()}s`); }
   ff.stdin.end(); await tugadi; await b.close();
 }));
 fs.writeFileSync(path.join(TMP, 'r.txt'), Array.from({ length: Math.ceil(N / per) }, (_, w) => `file 'b${w}.mp4'`).join('\n'));
-execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(TMP, 'r.txt'), '-c', 'copy', chiq], { stdio: 'inherit' }); fs.rmSync(TMP, { recursive: true, force: true }); srv.close();
+execFileSync(FF, ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(TMP, 'r.txt'), '-c', 'copy', chiq], { stdio: 'inherit' }); fs.rmSync(TMP, { recursive: true, force: true }); srv.close();
 console.log(`tayyor ${chiq} ${N} kadr ${sek()}s`); process.exit(0);

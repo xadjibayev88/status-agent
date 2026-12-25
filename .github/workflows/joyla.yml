@@ -18,6 +18,14 @@ on:
         description: "Faqat video yasash (Instagramga joylamasdan)"
         type: boolean
         default: true
+      korinish:
+        description: "Ko'rinish (bo'sh = navbat bilan). Masalan: suv, nur:olov, qogoz:anor, deraza:qor, qum"
+        type: string
+        default: ""
+      soniya:
+        description: "Qisqa sinov: necha soniya (bo'sh = to'liq). Faqat sinovda ishlaydi"
+        type: string
+        default: ""
 
 concurrency:
   group: joyla
@@ -26,14 +34,38 @@ concurrency:
 jobs:
   joyla:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: Instagram tokenini tekshirish
+        id: tekshir
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.faqat_test) }}
+        run: python agent.py --tekshir
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      - uses: actions/setup-node@v4
+        if: steps.tekshir.outputs.token != 'olik'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: kino/package-lock.json
+      - uses: actions/cache@v4
+        if: steps.tekshir.outputs.token != 'olik'
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ hashFiles('kino/package-lock.json') }}
+      - name: Kino dvigateli (Three.js + brauzer)
+        if: steps.tekshir.outputs.token != 'olik'
+        # o'rnatilmasa ham ish to'xtamaydi: agent eski usulda video yasaydi
+        continue-on-error: true
+        working-directory: kino
+        run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Agentni ishga tushirish
+        if: steps.tekshir.outputs.token != 'olik'
         run: python agent.py ${{ (github.event_name == 'workflow_dispatch' && inputs.faqat_test) && '--test' || '--now' }}
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -42,8 +74,10 @@ jobs:
           CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
           VIDEO_REPO: ${{ secrets.VIDEO_REPO }}
           VIDEO_REPO_TOKEN: ${{ secrets.VIDEO_REPO_TOKEN }}
+          KINO_OLAM: ${{ inputs.korinish }}
+          KINO_SONIYA: ${{ inputs.faqat_test && inputs.soniya || '' }}
       - name: Izohlarga javob yozish (faollik agenti)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.faqat_test) }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.faqat_test) && steps.tekshir.outputs.token != 'olik' }}
         continue-on-error: true
         run: python faollik.py
         env:
