@@ -1,0 +1,77 @@
+// «Nur»: hamma narsa yorug' zarralardan. Zarralar yo'qolmaydi: uyurma → so'zlar → ma'noga mos shakl → yana so'zlar.
+import { THREE, Kino, W, H, clamp, lerp, seg, ss, eo, eio, rng, joyla, reja, kuch, zarb, okina } from '../lib/kino.js';
+
+const RANG = {
+  olov: { a: '#ffb34d', b: '#ff7a2f', c: '#fff0c9', f: ['#020308', '#0a0503'], chang: '#7a4a1e' },
+  oltin: { a: '#ffd777', b: '#ffae3b', c: '#fffbe6', f: ['#04050c', '#0b0a06'], chang: '#8a6a2a' },
+  moviy: { a: '#7fd4ff', b: '#3f8bff', c: '#f0fbff', f: ['#01040c', '#03101f'], chang: '#2b5d92' },
+  binafsha: { a: '#e59bff', b: '#8a5bff', c: '#fff0ff', f: ['#05020e', '#0e0620'], chang: '#6b3f9e' },
+  yashil: { a: '#c8ff7a', b: '#5fd66a', c: '#fbffe6', f: ['#010604', '#04120a'], chang: '#3f7a3a' },
+};
+export const ranglar = Object.keys(RANG);
+
+// --- shakllar: kanvasga oq siluet chiziladi, zarralar shundan olinadi (600×600, markaz 300,300)
+const daraxt = (g, r) => { const sh = (x, y, a, L, w, d) => { if (d > 8 || L < 5) { return; } const X = x + Math.cos(a) * L, Y = y + Math.sin(a) * L; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); if (d > 4) { g.beginPath(); g.arc(X + (r() - 0.5) * 16, Y + (r() - 0.5) * 16, 4 + r() * 5, 0, 7); g.fill(); } const n = d < 2 ? 3 : 2; for (let i = 0; i < n; i++) sh(X, Y, a + (i - (n - 1) / 2) * (0.52 + r() * 0.22) + (r() - 0.5) * 0.2, L * (0.7 + r() * 0.12), w * 0.66, d + 1); }; g.lineCap = 'round'; sh(300, 560, -Math.PI / 2, 128, 26, 0); };
+const yurak = (g) => { g.beginPath(); for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 2, x = 300 + 15.4 * 16 * Math.pow(Math.sin(a), 3), y = 280 - 15.4 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); g.fill(); };
+const qush = (g, x = 300, y = 300, k = 1, q = 0) => { g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.moveTo(215, -60); g.quadraticCurveTo(170, -92, 128, -62); g.quadraticCurveTo(60, -20, 0, -10 - q * 20); g.quadraticCurveTo(-60, -200 + q * 260, -190, -235 + q * 420); g.quadraticCurveTo(-150, -120 + q * 150, -110, -10 + q * 30); g.quadraticCurveTo(-190, 20, -255, 92); g.quadraticCurveTo(-150, 84, -90, 62); g.quadraticCurveTo(30, 92, 110, 10); g.quadraticCurveTo(150, -30, 215, -60); g.fill(); g.beginPath(); g.moveTo(-10, -20); g.quadraticCurveTo(20, -190 + q * 230, -40, -270 + q * 420); g.quadraticCurveTo(70, -190 + q * 220, 84, -30); g.fill(); g.restore(); };
+const SHAKL = {
+  yurak, daraxt, qush: (g) => qush(g, 300, 330, 1.05),
+  qushlar: (g) => { qush(g, 215, 380, 0.62); g.save(); g.translate(600, 0); g.scale(-1, 1); qush(g, 190, 230, 0.56, 0.35); g.restore(); },
+  oy: (g) => { g.beginPath(); g.arc(300, 300, 215, 0, 7); g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(392, 246, 190, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over'; for (const [x, y, s] of [[440, 210, 26], [500, 330, 15], [400, 370, 12]]) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, q = i % 2 ? s * 0.42 : s; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); } },
+  soat: (g) => { g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(150, 60); g.lineTo(450, 60); g.moveTo(150, 540); g.lineTo(450, 540); g.stroke(); g.lineWidth = 9; g.beginPath(); g.moveTo(180, 70); g.bezierCurveTo(180, 230, 288, 250, 288, 300); g.bezierCurveTo(288, 350, 180, 370, 180, 530); g.moveTo(420, 70); g.bezierCurveTo(420, 230, 312, 250, 312, 300); g.bezierCurveTo(312, 350, 420, 370, 420, 530); g.stroke(); g.beginPath(); g.moveTo(214, 160); g.lineTo(386, 160); g.quadraticCurveTo(360, 240, 303, 276); g.lineTo(297, 276); g.quadraticCurveTo(240, 240, 214, 160); g.fill(); g.fillRect(297, 280, 6, 170); g.beginPath(); g.moveTo(196, 528); g.quadraticCurveTo(300, 380, 404, 528); g.fill(); },
+  sham: (g) => { g.fillRect(238, 330, 124, 220); g.fillRect(296, 288, 8, 44); g.beginPath(); g.moveTo(300, 90); g.bezierCurveTo(356, 180, 362, 220, 350, 256); g.bezierCurveTo(336, 296, 264, 296, 250, 256); g.bezierCurveTo(238, 214, 276, 190, 300, 90); g.fill(); g.lineWidth = 4; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.beginPath(); g.moveTo(300 + Math.cos(a) * 128, 205 + Math.sin(a) * 128); g.lineTo(300 + Math.cos(a) * 176, 205 + Math.sin(a) * 176); g.stroke(); } },
+  gul: (g) => { g.lineWidth = 13; g.lineCap = 'round'; g.beginPath(); g.moveTo(300, 250); g.quadraticCurveTo(330, 420, 292, 570); g.stroke(); for (const [x, y, k] of [[312, 430, 1], [306, 370, -1]]) { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 60 * k, y - 70, x + 140 * k, y - 50); g.quadraticCurveTo(x + 80 * k, y + 26, x, y); g.fill(); } for (let q = 0; q < 3; q++) for (let i = 0; i < 6 - q; i++) { const a = i * 2 * Math.PI / (6 - q) + q * 0.5, R = 84 - q * 27; g.beginPath(); g.ellipse(300 + Math.cos(a) * R, 170 + Math.sin(a) * R * 0.86, 56 - q * 10, 42 - q * 8, a, 0, 7); g.lineWidth = 7; g.stroke(); } g.beginPath(); g.arc(300, 170, 18, 0, 7); g.fill(); },
+  qayiq: (g) => { g.beginPath(); g.moveTo(110, 430); g.lineTo(490, 430); g.quadraticCurveTo(440, 512, 390, 512); g.lineTo(210, 512); g.quadraticCurveTo(160, 512, 110, 430); g.fill(); g.fillRect(294, 90, 9, 340); g.beginPath(); g.moveTo(312, 100); g.quadraticCurveTo(470, 260, 476, 404); g.lineTo(312, 404); g.fill(); g.beginPath(); g.moveTo(284, 150); g.quadraticCurveTo(180, 280, 160, 404); g.lineTo(284, 404); g.fill(); g.lineWidth = 6; for (let k = 0; k < 3; k++) { g.beginPath(); for (let x = 60; x <= 540; x += 6) { const y = 536 + k * 18 + Math.sin(x * 0.04 + k * 2) * 6; x === 60 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); } },
+  oila: (g) => { const od = (x, y, k, yub) => { g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.arc(0, -168, 27, 0, 7); g.fill(); g.beginPath(); if (yub) { g.moveTo(-20, -136); g.lineTo(20, -136); g.lineTo(56, 20); g.lineTo(-56, 20); } else { g.moveTo(-30, -134); g.lineTo(30, -134); g.lineTo(26, 0); g.lineTo(-26, 0); } g.fill(); g.fillRect(-20, 0, 15, 116); g.fillRect(5, 0, 15, 116); g.restore(); }; od(190, 420, 1.32, false); od(400, 420, 1.24, true); od(298, 482, 0.74, false); g.lineWidth = 17; g.lineCap = 'round'; g.beginPath(); g.moveTo(224, 250); g.lineTo(286, 372); g.moveTo(376, 262); g.lineTo(312, 372); g.stroke(); },
+};
+const MAVZU = [[/sev|muhabbat|yurak|ishq|sog‘?in|yoqtir/i, 'yurak'], [/ona|ota|bola|oila|farzand|uy /i, 'oila'], [/vaqt|kech|umr|kun|yil|lahza/i, 'soat'], [/umid|nur|yorug|qorong|sham/i, 'sham'], [/erk|ozod|uch|qush|qanot|baxt/i, 'qush'], [/do.?st|yolg.?iz|birga|ikki/i, 'qushlar'], [/hayot|ildiz|sabr|o.?s|meva|ilm|bilim/i, 'daraxt'], [/kut|tun|jim|sokin|tush|orzu/i, 'oy'], [/gul|go.?zal|bahor|tabassum/i, 'gul'], [/yo.?l|dengiz|manzil|safar|bo.?ron|to.?lqin/i, 'qayiq']];
+export const shaklTanla = (m, r) => { for (const [q, s] of MAVZU) if (q.test(m)) return s; const k = Object.keys(SHAKL); return k[Math.floor(r() * k.length)]; };
+
+/** Siluetdan n ta nuqta: qirrasi zich, ichi siyrak. */
+function nuqta(chiz, w, h, n, r, qirra = 0.62) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = g.strokeStyle = '#fff'; chiz(g); const d = g.getImageData(0, 0, w, h).data, ich = [], qr = [], al = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : d[(y * w + x) * 4 + 3]);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (al(x, y) > 120) { (al(x - 2, y) < 120 || al(x + 2, y) < 120 || al(x, y - 2) < 120 || al(x, y + 2) < 120 ? qr : ich).push(x, y); }
+  const out = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const L = qr.length && (r() < qirra || !ich.length) ? qr : ich, k = Math.floor(r() * (L.length / 2)) * 2; out[i * 2] = L[k] + r() - 0.5; out[i * 2 + 1] = L[k + 1] + r() - 0.5; } return out;
+}
+
+export async function qur(ish) {
+  const P = RANG[ish.rang] || RANG.olov, r = rng(ish.urug || 3), D = ish.uzunlik, ff = new FontFace('Nur', `url(${ish.shrift || '/kino/shrift/Playfair-800.ttf'})`); document.fonts.add(await ff.load());
+  const K = new Kino({ blur: 3, qopqoq: 0.9, fps: ish.fps, bloom: 0.85, chegara: 0.35, vinyet: 0.5, don: 0.035, ekspozitsiya: 1.15 });
+  const o = document.createElement('canvas').getContext('2d'); o.font = '100px Nur'; const len = (s) => o.measureText(s).width / 100, mt = okina(ish.matn);
+  const J0 = joyla(mt, len, 880, ish.muallif ? 800 : 880, 1.2, 176, 7), sz = J0.size, y0 = 800 - (J0.n * 1.2 * sz) / 2 + sz * 0.86, soz = [];
+  J0.qator.forEach(([a, b], k) => { const ln = J0.words.slice(a, b), full = len(ln.join(' ')) * sz; let x = W / 2 - full / 2; ln.forEach((w) => { const e = len(w) * sz; soz.push({ w, x, y: y0 + k * 1.2 * sz, e }); x += e + len(' ') * sz; }); });
+  if (ish.muallif) { const s2 = Math.min(58, 640 / len('— ' + ish.muallif)), w = '— ' + okina(ish.muallif), e = len(w) * s2; soz.push({ w, x: W / 2 - e / 2, y: y0 + (J0.n - 1) * 1.2 * sz + sz * 0.4 + s2 * 1.5, e, s2, mu: 1 }); }
+  const J = reja(ish, soz.length - (ish.muallif ? 1 : 0), { boshi: 0.3 }), ku = kuch(ish), za = zarb(ish); soz.forEach((s, i) => { s.t = s.mu ? J.muallif : J.T[i]; });
+  // zarralar soni: har so'zga uzunligiga qarab
+  const jami = soz.reduce((a, s) => a + s.e * (s.s2 ? 0.45 : 1), 0), NS = Math.round(clamp(jami * 5.2, 9000, 17000)), NC = 1500, n = NS + NC;
+  const A = new Float32Array(n * 2), B = new Float32Array(n * 2), T0 = new Float32Array(n), X = new Float32Array(n * 4), C = new Float32Array(n * 3), ca = new THREE.Color(P.a), cb = new THREE.Color(P.b), cc = new THREE.Color(P.c), cd = new THREE.Color(P.chang); let i = 0;
+  soz.forEach((s, k) => { const m = k === soz.length - 1 ? NS - i : Math.round(NS * s.e * (s.s2 ? 0.45 : 1) / jami), f = s.s2 || sz, pw = Math.ceil(s.e + 40), ph = Math.ceil(f * 1.5), q = nuqta((g) => { g.font = `${f}px Nur`; g.fillText(s.w, 20, f * 1.05); }, pw, ph, m, r, 0.5); for (let j = 0; j < m; j++, i++) { A[i * 2] = s.x - 20 + q[j * 2]; A[i * 2 + 1] = s.y - f * 1.05 + q[j * 2 + 1]; T0[i] = s.t + (q[j * 2] / pw) * 0.22 - 0.12; } });
+  const nom = ish.shakl && SHAKL[ish.shakl] ? ish.shakl : shaklTanla(ish.matn, r), S = nuqta((g) => SHAKL[nom](g, r), 600, 600, NS, r, 0.42), tart = Array.from({ length: NS }, (_, k) => k).sort((a, b) => S[a * 2] - S[b * 2]), tarA = Array.from({ length: NS }, (_, k) => k).sort((a, b) => A[a * 2] - A[b * 2]);
+  tarA.forEach((k, q) => { const z = tart[q]; B[k * 2] = W / 2 + (S[z * 2] - 300) * 1.42; B[k * 2 + 1] = 790 + (S[z * 2 + 1] - 300) * 1.42; });
+  for (let k = 0; k < n; k++) { X.set([r(), r(), r(), r()], k * 4); const c = k < NS ? ca.clone().lerp(r() < 0.5 ? cb : cc, r() * 0.8) : cd.clone().lerp(ca, r() * 0.5); C.set([c.r, c.g, c.b], k * 3); if (k >= NS) { A[k * 2] = r() * W * 1.3 - W * 0.15; A[k * 2 + 1] = r() * H; } }
+  const geo = new THREE.BufferGeometry(), pos = new THREE.BufferAttribute(new Float32Array(n * 3), 3), ks = new THREE.BufferAttribute(new Float32Array(n * 2), 2); geo.setAttribute('position', pos); geo.setAttribute('ks', ks); geo.setAttribute('cl', new THREE.BufferAttribute(C, 3));
+  const mat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { o: { value: new THREE.Vector2() } }, vertexShader: 'attribute vec2 ks;attribute vec3 cl;varying vec4 c;void main(){c=vec4(cl,ks.y);gl_Position=vec4(position.x/540.-1.,1.-position.y/960.,0.,1.);gl_PointSize=ks.x;}', fragmentShader: 'varying vec4 c;void main(){vec2 p=gl_PointCoord*2.-1.;float d=dot(p,p);if(d>1.)discard;float a=exp(-d*3.6)*(1.-d);gl_FragColor=vec4(c.rgb*c.a*a,1.);}' });
+  const sc = new THREE.Scene(), pt = new THREE.Points(geo, mat); pt.frustumCulled = false; const f0 = new THREE.Color(P.f[0]), f1 = new THREE.Color(P.f[1]);
+  sc.add(pt); const fon = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, uniforms: { a: { value: f0 }, b: { value: f1 }, k: { value: 0 }, c: { value: ca } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'varying vec2 v;uniform vec3 a,b,c;uniform float k;void main(){float d=length((v-vec2(.5,.58))*vec2(1.,1.5));gl_FragColor=vec4(mix(b,a,v.y)*1.3+c*.028*(1.+k)*exp(-d*d*6.),1.);}' })); fon.renderOrder = -1; fon.frustumCulled = false; sc.add(fon);
+  // sahna vaqtlari: so'zlar → shakl → so'zlar
+  const oq = clamp(ish.matn.length / 14 + 1.6, 3, 7), sh1 = Math.min(J.tugash + oq, D * 0.62), uzS = D - sh1 > 7.5, sh2 = uzS ? Math.min(sh1 + 4.6, D - 3.6) : 1e9; J.final = sh1;
+  const holat = (t, j) => {
+    const e = ku(t), z = za(t, 6), cx = W / 2, p = pos.array, q = ks.array; fon.material.uniforms.k.value = e + z;
+    const ch = eio(seg(t, D - 1.3, D)), nafas = 1 + 0.018 * Math.sin(t * 1.3) + 0.02 * z;
+    for (let k = 0; k < n; k++) {
+      const a = X[k * 4], b = X[k * 4 + 1], c = X[k * 4 + 2], d = X[k * 4 + 3];
+      if (k >= NS) { const y = ((A[k * 2 + 1] - t * (14 + 40 * b)) % (H + 80) + H + 80) % (H + 80) - 40; p[k * 3] = A[k * 2] + Math.sin(t * (0.3 + a) + b * 9) * 40; p[k * 3 + 1] = y; const yq = c > 0.94; q[k * 2] = yq ? 46 + 60 * d : 5 + 9 * d; const l = Math.pow(0.5 + 0.5 * Math.sin(t * (0.8 + 1.6 * a) + d * 20), 3); q[k * 2 + 1] = (yq ? 0.05 : 0.55) * (0.25 + l) * (1 + z * 0.5); continue; }
+      // uyurma holati
+      const R = 210 + 420 * Math.sqrt(a) + 40 * Math.sin(t * 0.7 + b * 20), g = b * 6.283 + t * (0.55 + 0.5 * (1 - a)) * (c > 0.5 ? 1 : 0.8), ux = cx + Math.cos(g) * R * 0.92, uy = 800 + Math.sin(g) * R * 0.62 + (c - 0.5) * 220 + Math.sin(g * 2 + t) * 30;
+      const w1 = seg(t, T0[k] + d * 0.24, T0[k] + 0.62 + d * 0.3), m1 = w1 < 1 ? eo(w1) : 1; let x = lerp(ux, A[k * 2], m1), y = lerp(uy, A[k * 2 + 1], m1); const f = 1 - m1; x += Math.sin(m1 * 3.1416) * (a - 0.5) * 300; y -= Math.sin(m1 * 3.1416) * b * 190;
+      let foc = f, yo = lerp(0.34, 1, m1);
+      if (t > sh1) { const s0 = sh1 + c * 0.55 + (A[k * 2] / W) * 0.45, w2 = eio(seg(t, s0, s0 + 1.35)); const bx = cx + (B[k * 2] - cx) * nafas, by = 790 + (B[k * 2 + 1] - 790) * nafas, u = Math.sin(w2 * 3.1416); let X2 = lerp(A[k * 2], bx, w2) + u * Math.cos(b * 6.28 + t * 2) * (150 + 190 * a), Y2 = lerp(A[k * 2 + 1], by, w2) + u * Math.sin(b * 6.28 + t * 2) * (150 + 190 * a); let fo = u * 0.8;
+        if (t > sh2) { const s1 = sh2 + d * 0.5 + (1 - A[k * 2] / W) * 0.35, w3 = eio(seg(t, s1, s1 + 1.25)), v = Math.sin(w3 * 3.1416); X2 = lerp(X2, A[k * 2], w3) + v * Math.cos(a * 6.28 - t * 2) * (130 + 160 * b); Y2 = lerp(Y2, A[k * 2 + 1], w3) + v * Math.sin(a * 6.28 - t * 2) * (130 + 160 * b); fo = Math.max(fo * (1 - w3), v * 0.8); } x = X2; y = Y2; foc = fo; yo = 1; }
+      if (ch > 0) { x = lerp(x, ux, ch); y = lerp(y, uy, ch); foc = Math.max(foc, ch); yo *= lerp(1, 0.34, ch); }
+      const tin = 0.78 + 0.22 * Math.sin(t * (1.4 + 3 * a) + b * 30) + (d > 0.965 ? 1.4 * Math.pow(0.5 + 0.5 * Math.sin(t * (2 + 3 * a) + b * 40), 6) : 0), urg = 1.5 * Math.exp(-Math.pow((t - T0[k] - 0.62) * 5.5, 2));
+      p[k * 3] = x + Math.sin(t * (0.6 + a) + b * 40) * 0.9; p[k * 3 + 1] = y + Math.cos(t * (0.7 + b) + a * 40) * 0.9; const s = lerp(6.6 + 3.2 * c, 13 + 34 * d * d, foc); q[k * 2] = s; q[k * 2 + 1] = yo * (tin + urg) * (0.86 + 0.2 * e + 0.22 * z) * lerp(0.92, 0.3 + 10 / (s * s), foc);
+    }
+    pos.needsUpdate = ks.needsUpdate = true;
+  };
+  return { D, J: { ...J, shakl: nom, sh1, sh2 }, kadr: (t) => { K.kadr(t, (s, target) => { holat(s); K.r.setRenderTarget(target); K.r.setClearColor(0, 1); K.r.clear(); K.r.render(sc, K.cam); }); } };
+}
