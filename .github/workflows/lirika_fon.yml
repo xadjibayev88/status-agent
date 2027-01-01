@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -q -r requirements.txt && python lirika/fon_izla.py /tmp/s
+      - run: pip install -q -r requirements.txt && python lirika/fon_izla.py /tmp/s "moon clouds night" "starry sky night mountains" "ocean waves sunset" "stormy sea" "aurora borealis" "birds flying sunset" "sea night moonlight" "lightning storm" "fireworks night" "lake sunset reflection" "forest fog road" "snow night lantern" "night car driving snow" "milky way" "sea sunset vertical" "city night vertical" "nature vertical"
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       - run: |

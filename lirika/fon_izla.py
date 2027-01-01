@@ -34,8 +34,8 @@ if __name__ == "__main__":
     chiq = Path(sys.argv[1])
     chiq.mkdir(parents=True, exist_ok=True)
     print("kalit:", bool(os.environ.get("PIXABAY_API_KEY")))
-    with ThreadPoolExecutor(4) as e:
-        hammasi = list(e.map(mavzu, L.FON))
+    with ThreadPoolExecutor(3) as e:
+        hammasi = list(e.map(mavzu, sys.argv[2:] or L.FON))
     for k in range(0, len(hammasi), 6):
         W = Image.new("RGB", (9 * 184, 6 * 340), "white")
         d = ImageDraw.Draw(W)
