@@ -45,17 +45,24 @@ jobs:
     timeout-minutes: 5
     outputs:
       token: ${{ steps.tekshir.outputs.token }}
+      usul: ${{ steps.usul.outputs.usul }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             .github
             fonts
+            lirika
           sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -q -r requirements.txt
+      - name: Shu safargi usul (qo'shiq tarjimasi yoki Kino)
+        id: usul
+        run: echo "usul=$(python lirika_yasa.py --usul)" | tee -a "$GITHUB_OUTPUT"
+        env:
+          KINO_OLAM: ${{ inputs.korinish }}
       - name: Instagram tokenini tekshirish
         id: tekshir
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.faqat_test) }}
@@ -78,7 +85,7 @@ jobs:
   chiz:
     name: Chizish
     needs: tayyor
-    if: needs.tayyor.outputs.token != 'olik'
+    if: needs.tayyor.outputs.token != 'olik' && needs.tayyor.outputs.usul == 'kino'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
