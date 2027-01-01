@@ -136,8 +136,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Q,{nom},53,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.4,0,1,0,0,8,80,80,0,1
-Style: S,{nom},53,&H64000000,&H64000000,&H64000000,&H00000000,0,0,0,0,100,100,0.4,0,1,5,0,8,80,80,0,1
+Style: Q,{nom},60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.4,0,1,0,0,8,80,80,0,1
+Style: S,{nom},60,&H64000000,&H64000000,&H64000000,&H00000000,0,0,0,0,100,100,0.4,0,1,5,0,8,80,80,0,1
 Style: K,{nom},27,&H78FFFFFF,&H78FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1.5,0,1,0,0,5,80,80,0,1
 
 [Events]
@@ -149,13 +149,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if i + 1 < len(qator):
             b = min(b, qator[i + 1]["a"] - boshi - 0.14)
         b = max(b, a + 0.5)
-        asl, uz = qatorla(toza(z["asl"]), 30), qatorla(toza(z.get("uz", "")), 36)
-        matn = asl + (rf"{{\fn{UZ}\fs45\alpha&H2E&}}\N{uz}" if uz else "")
+        asl, uz = qatorla(toza(z["asl"]), 27), qatorla(toza(z.get("uz", "")), 33)
+        matn = asl + (rf"{{\fs20}}\N\h\N{{\fn{UZ}\fs53\alpha&H2E&}}{uz}" if uz else "")
         xira = "" if a <= 0 else r"\blur7\t(0,260,0.6,\blur0.4)"
         fad = r"\fad(0,220)" if a <= 0 else r"\fad(200,220)"
         pos = rf"\pos({W // 2},{int(H * 0.285)})"
         if parda:  # yorqin sahnada yozuv ortiga yumshoq soya
-            bal = 74 * (1 + asl.count(r"\N") + (1 + uz.count(r"\N") if uz else 0)) + 60
+            bal = 82 * (1 + asl.count(r"\N") + (1 + uz.count(r"\N") if uz else 0)) + 60
             e.append(f"Dialogue: 0,{_v(a)},{_v(b)},S,,0,0,0,,{{\\an8\\pos({W // 2},{int(H * 0.285) - 34}){fad}\\bord0\\blur55\\1a&H78&\\p1}}m 0 0 l 860 0 860 {bal} 0 {bal}{{\\p0}}")
         e.append(f"Dialogue: 1,{_v(a)},{_v(b)},S,,0,0,0,,{{{pos}{fad}\\blur16}}{matn.replace(chr(92) + 'alpha&H2E&', '')}")
         e.append(f"Dialogue: 2,{_v(a)},{_v(b)},Q,,0,0,0,,{{{pos}{fad}{xira}}}{matn}")
