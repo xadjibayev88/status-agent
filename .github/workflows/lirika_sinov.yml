@@ -1,0 +1,64 @@
+name: Lirika sinovi (joylamaydi)
+
+# Yangi videolarni ko'rib tekshirish: berilgan raqamlar uchun video yasaydi, kadrlar varag'i va yengil nusxasini
+# «sinov-kadr» tarmog'iga qo'yadi. Instagramga hech narsa chiqmaydi.
+on:
+  workflow_dispatch:
+    inputs:
+      raqamlar:
+        description: "Ishga tushish raqamlari, masalan [1,2,3]"
+        type: string
+        default: "[1,2,3,4]"
+
+permissions:
+  contents: write
+
+jobs:
+  yasa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ${{ fromJSON(inputs.raqamlar) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Video
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          N: ${{ matrix.n }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, agent, lirika_yasa as L
+          n = int(os.environ["N"])
+          v, m, post = L.yasa_kadr(agent.load_cfg(), n)
+          ff, d = agent.ffmpeg_exe(), agent.media_duration(v)
+          subprocess.run([ff, "-y", "-v", "error", "-i", str(v), "-vf", f"fps=6/{d:.2f},scale=300:-2,tile=6x1", "-frames:v", "1", f"s{n}.jpg"], check=True)
+          subprocess.run([ff, "-y", "-v", "error", "-i", str(v), "-vf", "scale=720:-2", "-c:v", "libx264", "-crf", "25", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", f"s{n}.mp4"], check=True)
+          open(f"s{n}.txt", "w").write(f"{v.name} muqova {m}\n{post}\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s-${{ matrix.n }}
+          path: s*.*
+          retention-days: 2
+
+  saqla:
+    needs: yasa
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s-*
+          path: /tmp/s
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan sinov-kadr && git rm -rqf . && cp /tmp/s/s[0-9]* . && git add s[0-9]* && git commit -qm "sinov kadrlari" && git push -qf origin sinov-kadr

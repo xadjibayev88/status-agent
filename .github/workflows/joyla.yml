@@ -19,7 +19,7 @@ on:
         type: boolean
         default: true
       korinish:
-        description: "Ko'rinish (bo'sh = navbat bilan). Masalan: suv, nur:olov, qogoz:anor, deraza:qor, qum"
+        description: "Bo'sh = haqiqiy kadr (shahar, tabiat...). Chizilgan sahna: meduza, eshik:tun, gul:olov, plastinka"
         type: string
         default: ""
       soniya:
@@ -58,7 +58,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -q -r requirements.txt
-      - name: Shu safargi usul (qo'shiq tarjimasi yoki Kino)
+      - name: Shu safargi usul (musiqa va subtitr)
         id: usul
         run: echo "usul=$(python lirika_yasa.py --usul)" | tee -a "$GITHUB_OUTPUT"
         env:
@@ -85,7 +85,7 @@ jobs:
   chiz:
     name: Chizish
     needs: tayyor
-    if: needs.tayyor.outputs.token != 'olik' && needs.tayyor.outputs.usul == 'kino'
+    if: needs.tayyor.outputs.token != 'olik' && (needs.tayyor.outputs.usul == 'kino' || inputs.korinish != '')   # haqiqiy kadrli videoga bu og'ir bosqich kerak emas
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
@@ -112,8 +112,9 @@ jobs:
         working-directory: kino
         run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Bo'lakni chizish
-        run: python kino_yasa.py --bolak ${{ matrix.bolak }} --jami "$BOLAKLAR" || python kino_yasa.py --bolak ${{ matrix.bolak }} --jami "$BOLAKLAR"
+        run: python "$FAYL" --bolak ${{ matrix.bolak }} --jami "$BOLAKLAR" || python "$FAYL" --bolak ${{ matrix.bolak }} --jami "$BOLAKLAR"
         env:
+          FAYL: ${{ needs.tayyor.outputs.usul == 'lirika' && 'lirika_yasa.py' || 'kino_yasa.py' }}
           KINO_OLAM: ${{ inputs.korinish }}
           KINO_SONIYA: ${{ inputs.faqat_test && inputs.soniya || '' }}
       - uses: actions/upload-artifact@v4

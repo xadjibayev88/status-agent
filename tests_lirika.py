@@ -43,10 +43,18 @@ class Matn(unittest.TestCase):
 class Navbat(unittest.TestCase):
     def test_takrorlanmaydi(self):
         q = {f"music{i}": {} for i in range(13)}
-        ish = [r for r in range(65) if L.KINO_HAR - 1 != r % L.KINO_HAR]
-        nomlar = [L.tanla(r, q)[0] for r in ish]
-        self.assertEqual(len(set(nomlar[:13])), 13)
-        self.assertEqual(len(ish), 52)
+        self.assertEqual(len({L.tanla(r, q)[0] for r in range(13)}), 13)
+        k = [L.sahna(r) for r in range(40)]
+        self.assertTrue(all(x[0] != y[0] for x, y in zip(k, k[1:])))
+        self.assertEqual(len(set(k)), 18)
+
+    def test_fonlar(self):
+        g = [L.sorov(r) for r in range(60)]
+        self.assertTrue(all(a != b for a, b in zip(g, g[1:])))
+        self.assertGreater(len(set(g)), 30)
+
+    def test_hikmatli_soz_chiqmaydi(self):
+        self.assertEqual(L.usul(), "lirika" if Q else "kino")
 
     def test_yozuv(self):
         self.assertEqual(L.toza("o'zim {x} yurak's"), "oʻzim (x) yurak’s")

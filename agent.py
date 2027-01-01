@@ -952,6 +952,15 @@ def bitta_status(cfg, st, joylash):
     if joylash and not (cloud_parse(cfg) or (cfg.get("video_repo") and cfg.get("video_repo_token"))):
         raise RuntimeError("Secrets'da VIDEO_REPO_TOKEN va VIDEO_REPO yo'q: Instagram uchun vaqtincha havola kerak")
     global STIL_NOMI, MUQOVA_S
+    # 2027-01-02 (egasi: «hikmatli so'zlar va status o'rniga musiqa va uning subtitri bo'lsin»): iqtibos endi chiqmaydi.
+    import lirika_yasa
+    usul = lirika_yasa.usul()
+    if usul == "lirika" and os.environ.get("PREMIUM", "0") != "1":
+        video, MUQOVA_S, post = lirika_yasa.yasa(cfg, log=log)
+        if joylash:
+            ig_joyla(cfg, video, post)
+            save_state(st)
+        return video
     q = tanla_matn(st)
     log(f"Matn: {q['text'][:50]!r} — {q.get('author')}")
     forced = os.environ.get("STIL")
@@ -960,15 +969,7 @@ def bitta_status(cfg, st, joylash):
         forced = None
     STIL_NOMI = stillar.tanla(st["stillar"], forced, os.environ.get("GITHUB_RUN_NUMBER"))
     premium_on = os.environ.get("PREMIUM", "0") == "1"   # 2026-11-18: egasi talabi bilan eski uslub (stillar + fon video + musiqa) standart. Premium: PREMIUM=1
-    video, post = None, None
-    # 2027-01-02 (egasi: @us77xw usuli): asosiy — qo'shiq qatori + o'zbekcha tarjima; har 5-video hikmatli so'z («Kino»).
-    import lirika_yasa
-    usul = lirika_yasa.usul()
-    if not premium_on and usul == "lirika":
-        try:
-            video, MUQOVA_S, post = lirika_yasa.yasa(cfg, log=log)
-        except Exception as e:  # noqa: BLE001 — kun bo'sh o'tmasin
-            log(f"⚠️ Lirika video yasalmadi ({type(e).__name__}: {e}), Kino uslubiga o'tamiz")
+    video = None
     # 2026-12-25 (egasi: «qo'shiqlar tayyor, videolar boshqacha usulda»): standart — «Kino» dunyolari. Eski usul: USUL=eski
     if video is None and not premium_on and usul != "eski":
         try:
@@ -987,7 +988,7 @@ def bitta_status(cfg, st, joylash):
     if video is None:
         video = video_yasa(q, cfg)
     if joylash:
-        ig_joyla(cfg, video, post or (premium.caption(q, cfg) if premium_on else caption_yasa(q, cfg)))
+        ig_joyla(cfg, video, premium.caption(q, cfg) if premium_on else caption_yasa(q, cfg))
         st["ishlatilgan"].append(q["text"])
         st["stillar"] = (st["stillar"] + [STIL_NOMI])[-10:]
         save_state(st)
