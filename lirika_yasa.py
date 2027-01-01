@@ -3,7 +3,7 @@
 Egasi 2027-01-02: «hikmatli so'zlar va status o'rniga musiqa va uning subtitri bo'lsin, xatolarsiz kerakli paytda ko'rinsin, fonlar ham noodatiy, motion».
 
 Fon (egasi 2027-01-02: «tashlagan kanaldagidek ko'rinishlar, shaharlar, tabiat va boshqa»): bitta uzluksiz haqiqiy kadr — shahar, tabiat, yo'l, osmon —
-Pixabay'dan (bepul litsenziya), kinodagidek bir rangga moyil. Birovning videosi olinmaydi. Kadr topilmasa zaxira — kino/olam/klip.js sahnalari. Yozuv tepadan ~31% da, kichik va ingichka; asl qator ustida,
+Pixabay'dan (bepul litsenziya), kinodagidek bir rangga moyil. Birovning videosi olinmaydi. Chizilgan sahnalar (kino/olam/klip.js) faqat qo'lda. Yozuv tepadan ~31% da, kichik va ingichka; asl qator ustida,
 tarjimasi tagida; qo'shiq darrov boshlanadi, 10–32 soniya. Ekranda chaqiriq yo'q, faqat xira kanal nomi.
 Matn faqat tekshirilgan lirika/musicN.json dan olinadi (lirika/README.md).
 
@@ -320,13 +320,10 @@ def bolak_chiz(i, n, log=print):
 
 
 def yasa(cfg, run=None, log=print):
-    """Haqiqiy kadr; u topilmasa chizilgan sahna — musiqa va subtitr baribir bo'ladi. Qaytaradi: (video, muqova soniyasi, post matni)."""
+    """Haqiqiy kadr. Chizilgan sahna (yasa_sahna) — faqat qo'lda so'ralganda (KINO_OLAM). Qaytaradi: (video, muqova soniyasi, post matni)."""
     run = run_raqami() if run is None else run
     if os.environ.get("KINO_OLAM", "").partition(":")[0] not in SAHNALAR:
-        try:
-            return yasa_kadr(cfg, run, log)
-        except Exception as e:  # noqa: BLE001 — kalit yoki tarmoq yiqilsa ham kun bo'sh o'tmasin
-            log(f"⚠️ Haqiqiy kadr chiqmadi ({type(e).__name__}: {e}) — zaxira sahna chiziladi")
+        return yasa_kadr(cfg, run, log)
     return yasa_sahna(cfg, run, log)
 
 
@@ -362,7 +359,11 @@ def yasa_kadr(cfg, run, log=print):
     q = qoshiqlar()
     stem, aylanish = tanla(run, q)
     boshi, oxir, _ = oyna(q[stem], agent.media_duration(BASE / f"{stem}.mp3"), aylanish)
-    fon = kadr(cfg["pixabay_api_key"], run, oxir - boshi, log)
+    try:
+        fon = kadr(cfg["pixabay_api_key"], run, oxir - boshi, log)
+    except Exception as e:  # noqa: BLE001 — ro'yxatdagi kadrlar olinmasa ham musiqa va subtitr chiqsin
+        log(f"⚠️ {type(e).__name__}: {e} — zaxira fon")
+        fon = agent.fon_tanla({**cfg, "fon_mavzu": ["city night", "misty forest", "ocean sunset", "night sky"], "min_yorqinlik": 0})
     rang = rang_tanla(fon, run)
     (BASE / "chiqish").mkdir(exist_ok=True)
     chiqish = BASE / "chiqish" / f"status_{datetime.now():%Y%m%d_%H%M%S}.mp4"
