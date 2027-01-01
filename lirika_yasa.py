@@ -179,6 +179,19 @@ def yozuvga_mos(rasm):
     return joy.stddev[0] * 1.3 + max(0, joy.mean[0] - 70) * 0.5 + max(0, 22 - hammasi.mean[0]) * 2 + max(0, hammasi.mean[0] - 120) * 0.4
 
 
+def pixabay_fayl(h):
+    """9:16 ga kesganda ham tiniq qoladigan eng yengil fayl (tik yoki bo'yi 1440 dan)."""
+    f = [v for v in (h.get("videos") or {}).values() if v.get("url") and v.get("thumbnail") and (v.get("height") or 0) >= (1280 if v.get("height", 0) > v.get("width", 0) else 1440) and (v.get("size") or 0) < 170e6]
+    return min(f, key=lambda v: v["height"]) if f else None
+
+
+def tik(im):
+    """Rasmning o'rtasidan 9:16 bo'lak (video ham shunday kesiladi)."""
+    w, h = im.size
+    k = min(w, round(h * 9 / 16))
+    return im.crop(((w - k) // 2, 0, (w - k) // 2 + k, h))
+
+
 def kesiksiz(yol, dav):
     """Video ichida montaj kesimi yo'qmi (bitta uzluksiz kadr kerak)."""
     import agent
