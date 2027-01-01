@@ -1,0 +1,249 @@
+{
+ "vokal": [
+  {
+   "a": 0.0,
+   "b": 10.14,
+   "matn": "birinchi hol yoqadi, nima qilmoqchisan? senchi, nima qilmoqchisan? men daryo bo'yida bittasi bilan kurashmoqchiman.",
+   "jim": 0.0,
+   "ishonch": -0.15,
+   "soz": [
+    [
+     0.0,
+     1.26,
+     "birinchi",
+     0.98
+    ],
+    [
+     1.26,
+     1.38,
+     "hol",
+     0.7
+    ],
+    [
+     1.38,
+     1.66,
+     "yoqadi,",
+     0.63
+    ],
+    [
+     1.72,
+     1.9,
+     "nima",
+     1.0
+    ],
+    [
+     1.9,
+     2.4,
+     "qilmoqchisan?",
+     1.0
+    ],
+    [
+     3.56,
+     3.94,
+     "senchi,",
+     0.59
+    ],
+    [
+     3.98,
+     4.18,
+     "nima",
+     1.0
+    ],
+    [
+     4.18,
+     4.74,
+     "qilmoqchisan?",
+     1.0
+    ],
+    [
+     6.8,
+     7.24,
+     "men",
+     0.58
+    ],
+    [
+     7.24,
+     7.76,
+     "daryo",
+     0.97
+    ],
+    [
+     7.76,
+     7.92,
+     "bo",
+     0.99
+    ],
+    [
+     7.92,
+     8.88,
+     "'yida",
+     1.0
+    ],
+    [
+     8.88,
+     9.3,
+     "bittasi",
+     0.98
+    ],
+    [
+     9.3,
+     9.46,
+     "bilan",
+     1.0
+    ],
+    [
+     9.46,
+     10.14,
+     "kurashmoqchiman.",
+     0.94
+    ]
+   ]
+  },
+  {
+   "a": 10.14,
+   "b": 10.22,
+   "matn": "bo'ladi.",
+   "jim": 0.0,
+   "ishonch": -0.93,
+   "soz": [
+    [
+     10.14,
+     10.14,
+     "bo",
+     0.16
+    ],
+    [
+     10.14,
+     10.22,
+     "'ladi.",
+     0.78
+    ]
+   ]
+  }
+ ],
+ "asl": [
+  {
+   "a": 0.0,
+   "b": 10.16,
+   "matn": "birinchi hol yoqadi, nima qilmoqchisan? senchi, nima qilmoqchisan? daryo bo'yida bittasi bilan uxlashmoqchiman.",
+   "jim": 0.0,
+   "ishonch": -0.13,
+   "soz": [
+    [
+     0.0,
+     1.28,
+     "birinchi",
+     0.99
+    ],
+    [
+     1.28,
+     1.38,
+     "hol",
+     0.52
+    ],
+    [
+     1.38,
+     1.68,
+     "yoqadi,",
+     0.74
+    ],
+    [
+     1.72,
+     1.9,
+     "nima",
+     1.0
+    ],
+    [
+     1.9,
+     2.32,
+     "qilmoqchisan?",
+     1.0
+    ],
+    [
+     3.56,
+     3.94,
+     "senchi,",
+     0.84
+    ],
+    [
+     4.02,
+     4.18,
+     "nima",
+     1.0
+    ],
+    [
+     4.18,
+     4.72,
+     "qilmoqchisan?",
+     1.0
+    ],
+    [
+     6.96,
+     7.8,
+     "daryo",
+     0.96
+    ],
+    [
+     7.8,
+     7.92,
+     "bo",
+     0.95
+    ],
+    [
+     7.92,
+     8.88,
+     "'yida",
+     1.0
+    ],
+    [
+     8.88,
+     9.32,
+     "bittasi",
+     0.97
+    ],
+    [
+     9.32,
+     9.48,
+     "bilan",
+     1.0
+    ],
+    [
+     9.48,
+     10.16,
+     "uxlashmoqchiman.",
+     0.92
+    ]
+   ]
+  },
+  {
+   "a": 10.16,
+   "b": 12.9,
+   "matn": "musiqa",
+   "jim": 0.0,
+   "ishonch": -1.0,
+   "soz": [
+    [
+     10.16,
+     12.9,
+     "musiqa",
+     0.99
+    ]
+   ]
+  },
+  {
+   "a": 12.9,
+   "b": 13.5,
+   "matn": "musiqa",
+   "jim": 0.0,
+   "ishonch": -0.69,
+   "soz": [
+    [
+     12.9,
+     13.5,
+     "musiqa",
+     0.99
+    ]
+   ]
+  }
+ ]
+}

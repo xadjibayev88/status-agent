@@ -1,0 +1,170 @@
+{
+ "vokal": [
+  {
+   "a": 0.0,
+   "b": 7.4,
+   "matn": "ehtimol nimalardir qadriga yetish uchun avval undan mahrum bo'lish kerakdir.",
+   "jim": 0.0,
+   "ishonch": -0.25,
+   "soz": [
+    [
+     0.0,
+     1.82,
+     "ehtimol",
+     1.0
+    ],
+    [
+     1.82,
+     2.5,
+     "nimalardir",
+     0.65
+    ],
+    [
+     2.5,
+     2.98,
+     "qadriga",
+     0.99
+    ],
+    [
+     2.98,
+     3.3,
+     "yetish",
+     0.98
+    ],
+    [
+     3.3,
+     4.16,
+     "uchun",
+     1.0
+    ],
+    [
+     4.16,
+     4.5,
+     "avval",
+     1.0
+    ],
+    [
+     4.5,
+     5.04,
+     "undan",
+     1.0
+    ],
+    [
+     5.04,
+     5.44,
+     "mahrum",
+     0.99
+    ],
+    [
+     5.44,
+     5.6,
+     "bo",
+     1.0
+    ],
+    [
+     5.6,
+     5.72,
+     "'lish",
+     1.0
+    ],
+    [
+     5.72,
+     7.22,
+     "kerakdir",
+     0.99
+    ],
+    [
+     7.22,
+     7.76,
+     ".bilmadim.",
+     0.53
+    ]
+   ]
+  },
+  {
+   "a": 7.4,
+   "b": 9.4,
+   "matn": "bilmadim.",
+   "jim": 0.0,
+   "ishonch": -0.25,
+   "soz": []
+  }
+ ],
+ "asl": [
+  {
+   "a": 0.0,
+   "b": 6.98,
+   "matn": "ehtimol nimalardir qadriga yetish uchun avval undan mahrum bo'lish kerakdir.",
+   "jim": 0.0,
+   "ishonch": -0.24,
+   "soz": [
+    [
+     0.0,
+     1.8,
+     "ehtimol",
+     1.0
+    ],
+    [
+     1.8,
+     2.5,
+     "nimalardir",
+     0.63
+    ],
+    [
+     2.5,
+     2.96,
+     "qadriga",
+     1.0
+    ],
+    [
+     2.96,
+     3.3,
+     "yetish",
+     0.97
+    ],
+    [
+     3.3,
+     4.16,
+     "uchun",
+     1.0
+    ],
+    [
+     4.16,
+     4.5,
+     "avval",
+     1.0
+    ],
+    [
+     4.5,
+     5.04,
+     "undan",
+     1.0
+    ],
+    [
+     5.04,
+     5.44,
+     "mahrum",
+     0.99
+    ],
+    [
+     5.44,
+     5.6,
+     "bo",
+     1.0
+    ],
+    [
+     5.6,
+     5.74,
+     "'lish",
+     1.0
+    ],
+    [
+     5.74,
+     6.98,
+     "kerakdir.",
+     0.99
+    ]
+   ]
+  }
+ ]
+}

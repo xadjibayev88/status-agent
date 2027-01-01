@@ -1,0 +1,318 @@
+{
+ "vokal": [
+  {
+   "a": 0.84,
+   "b": 11.88,
+   "matn": "Dastayevskiy, men g‘amgim bo‘lganimda nimalardir haqida rosa gapirgim kelaveradi. Gapirib-gapirib yurakni bo‘shatish goho eng zo‘r dori bo‘ladi.",
+   "jim": 0.0,
+   "ishonch": -0.11,
+   "soz": [
+    [
+     0.84,
+     1.64,
+     "Dastayevskiy,",
+     0.84
+    ],
+    [
+     1.88,
+     2.2,
+     "men",
+     0.85
+    ],
+    [
+     2.2,
+     3.28,
+     "g‘amgim",
+     0.84
+    ],
+    [
+     3.28,
+     3.88,
+     "bo‘lganimda",
+     0.99
+    ],
+    [
+     3.88,
+     4.94,
+     "nimalardir",
+     0.9
+    ],
+    [
+     4.94,
+     5.28,
+     "haqida",
+     0.98
+    ],
+    [
+     5.28,
+     5.54,
+     "rosa",
+     1.0
+    ],
+    [
+     5.54,
+     6.04,
+     "gapirgim",
+     1.0
+    ],
+    [
+     6.04,
+     6.7,
+     "kelaveradi.",
+     0.99
+    ],
+    [
+     6.98,
+     7.78,
+     "Gapirib",
+     0.96
+    ],
+    [
+     7.78,
+     8.18,
+     "-gapirib",
+     0.99
+    ],
+    [
+     8.18,
+     8.52,
+     "yurakni",
+     1.0
+    ],
+    [
+     8.52,
+     9.04,
+     "bo‘shatish",
+     0.99
+    ],
+    [
+     9.04,
+     10.12,
+     "goho",
+     0.79
+    ],
+    [
+     10.12,
+     10.72,
+     "eng",
+     0.88
+    ],
+    [
+     10.72,
+     11.1,
+     "zo‘r",
+     0.91
+    ],
+    [
+     11.1,
+     11.48,
+     "dori",
+     0.97
+    ],
+    [
+     11.48,
+     11.88,
+     "bo‘ladi.",
+     1.0
+    ]
+   ]
+  },
+  {
+   "a": 11.88,
+   "b": 13.88,
+   "matn": "Azirg’irg’irga o’rg’irga o’zida",
+   "jim": 0.0,
+   "ishonch": -1.18,
+   "soz": [
+    [
+     11.88,
+     13.88,
+     "Azirg’irg’irga",
+     0.4
+    ],
+    [
+     13.88,
+     13.88,
+     "o’rg’irga",
+     0.62
+    ],
+    [
+     13.88,
+     13.88,
+     "o’zida",
+     0.52
+    ]
+   ]
+  }
+ ],
+ "asl": [
+  {
+   "a": 1.0,
+   "b": 11.88,
+   "matn": "Dastayevskiy, men g‘amgim bo‘lganimda nimalardir haqida rosa gapirgim kelaveradi. Gapirib-gapirib yurakni bo‘shatish goho eng zo‘r dori bo‘ladi.",
+   "jim": 0.0,
+   "ishonch": -0.14,
+   "soz": [
+    [
+     1.0,
+     1.9,
+     "Dastayevskiy,",
+     0.77
+    ],
+    [
+     1.9,
+     2.18,
+     "men",
+     0.8
+    ],
+    [
+     2.18,
+     3.28,
+     "g‘amgim",
+     0.82
+    ],
+    [
+     3.28,
+     3.88,
+     "bo‘lganimda",
+     0.99
+    ],
+    [
+     3.88,
+     4.94,
+     "nimalardir",
+     0.88
+    ],
+    [
+     4.94,
+     5.3,
+     "haqida",
+     0.98
+    ],
+    [
+     5.3,
+     5.54,
+     "rosa",
+     1.0
+    ],
+    [
+     5.54,
+     6.04,
+     "gapirgim",
+     1.0
+    ],
+    [
+     6.04,
+     6.7,
+     "kelaveradi.",
+     0.99
+    ],
+    [
+     6.94,
+     7.78,
+     "Gapirib",
+     0.95
+    ],
+    [
+     7.78,
+     8.18,
+     "-gapirib",
+     0.98
+    ],
+    [
+     8.18,
+     8.52,
+     "yurakni",
+     0.99
+    ],
+    [
+     8.52,
+     9.04,
+     "bo‘shatish",
+     0.99
+    ],
+    [
+     9.04,
+     10.12,
+     "goho",
+     0.71
+    ],
+    [
+     10.12,
+     10.72,
+     "eng",
+     0.86
+    ],
+    [
+     10.72,
+     11.08,
+     "zo‘r",
+     0.89
+    ],
+    [
+     11.08,
+     11.48,
+     "dori",
+     0.98
+    ],
+    [
+     11.48,
+     11.88,
+     "bo‘ladi.",
+     1.0
+    ]
+   ]
+  },
+  {
+   "a": 11.88,
+   "b": 11.9,
+   "matn": "O’zirg’irg’irg’irg’irg’irg’irga",
+   "jim": 0.0,
+   "ishonch": -1.12,
+   "soz": [
+    [
+     11.88,
+     12.58,
+     "O’zirg’irg’irg’irg’irg’irg’irga",
+     0.55
+    ]
+   ]
+  },
+  {
+   "a": 12.58,
+   "b": 12.6,
+   "matn": "Azirg’o’zirg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’",
+   "jim": 0.0,
+   "ishonch": -0.3,
+   "soz": [
+    [
+     12.58,
+     13.28,
+     "Azirg’o’zirg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’",
+     0.88
+    ]
+   ]
+  },
+  {
+   "a": 13.28,
+   "b": 13.3,
+   "matn": "Bunday bo’lash",
+   "jim": 0.0,
+   "ishonch": -1.87,
+   "soz": [
+    [
+     13.28,
+     13.28,
+     "Bunday",
+     0.37
+    ],
+    [
+     13.28,
+     13.88,
+     "bo’lash",
+     0.37
+    ]
+   ]
+  }
+ ]
+}
