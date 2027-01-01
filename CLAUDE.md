@@ -1,6 +1,6 @@
 # status-agent — Claude uchun
 
-Egasi o'zbekcha yozadi; javoblar o'zbekcha (lotin). Bu repo **@h6yotiy** Instagram akkauntiga hikmatli so'zlar statuslarini (fon video + musiqa, 9:16 Reels) kuniga 3–4 marta joylaydi. Ofis qoidalari va umumiy miya: `xadjibayev88/status-videos`.
+Egasi o'zbekcha yozadi; javoblar o'zbekcha (lotin). Bu repo **@h6yotiy** Instagram akkauntiga qo'shiq va subtitrli Reels'larni (9:16) kuniga 3 marta joylaydi: 12:00, 18:00, 21:00. Ofis qoidalari va umumiy miya: `xadjibayev88/status-videos`.
 
 - `agent.py` — video yasash va joylash; `matnlar.json` — iqtiboslar navbati (har biri muallifi tasdiqlangan bo'lishi shart, `iqtibos-muharriri` agenti to'ldiradi).
 - **Video usuli — «Lirika» (egasi 2027-01-02: «hikmatli so'zlar o'rniga musiqa va uning subtitri, xatolarsiz, kerakli paytda»; ko'rinish @us77xw uslubida: shaharlar, tabiat)**: `lirika_yasa.py` — qo'shiq qatori + o'zbekcha tarjimasi, bitta uzluksiz haqiqiy tungi kadr, kichik ingichka yozuv tepadan ~30% da. Matn faqat tekshirilgan `lirika/tanlov.json` dan, kadrlar qo'lda tanlangan `lirika/fonlar.json` dan (`lirika/README.md`). Chizilgan 3D fonlarni egasi rad etgan. Iqtibos videosi endi chiqmaydi. Ko'rish: Actions → «Lirika sinovi».
