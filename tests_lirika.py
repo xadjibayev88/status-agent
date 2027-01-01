@@ -49,9 +49,11 @@ class Navbat(unittest.TestCase):
         self.assertEqual(len(set(k)), 18)
 
     def test_fonlar(self):
-        g = [L.sorov(r) for r in range(60)]
-        self.assertTrue(all(a != b for a, b in zip(g, g[1:])))
-        self.assertGreater(len(set(g)), 30)
+        guruh = {i: k for k, v in L.FONLAR.items() for i, _ in v}
+        g = [L.kadrlar(r, 20)[0] for r in range(80)]
+        self.assertTrue(all(guruh[a] != guruh[b] for a, b in zip(g, g[1:])))
+        self.assertGreater(len(set(g)), 45)
+        self.assertGreaterEqual(len(L.kadrlar(3, 33)), 8)
 
     def test_hikmatli_soz_chiqmaydi(self):
         self.assertEqual(L.usul(), "lirika" if Q else "kino")

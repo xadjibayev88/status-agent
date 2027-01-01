@@ -3,7 +3,7 @@
 Egasi 2027-01-02: «hikmatli so'zlar va status o'rniga musiqa va uning subtitri bo'lsin, xatolarsiz kerakli paytda ko'rinsin, fonlar ham noodatiy, motion».
 
 Fon (egasi 2027-01-02: «tashlagan kanaldagidek ko'rinishlar, shaharlar, tabiat va boshqa»): bitta uzluksiz haqiqiy kadr — shahar, tabiat, yo'l, osmon —
-Pexels'dan (bepul litsenziya), kinodagidek bir rangga moyil. Birovning videosi olinmaydi. Kadr topilmasa zaxira — kino/olam/klip.js sahnalari. Yozuv tepadan ~31% da, kichik va ingichka; asl qator ustida,
+Pixabay'dan (bepul litsenziya), kinodagidek bir rangga moyil. Birovning videosi olinmaydi. Kadr topilmasa zaxira — kino/olam/klip.js sahnalari. Yozuv tepadan ~31% da, kichik va ingichka; asl qator ustida,
 tarjimasi tagida; qo'shiq darrov boshlanadi, 10–32 soniya. Ekranda chaqiriq yo'q, faqat xira kanal nomi.
 Matn faqat tekshirilgan lirika/musicN.json dan olinadi (lirika/README.md). Fon — Pexels (bepul litsenziya), birovning videosi olinmaydi.
 
@@ -27,13 +27,8 @@ SAHNALAR = {"meduza": ["binafsha", "dengiz", "gul"], "eshik": ["tun", "binafsha"
 RANGLAR = {  # (soya, yorug'): kadr shu ikki rang orasiga bo'yaladi
     "olxori": ((20, 4, 22), (232, 168, 214)), "tun": ((8, 9, 34), (176, 186, 240)), "dengiz": ((3, 18, 30), (160, 214, 226)),
     "sham": ((26, 11, 5), (246, 200, 150)), "gul": ((28, 6, 15), (244, 178, 184)), "ormon": ((5, 20, 15), (178, 220, 190)), "kumush": ((12, 12, 16), (216, 216, 224))}
-FONLAR = {  # har videoda guruh almashadi: shahar → tabiat → yo'l → osmon va suv
-    "shahar": ["city skyline night", "city night aerial", "istanbul evening", "tokyo street night", "rain street neon", "paris night", "new york night", "old town street night", "bridge night lights", "dubai night", "foggy street night", "rooftop city sunset"],
-    "tabiat": ["misty forest", "mountain lake fog", "snow falling forest", "waterfall dark", "autumn forest rain", "mountains clouds sunset", "pine forest aerial fog", "desert dunes sunset", "river mountains evening", "field wind sunset", "winter mountains", "forest sunlight rays"],
-    "yol": ["night road driving", "car window rain night", "train window landscape", "highway night lights", "mountain road aerial", "snowy road night", "city traffic night", "forest road fog"],
-    "osmon": ["moon clouds night", "starry sky mountains", "ocean waves sunset", "stormy sea", "northern lights", "birds flying sunset", "sea night moon", "lightning storm clouds", "fireworks night city", "lake reflection sunset"],
-}
-FON = [x for v in FONLAR.values() for x in v]
+FONLAR = json.loads((BASE / "lirika" / "fonlar.json").read_text(encoding="utf-8"))  # ko'z bilan tanlangan Pixabay kadrlari: guruh → [id, soniya]
+SEKIN = 1.7  # kadr ko'pi bilan shuncha barobar sekinlashtiriladi
 ASL, UZ = "Lirika Sans", "Lirika Serif"   # lirika/shrift: lotin, kirill, turk va qozoq harflari bor
 
 
@@ -164,11 +159,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return bosh + "\n".join(e) + "\n"
 
 
-def sorov(run, k=0):
-    """Ketma-ket videolar boshqa-boshqa guruhdan."""
+def kadrlar(run, dav):
+    """Shu video uchun kadrlar navbati: guruh har safar almashadi, guruh ichida ham hammasi aylanib chiqadi; videoga yetmaydigani o'tkaziladi."""
     guruh = list(FONLAR)
-    v = FONLAR[guruh[(run + k) % len(guruh)]]
-    return v[(run // len(guruh) * 5 + k) % len(v)]
+    q = []
+    for k in range(len(guruh)):
+        v = [i for i, d in FONLAR[guruh[(run + k) % len(guruh)]] if d * SEKIN >= dav]
+        n = run // len(guruh)
+        q += [v[(n + x) % len(v)] for x in range(min(3, len(v)))]
+    return q
 
 
 def yozuvga_mos(rasm):
@@ -200,42 +199,41 @@ def kesiksiz(yol, dav):
     return "pts_time" not in r.stdout
 
 
-def pexels(kalit, run, dav, log):
-    """Bitta uzluksiz, video davomiyligiga yetadigan, yozuv joyi sokin tik kadr."""
-    import io
-
+def kadr(kalit, run, dav, log):
+    """Tanlangan ro'yxatdan navbatdagi kadrni yuklab oladi."""
     import requests
-    from PIL import Image
-    for k in range(6):
-        soz = sorov(run, k)
-        r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": kalit},
-                         params={"query": soz, "orientation": "portrait", "size": "medium", "per_page": 40}, timeout=30)
-        r.raise_for_status()
-        mos = []
-        for v in r.json().get("videos", []):
-            f = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and (f.get("height") or 0) > (f.get("width") or 0) and 1000 <= (f.get("width") or 0) <= 1500]
-            if f and v.get("image") and v.get("duration", 0) * 1.6 >= dav:  # ko'pi bilan 1,6 barobar sekinlashtiriladi
-                mos.append((v["id"], min(f, key=lambda x: x["width"])["link"], v["image"]))
-        random.Random(run).shuffle(mos)
-        ball = []
-        for vid, url, rasm in mos[:14]:
-            try:
-                ball.append((yozuvga_mos(Image.open(io.BytesIO(requests.get(rasm, timeout=20).content))), vid, url))
-            except Exception:  # noqa: BLE001 — bitta rasm ochilmasa keyingisi
-                continue
-        for b, vid, url in sorted(ball)[:3]:
-            yol = BASE / "fon_videolar" / f"lirika_{vid}.mp4"
-            yol.parent.mkdir(exist_ok=True)
+    for vid in kadrlar(run, dav):
+        yol = BASE / "fon_videolar" / f"lirika_{vid}.mp4"
+        yol.parent.mkdir(exist_ok=True)
+        try:
             if not yol.exists():
-                with requests.get(url, stream=True, timeout=180) as s:
+                r = requests.get("https://pixabay.com/api/videos/", params={"key": kalit, "id": vid}, timeout=30)
+                r.raise_for_status()
+                with requests.get(pixabay_fayl(r.json()["hits"][0])["url"], stream=True, timeout=240) as s:
                     s.raise_for_status()
                     with open(yol, "wb") as fh:
                         for c in s.iter_content(1 << 20):
                             fh.write(c)
             if kesiksiz(yol, dav):
-                log(f"Fon: Pexels {vid} — «{soz}» (ball {b:.0f})")
+                log(f"Fon: Pixabay {vid}")
                 return yol
-    raise RuntimeError("Pexels'dan mos kadr topilmadi")
+            log(f"Pixabay {vid}: ichida kesim bor, keyingisi")
+        except Exception as e:  # noqa: BLE001 — bitta kadr o'chirilgan bo'lsa keyingisi; kalit xabarga chiqmasin
+            log(f"Pixabay {vid} olinmadi: {type(e).__name__}")
+            yol.unlink(missing_ok=True)
+    raise RuntimeError("Pixabay'dan kadr olinmadi")
+
+
+def rang_tanla(fon, run):
+    """Kadrning o'z rangiga yaqin tus: iliq kadrga iliq, sovug'iga sovuq."""
+    import agent
+    from PIL import Image
+    xom = subprocess.run([agent.ffmpeg_exe(), "-v", "error", "-ss", "2", "-i", str(fon), "-frames:v", "1", "-vf", "scale=32:32", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, timeout=60).stdout
+    if len(xom) < 3072:
+        return list(RANGLAR)[run % len(RANGLAR)]
+    r, g, b = Image.frombytes("RGB", (32, 32), xom[:3072]).resize((1, 1), Image.BOX).getpixel((0, 0))
+    v = ("sham", "gul", "olxori") if r > b * 1.15 else ("ormon", "dengiz") if g > max(r, b) else ("tun", "dengiz", "olxori") if b > r * 1.1 else ("kumush", "tun", "olxori")
+    return v[run % len(v)]
 
 
 def chiz(stem, d, fon, chiqish, rang, kanal, aylanish=0, log=print):
@@ -253,7 +251,7 @@ def chiz(stem, d, fon, chiqish, rang, kanal, aylanish=0, log=print):
     lut = ":".join(f"{c}='{a}+({b}-{a})*pow(val/255,{gam:.2f})*0.95'" for c, a, b in zip("rgb", s0, s1))
     esc = lambda p: str(p).replace("\\", "/").replace(":", r"\:").replace("'", r"\'")  # noqa: E731
     vf = (f"[0:v]setpts={sek:.4f}*(PTS-STARTPTS),scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},"
-          f"format=gbrp,split[x][y];[x]eq=contrast=1.06:saturation=0.85:gamma={min(1.0, 1.25 / gam):.2f},format=gbrp[x1];[y]hue=s=0,format=gbrp,lutrgb={lut}[y1];[x1][y1]blend=all_mode=normal:all_opacity=0.38,format=gbrp,vignette=PI/4.6,noise=alls=4:allf=t,"
+          f"format=gbrp,split[x][y];[x]eq=contrast=1.06:saturation=0.85:gamma={min(1.0, 1.25 / gam):.2f},format=gbrp[x1];[y]hue=s=0,format=gbrp,lutrgb={lut}[y1];[x1][y1]blend=all_mode=normal:all_opacity=0.66,format=gbrp,vignette=PI/4.6,noise=alls=4:allf=t,"
           f"fade=t=out:st={dav - 0.9:.2f}:d=0.9,ass='{esc(af)}':fontsdir='{esc(BASE / 'lirika' / 'shrift')}',format=yuv420p[v]")
     au = f"afade=t=in:d={0.05 if boshi == 0 else 0.35},loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={max(0, dav - 0.9):.2f}:d=0.9"
     kir = ["-stream_loop", "-1", "-i", str(fon)] if fon.suffix.lower() in (".mp4", ".mov", ".webm") else ["-loop", "1", "-framerate", str(FPS), "-i", str(fon)]
@@ -348,9 +346,9 @@ def yasa_kadr(cfg, run, log=print):
     import agent
     q = qoshiqlar()
     stem, aylanish = tanla(run, q)
-    rang = list(RANGLAR)[(run * 3 + aylanish) % len(RANGLAR)]
     boshi, oxir, _ = oyna(q[stem], agent.media_duration(BASE / f"{stem}.mp3"), aylanish)
-    fon = pexels(cfg["pexels_api_key"], run, oxir - boshi, log)
+    fon = kadr(cfg["pixabay_api_key"], run, oxir - boshi, log)
+    rang = rang_tanla(fon, run)
     (BASE / "chiqish").mkdir(exist_ok=True)
     chiqish = BASE / "chiqish" / f"status_{datetime.now():%Y%m%d_%H%M%S}.mp4"
     _, muqova, qator = chiz(stem, q[stem], fon, chiqish, rang, cfg.get("kanal_nomi", ""), aylanish, log)

@@ -30,7 +30,7 @@ jobs:
       - run: pip install -q -r requirements.txt
       - name: Video
         env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           N: ${{ matrix.n }}
         run: |
           python - <<'PY'
