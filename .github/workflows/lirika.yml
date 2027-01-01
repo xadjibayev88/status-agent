@@ -1,0 +1,57 @@
+name: Qo'shiq matnini eshitish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  eshit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        bolak: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: lirika-large-v3
+      - run: command -v ffmpeg || { sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; }
+      - run: pip install -q "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs==4.0.1 soundfile faster-whisper
+      - run: python lirika/tingla.py ${{ matrix.bolak }} 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xom-${{ matrix.bolak }}
+          path: lirika/xom/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  saqla:
+    needs: eshit
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: xom-*
+          path: lirika/xom
+          merge-multiple: true
+      - run: |
+          git config user.name "lirika-bot"
+          git config user.email "lirika-bot@users.noreply.github.com"
+          git add lirika/xom
+          git diff --cached --quiet && exit 0
+          git commit -m "lirika: eshitilgan xom matnlar"
+          git pull -q --rebase
+          git push
