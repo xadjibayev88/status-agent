@@ -22,7 +22,9 @@ def vokal(src, tmp):
 
 
 def eshit(model, audio, til, vad):
-    segs, info = model.transcribe(str(audio), language=til, word_timestamps=True, vad_filter=vad, beam_size=5, temperature=[0.0, 0.2, 0.4], condition_on_previous_text=False)
+    import numpy as np
+    xom = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, capture_output=True).stdout  # PyAV versiyasiga bog'lanmaslik uchun
+    segs, info = model.transcribe(np.frombuffer(xom, dtype=np.float32), language=til, word_timestamps=True, vad_filter=vad, beam_size=5, temperature=[0.0, 0.2, 0.4], condition_on_previous_text=False)
     q = [{"a": round(s.start, 2), "b": round(s.end, 2), "matn": s.text.strip(), "jim": round(s.no_speech_prob, 2), "ishonch": round(s.avg_logprob, 2),
           "soz": [[round(w.start, 2), round(w.end, 2), w.word.strip(), round(w.probability, 2)] for w in s.words or []]} for s in segs]
     til_eh = sorted((info.all_language_probs or [(info.language, 1.0)]), key=lambda x: -x[1])[:4]
