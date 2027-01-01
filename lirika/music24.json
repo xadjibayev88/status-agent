@@ -1,0 +1,29 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 3.86,
+   "asl": "Calling out my name in the summer rain",
+   "uz": "Yozgi yomg'irda ismimni chaqirib"
+  },
+  {
+   "a": 3.86,
+   "b": 6.6,
+   "asl": "Ciao amore",
+   "uz": "Salom, muhabbatim"
+  },
+  {
+   "a": 7.98,
+   "b": 10.3,
+   "asl": "Salvatore can wait",
+   "uz": "Salvatore kutib turar"
+  },
+  {
+   "a": 10.68,
+   "b": 14.76,
+   "asl": "Now it's time to eat soft ice cream",
+   "uz": "Endi yumshoq muzqaymoq yeymiz"
+  }
+ ]
+}

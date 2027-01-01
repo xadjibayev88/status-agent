@@ -1,0 +1,72 @@
+{
+ "til": "en",
+ "gacha": 37.9,
+ "qatorlar": [
+  {
+   "a": 0.02,
+   "b": 3.54,
+   "asl": "Don't cry, snowman, not in front of me",
+   "uz": "Yig'lama, qor odam, mening oldimda"
+  },
+  {
+   "a": 3.54,
+   "b": 7.08,
+   "asl": "Who'll catch your tears if you can't catch me, darling?",
+   "uz": "Meni tuta olmasang, yoshingni kim artadi?"
+  },
+  {
+   "a": 7.84,
+   "b": 10.02,
+   "asl": "If you can't catch me, darling?",
+   "uz": "Meni tuta olmasang, jonim?"
+  },
+  {
+   "a": 11.64,
+   "b": 14.74,
+   "asl": "Don't cry, snowman, don't leave me this way",
+   "uz": "Yig'lama, qor odam, meni bunday tashlab ketma"
+  },
+  {
+   "a": 14.74,
+   "b": 18.34,
+   "asl": "A puddle of water can't hold me close, baby",
+   "uz": "Ko'lmak suv meni quchib turolmaydi"
+  },
+  {
+   "a": 18.34,
+   "b": 21.2,
+   "asl": "Can't hold me close, baby",
+   "uz": "Quchib turolmaydi, jonim"
+  },
+  {
+   "a": 21.2,
+   "b": 26.35,
+   "asl": "I want you to know that I'm never leaving",
+   "uz": "Bilib qo'y, men hech qachon ketmayman"
+  },
+  {
+   "a": 26.35,
+   "b": 29.33,
+   "asl": "'Cause I'm Mrs. Snow, till death we'll be freezing",
+   "uz": "Men qor xonimman, o'lguncha muzlab yuramiz"
+  },
+  {
+   "a": 29.33,
+   "b": 32.19,
+   "asl": "Yeah, you are my home, my home for all seasons",
+   "uz": "Sen mening uyimsan, hamma faslda"
+  },
+  {
+   "a": 32.19,
+   "b": 34.81,
+   "asl": "So come on, let's go",
+   "uz": "Qani, yur, ketdik"
+  },
+  {
+   "a": 34.81,
+   "b": 37.77,
+   "asl": "Let's go below zero and hide from the sun",
+   "uz": "Noldan pastga tushib, quyoshdan yashirinamiz"
+  }
+ ]
+}

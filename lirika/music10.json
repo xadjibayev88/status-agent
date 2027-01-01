@@ -1,0 +1,48 @@
+{
+ "til": "tr",
+ "gacha": 29.8,
+ "qatorlar": [
+  {
+   "a": 2.22,
+   "b": 3.92,
+   "asl": "Ah canım sevgilim",
+   "uz": "Oh jonim, sevgilim"
+  },
+  {
+   "a": 3.92,
+   "b": 8.3,
+   "asl": "Derin bir okyanustayım hiç kimse gelmiyor",
+   "uz": "Tub bir okeandaman, hech kim kelmayapti"
+  },
+  {
+   "a": 8.3,
+   "b": 12.6,
+   "asl": "Bırak beni konuşayım en azından bugün",
+   "uz": "Qo'y, gapiray, hech bo'lmasa bugun"
+  },
+  {
+   "a": 12.6,
+   "b": 16.94,
+   "asl": "Bugün de sonbahardayım soracak olursan",
+   "uz": "Bugun ham kuzdaman, agar so'rasang"
+  },
+  {
+   "a": 16.94,
+   "b": 21.54,
+   "asl": "Ben şimdi uzaklardayım ah canım sevgilim",
+   "uz": "Men hozir uzoqlardaman, oh jonim"
+  },
+  {
+   "a": 21.54,
+   "b": 25.54,
+   "asl": "Derin bir okyanustayım hiç kimse gelmiyor",
+   "uz": "Tub bir okeandaman, hech kim kelmayapti"
+  },
+  {
+   "a": 25.54,
+   "b": 29.56,
+   "asl": "Bırak beni konuşayım en azından bugün",
+   "uz": "Qo'y, gapiray, hech bo'lmasa bugun"
+  }
+ ]
+}

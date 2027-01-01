@@ -1,0 +1,35 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.74,
+   "b": 4.8,
+   "asl": "Those little high-waisted shorts, oh",
+   "uz": "O'sha kalta shortik, oh"
+  },
+  {
+   "a": 4.8,
+   "b": 7.58,
+   "asl": "She knows what I think about",
+   "uz": "U nimani o'ylashimni biladi"
+  },
+  {
+   "a": 7.9,
+   "b": 9.68,
+   "asl": "And what I think about",
+   "uz": "Nimani o'ylashimni"
+  },
+  {
+   "a": 9.68,
+   "b": 11.86,
+   "asl": "One love, two mouths",
+   "uz": "Bitta sevgi, ikki lab"
+  },
+  {
+   "a": 12.14,
+   "b": 13.62,
+   "asl": "One love, one house",
+   "uz": "Bitta sevgi, bitta uy"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 3.6,
+   "b": 7.2,
+   "asl": "Never was there ever a girl so pretty",
+   "uz": "Bunchalik go'zal qiz bo'lganmi hech?"
+  },
+  {
+   "a": 7.2,
+   "b": 10.4,
+   "asl": "Do you think we'll be in love forever?",
+   "uz": "Nima deysan, umrbod sevishamizmi?"
+  },
+  {
+   "a": 10.86,
+   "b": 13.28,
+   "asl": "Do you think we'll be in love?",
+   "uz": "Nima deysan, sevishamizmi?"
+  }
+ ]
+}

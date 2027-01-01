@@ -1,0 +1,35 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.3,
+   "b": 2.46,
+   "asl": "Loses someone dear",
+   "uz": "Kimdir yaqinini yo'qotadi"
+  },
+  {
+   "a": 2.68,
+   "b": 6.55,
+   "asl": "The winner takes it all",
+   "uz": "G'olib hammasini oladi"
+  },
+  {
+   "a": 8.66,
+   "b": 10.58,
+   "asl": "The loser has to fall",
+   "uz": "Yutqazgan yiqilishi kerak"
+  },
+  {
+   "a": 12.38,
+   "b": 15.02,
+   "asl": "It's simple and it's plain",
+   "uz": "Bu oddiy va ayon"
+  },
+  {
+   "a": 16.16,
+   "b": 19.1,
+   "asl": "Why should I complain?",
+   "uz": "Nega nolishim kerak?"
+  }
+ ]
+}

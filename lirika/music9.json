@@ -1,0 +1,54 @@
+{
+ "til": "ru",
+ "gacha": 31.0,
+ "qatorlar": [
+  {
+   "a": 1.01,
+   "b": 3.69,
+   "asl": "От меня ветер злых перемен",
+   "uz": "Yovuz o'zgarishlar shamoli mendan"
+  },
+  {
+   "a": 4.97,
+   "b": 8.87,
+   "asl": "Тебя уносит, не оставив мне",
+   "uz": "Seni olib ketyapti, menga esa"
+  },
+  {
+   "a": 8.87,
+   "b": 11.01,
+   "asl": "Даже тени взамен",
+   "uz": "Hatto soyangni ham qoldirmay"
+  },
+  {
+   "a": 11.01,
+   "b": 14.19,
+   "asl": "И он не спросит",
+   "uz": "Va u so'rab ham o'tirmaydi"
+  },
+  {
+   "a": 14.19,
+   "b": 18.29,
+   "asl": "Может быть я хочу улететь за тобой",
+   "uz": "Balki men ortingdan uchib ketgim kelar"
+  },
+  {
+   "a": 19.99,
+   "b": 22.07,
+   "asl": "Желтой осенней листвой",
+   "uz": "Sariq kuz yaprog'i bo'lib"
+  },
+  {
+   "a": 23.53,
+   "b": 25.83,
+   "asl": "Птицей за синей мечтой",
+   "uz": "Moviy orzu ortidan qush bo'lib"
+  },
+  {
+   "a": 27.97,
+   "b": 30.55,
+   "asl": "Позови меня с собой",
+   "uz": "Meni ham o'zing bilan chaqir"
+  }
+ ]
+}

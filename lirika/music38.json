@@ -1,0 +1,29 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.91,
+   "b": 5.11,
+   "asl": "I hold on to little pieces of what we were",
+   "uz": "Biz bo'lgan narsaning parchalarini asrayman"
+  },
+  {
+   "a": 6.49,
+   "b": 8.75,
+   "asl": "I know we're long gone",
+   "uz": "Bilaman, biz allaqachon tugaganmiz"
+  },
+  {
+   "a": 8.83,
+   "b": 10.03,
+   "asl": "But take it easy",
+   "uz": "Lekin ohista ayt"
+  },
+  {
+   "a": 10.03,
+   "b": 13.85,
+   "asl": "Because it hurts, don't cut me down",
+   "uz": "Chunki og'riyapti, meni yiqitma"
+  }
+ ]
+}

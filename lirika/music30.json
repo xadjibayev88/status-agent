@@ -1,0 +1,41 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 3.56,
+   "asl": "Может, когда-то на этой планете",
+   "uz": "Balki qachondir shu sayyorada"
+  },
+  {
+   "a": 3.56,
+   "b": 6.92,
+   "asl": "В самой огромной-огромной беде",
+   "uz": "Eng katta, eng og'ir kulfatda"
+  },
+  {
+   "a": 6.92,
+   "b": 11.1,
+   "asl": "В самой заброшенной ветхой избушке",
+   "uz": "Eng tashlandiq, eski kulbada"
+  },
+  {
+   "a": 11.1,
+   "b": 14.16,
+   "asl": "Рядом со мной будут не те",
+   "uz": "Yonimda boshqa odamlar bo'ladi"
+  },
+  {
+   "a": 14.38,
+   "b": 18.02,
+   "asl": "И я вспомню дом, в котором я рос",
+   "uz": "Va men o'sgan uyimni eslayman"
+  },
+  {
+   "a": 18.34,
+   "b": 20.24,
+   "asl": "Я вспомню всё, что...",
+   "uz": "Hammasini eslayman…"
+  }
+ ]
+}

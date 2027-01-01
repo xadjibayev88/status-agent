@@ -1,0 +1,60 @@
+{
+ "til": "en",
+ "gacha": 21.2,
+ "qatorlar": [
+  {
+   "a": 1.23,
+   "b": 2.55,
+   "asl": "Hit the road, Jack",
+   "uz": "Yo'lga tush, Jek"
+  },
+  {
+   "a": 2.95,
+   "b": 6.49,
+   "asl": "And don't you come back no more, no more",
+   "uz": "Va boshqa qaytib kelma"
+  },
+  {
+   "a": 6.51,
+   "b": 7.57,
+   "asl": "Hit the road, Jack",
+   "uz": "Yo'lga tush, Jek"
+  },
+  {
+   "a": 7.91,
+   "b": 9.43,
+   "asl": "Don't you come back no more",
+   "uz": "Va boshqa qaytib kelma"
+  },
+  {
+   "a": 10.43,
+   "b": 11.37,
+   "asl": "What you say?",
+   "uz": "Nima deding?"
+  },
+  {
+   "a": 11.55,
+   "b": 12.69,
+   "asl": "Hit the road, Jack",
+   "uz": "Yo'lga tush, Jek"
+  },
+  {
+   "a": 12.93,
+   "b": 16.49,
+   "asl": "And don't you come back no more, no more",
+   "uz": "Va boshqa qaytib kelma"
+  },
+  {
+   "a": 16.53,
+   "b": 17.61,
+   "asl": "Hit the road, Jack",
+   "uz": "Yo'lga tush, Jek"
+  },
+  {
+   "a": 17.97,
+   "b": 19.85,
+   "asl": "Don't you come back no more",
+   "uz": "Va boshqa qaytib kelma"
+  }
+ ]
+}

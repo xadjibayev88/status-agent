@@ -1,0 +1,29 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.4,
+   "b": 1.72,
+   "asl": "Целуй меня, целуй меня",
+   "uz": "O'p meni, o'p meni"
+  },
+  {
+   "a": 1.72,
+   "b": 5.54,
+   "asl": "Целуй меня, целуй меня",
+   "uz": "O'p meni, o'p meni"
+  },
+  {
+   "a": 5.7,
+   "b": 8.36,
+   "asl": "Пока лучи не целятся в нас",
+   "uz": "Nurlar bizni nishonga olmasdan"
+  },
+  {
+   "a": 8.64,
+   "b": 11.52,
+   "asl": "Пока еще что-то чувствую",
+   "uz": "Hali nimadir his qilayotganimda"
+  }
+ ]
+}

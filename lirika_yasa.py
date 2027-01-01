@@ -69,10 +69,12 @@ def tanla(run, q):
     return tartib[i], aylanish
 
 
-def oyna(qator, uzunlik, aylanish=0):
+def oyna(d, uzunlik, aylanish=0):
     """Videoga tushadigan bo'lak: (boshi, oxiri, qatorlar). Birinchi so'zgacha ko'pi bilan 1,2 s; qator o'rtasidan kesilmaydi."""
+    qator, uzunlik = d["qatorlar"], min(uzunlik, d.get("gacha", uzunlik))  # dan/gacha — matni aniq bo'lgan oraliq
+
     def bolak(i):
-        boshi = max(0.0, qator[i]["a"] - 1.2)
+        boshi = max(0.0, d.get("dan", 0.0), qator[i]["a"] - 1.2)
         if i and boshi < qator[i - 1]["b"]:
             boshi = (qator[i - 1]["b"] + qator[i]["a"]) / 2
         j = i
@@ -100,7 +102,7 @@ def topshiriq(run):
     q, tahlil = qoshiqlar(), json.loads((BASE / "musiqa.json").read_text(encoding="utf-8"))
     stem, aylanish = tanla(run, q)
     m = tahlil[f"{stem}.mp3"]
-    boshi, oxir, _ = oyna(q[stem]["qatorlar"], m["uzunlik"], aylanish)
+    boshi, oxir, _ = oyna(q[stem], m["uzunlik"], aylanish)
     dav, (nom, rang) = round(oxir - boshi, 2), sahna(run)
     ish = {"olam": "klip", "sahna": nom, "rang": rang, "matn": "", "muallif": "", "kanal": "", "uzunlik": dav, "urug": run % 9973 + 1, "fps": FPS,
            "zarb": [round(z - boshi, 3) for z in m["zarb"] if boshi <= z < oxir], "kuch": m["kuch"][int(boshi * 10):int(oxir * 10) + 1]}
@@ -227,7 +229,7 @@ def chiz(stem, d, fon, chiqish, rang, kanal, aylanish=0, log=print):
     """Tayyor MP4. Qaytaradi: (davomiylik, muqova soniyasi, qatorlar)."""
     import agent
     ff, mp3 = agent.ffmpeg_exe(), BASE / f"{stem}.mp3"
-    boshi, oxir, qator = oyna(d["qatorlar"], agent.media_duration(mp3), aylanish)
+    boshi, oxir, qator = oyna(d, agent.media_duration(mp3), aylanish)
     dav = round(oxir - boshi, 2)
     af = Path(str(chiqish) + ".ass")
     af.write_text(ass(qator, boshi, dav, kanal, parda=True), encoding="utf-8")
@@ -334,7 +336,7 @@ def yasa_kadr(cfg, run, log=print):
     q = qoshiqlar()
     stem, aylanish = tanla(run, q)
     rang = list(RANGLAR)[(run * 3 + aylanish) % len(RANGLAR)]
-    boshi, oxir, _ = oyna(q[stem]["qatorlar"], agent.media_duration(BASE / f"{stem}.mp3"), aylanish)
+    boshi, oxir, _ = oyna(q[stem], agent.media_duration(BASE / f"{stem}.mp3"), aylanish)
     fon = pexels(cfg["pexels_api_key"], run, oxir - boshi, log)
     (BASE / "chiqish").mkdir(exist_ok=True)
     chiqish = BASE / "chiqish" / f"status_{datetime.now():%Y%m%d_%H%M%S}.mp4"

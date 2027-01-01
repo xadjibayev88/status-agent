@@ -1,0 +1,23 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 4.3,
+   "b": 6.66,
+   "asl": "I'd like to tell you just a word",
+   "uz": "Senga bir og'iz gapim bor edi"
+  },
+  {
+   "a": 6.78,
+   "b": 8.8,
+   "asl": "I am so sorry to disturb",
+   "uz": "Bezovta qilganim uchun uzr"
+  },
+  {
+   "a": 9.22,
+   "b": 11.44,
+   "asl": "You may be thinking I'm a fool",
+   "uz": "Balki meni ahmoq deb o'ylarsan"
+  }
+ ]
+}

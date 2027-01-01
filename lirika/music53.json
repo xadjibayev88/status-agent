@@ -1,0 +1,35 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 2.0,
+   "b": 5.5,
+   "asl": "Over and over I keep going",
+   "uz": "Qayta-qayta eslayveraman"
+  },
+  {
+   "a": 5.5,
+   "b": 9.16,
+   "asl": "Over the world we knew",
+   "uz": "Biz bilgan dunyoni"
+  },
+  {
+   "a": 9.84,
+   "b": 16.82,
+   "asl": "Once when you walked beside me",
+   "uz": "Bir paytlar yonimda yurganingda"
+  },
+  {
+   "a": 17.98,
+   "b": 20.04,
+   "asl": "That inconceivable",
+   "uz": "O'sha aql bovar qilmas"
+  },
+  {
+   "a": 20.26,
+   "b": 24.66,
+   "asl": "That unbelievable world we knew",
+   "uz": "Ishonib bo'lmas dunyomizni"
+  }
+ ]
+}

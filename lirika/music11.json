@@ -1,0 +1,35 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 4.4,
+   "asl": "You make me feel like I am fun again",
+   "uz": "Sen bilan yana o'zimni quvnoq his qilaman"
+  },
+  {
+   "a": 6.28,
+   "b": 10.63,
+   "asl": "However far away",
+   "uz": "Qanchalik uzoqda bo'lsam ham"
+  },
+  {
+   "a": 12.25,
+   "b": 15.43,
+   "asl": "I will always love you",
+   "uz": "Seni doim sevaman"
+  },
+  {
+   "a": 15.59,
+   "b": 19.05,
+   "asl": "However long I stay",
+   "uz": "Qancha qolsam ham"
+  },
+  {
+   "a": 20.59,
+   "b": 23.61,
+   "asl": "I will always love you",
+   "uz": "Seni doim sevaman"
+  }
+ ]
+}

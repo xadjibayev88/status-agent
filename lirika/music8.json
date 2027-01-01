@@ -1,0 +1,35 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 0.52,
+   "asl": "Ты береги себя",
+   "uz": "O'zingni asra"
+  },
+  {
+   "a": 2.51,
+   "b": 4.03,
+   "asl": "По улицам ходи осторожно",
+   "uz": "Ko'chada ehtiyot bo'lib yur"
+  },
+  {
+   "a": 5.85,
+   "b": 7.11,
+   "asl": "Главное, не надо нервничать",
+   "uz": "Eng muhimi, asabiylashma"
+  },
+  {
+   "a": 7.59,
+   "b": 8.97,
+   "asl": "Хоть у тебя все будет хорошо",
+   "uz": "Senda hammasi yaxshi bo'lsin"
+  },
+  {
+   "a": 11.88,
+   "b": 13.12,
+   "asl": "Я скучаю по тебе",
+   "uz": "Men seni sog'inyapman"
+  }
+ ]
+}

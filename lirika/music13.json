@@ -1,0 +1,23 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 3.26,
+   "asl": "I know everything about you",
+   "uz": "Sen haqingda hammasini bilaman"
+  },
+  {
+   "a": 4.77,
+   "b": 7.23,
+   "asl": "Everything about me",
+   "uz": "Men haqimda hammasini"
+  },
+  {
+   "a": 7.37,
+   "b": 11.81,
+   "asl": "Know everything about us",
+   "uz": "Biz haqimizda hammasini bilaman"
+  }
+ ]
+}

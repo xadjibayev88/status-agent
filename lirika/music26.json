@@ -1,0 +1,60 @@
+{
+ "til": "ru",
+ "gacha": 26.6,
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 3.76,
+   "asl": "Когда кого-то любишь, долгое время любишь",
+   "uz": "Birovni sevsang, uzoq sevsang"
+  },
+  {
+   "a": 3.84,
+   "b": 5.54,
+   "asl": "Душа ленится",
+   "uz": "Ko'ngil erinadi"
+  },
+  {
+   "a": 6.06,
+   "b": 8.34,
+   "asl": "Думаешь, все и так уже ясно",
+   "uz": "O'ylaysan, hammasi shundoq ham ayon"
+  },
+  {
+   "a": 8.54,
+   "b": 11.12,
+   "asl": "К чему признание, объяснение?",
+   "uz": "Iqror bo'lish, tushuntirish nega?"
+  },
+  {
+   "a": 12.2,
+   "b": 15.02,
+   "asl": "А как поймешь, что человек не вечен?",
+   "uz": "Inson abadiy emasligini qayerdan bilasan?"
+  },
+  {
+   "a": 15.94,
+   "b": 18.2,
+   "asl": "Что ты можешь просто-напросто не успеть?",
+   "uz": "Shunchaki ulgurmay qolishing mumkin"
+  },
+  {
+   "a": 19.36,
+   "b": 21.92,
+   "asl": "Бог ты мой, говоришь, говоришь с ним",
+   "uz": "Xudoyim, u bilan gaplashasan, gaplashasan"
+  },
+  {
+   "a": 21.96,
+   "b": 23.76,
+   "asl": "И не можешь никак наговориться",
+   "uz": "Va hech gapirib to'ymaysan"
+  },
+  {
+   "a": 24.16,
+   "b": 25.72,
+   "asl": "Зря я завела этот разговор",
+   "uz": "Bekor boshladim bu suhbatni"
+  }
+ ]
+}

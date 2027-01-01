@@ -1,0 +1,47 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.62,
+   "asl": "When the days are cold",
+   "uz": "Kunlar sovib ketganda"
+  },
+  {
+   "a": 2.62,
+   "b": 5.3,
+   "asl": "And the cards all fold",
+   "uz": "Qartalar yopilganda"
+  },
+  {
+   "a": 5.3,
+   "b": 10.26,
+   "asl": "And the saints we see are all made of gold",
+   "uz": "Ko'rgan avliyolarimiz tilladan bo'lsa"
+  },
+  {
+   "a": 10.26,
+   "b": 13.22,
+   "asl": "When your dreams all fail",
+   "uz": "Hamma orzularing puchga chiqsa"
+  },
+  {
+   "a": 13.22,
+   "b": 15.78,
+   "asl": "And the ones we hail",
+   "uz": "Biz ulug'laganlar"
+  },
+  {
+   "a": 15.78,
+   "b": 18.3,
+   "asl": "Are the worst of all",
+   "uz": "Eng yomoni bo'lib chiqsa"
+  },
+  {
+   "a": 18.3,
+   "b": 21.2,
+   "asl": "And the blood's run stale",
+   "uz": "Va qon ham eskirsa"
+  }
+ ]
+}

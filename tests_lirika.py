@@ -30,7 +30,7 @@ class Matn(unittest.TestCase):
     def test_oyna(self):
         for nom, d in Q.items():
             for ayl in range(4):
-                a, b, q = L.oyna(d["qatorlar"], DAV[nom], ayl)
+                a, b, q = L.oyna(d, DAV[nom], ayl)
                 with self.subTest(nom=nom, aylanish=ayl):
                     self.assertTrue(q)
                     self.assertGreaterEqual(a, 0)

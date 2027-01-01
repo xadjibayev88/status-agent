@@ -1,0 +1,41 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.52,
+   "asl": "Thank God you look so pretty when",
+   "uz": "Xudoga shukr, shunchalik go'zalsan"
+  },
+  {
+   "a": 2.52,
+   "b": 5.46,
+   "asl": "You tell me that you love me",
+   "uz": "Meni sevishingni aytganingda"
+  },
+  {
+   "a": 6.55,
+   "b": 9.14,
+   "asl": "I wish that I could lie",
+   "uz": "Qani endi aldab gapira olsam"
+  },
+  {
+   "a": 9.38,
+   "b": 12.16,
+   "asl": "But my mind gets in the way",
+   "uz": "Lekin aqlim yo'l bermaydi"
+  },
+  {
+   "a": 12.46,
+   "b": 14.84,
+   "asl": "I know you think that",
+   "uz": "Bilaman, sen o'ylaysan"
+  },
+  {
+   "a": 14.84,
+   "b": 17.88,
+   "asl": "I'm always way too self-aware",
+   "uz": "Men doim o'zimni haddan ortiq o'ylayman"
+  }
+ ]
+}

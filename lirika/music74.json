@@ -1,0 +1,65 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.52,
+   "asl": "Как же прав был Франц Кафка, когда сказал",
+   "uz": "Frans Kafka naqadar haq edi"
+  },
+  {
+   "a": 2.84,
+   "b": 5.8,
+   "asl": "Реальность слишком тяжела для людей",
+   "uz": "Haqiqat odamlarga juda og'ir, degandi"
+  },
+  {
+   "a": 5.84,
+   "b": 8.32,
+   "asl": "Поэтому они берут в аренду иллюзию",
+   "uz": "Shuning uchun xayolni ijaraga olishadi"
+  },
+  {
+   "a": 8.32,
+   "b": 11.28,
+   "asl": "И называют ее счастьем",
+   "uz": "Va uni baxt deb atashadi"
+  },
+  {
+   "a": 11.58,
+   "b": 13.64,
+   "asl": "И это видно повсюду",
+   "uz": "Bu hamma joyda ko'rinadi"
+  },
+  {
+   "a": 14.32,
+   "b": 17.4,
+   "asl": "Люди заглушают себя шумом, суетой",
+   "uz": "Odamlar o'zini shovqin bilan bo'g'adi"
+  },
+  {
+   "a": 17.4,
+   "b": 19.92,
+   "asl": "Чем угодно, что спасает их",
+   "uz": "Nima bilan bo'lsa ham, qutulish uchun"
+  },
+  {
+   "a": 19.92,
+   "b": 24.08,
+   "asl": "От необходимости оставаться наедине с тем, что реально",
+   "uz": "Haqiqat bilan yolg'iz qolishdan"
+  },
+  {
+   "a": 25.12,
+   "b": 26.5,
+   "asl": "Это не слабость",
+   "uz": "Bu ojizlik emas"
+  },
+  {
+   "a": 26.6,
+   "b": 28.78,
+   "asl": "Это выживание",
+   "uz": "Bu omon qolish"
+  }
+ ]
+}

@@ -1,0 +1,1278 @@
+{
+ "music1": {
+  "til": "en",
+  "tuzat": {
+   "Baby? doll": "Baby doll",
+   "Take? ": "Take "
+  },
+  "gacha": 27.6,
+  "qatorlar": [
+   [
+    0,
+    8,
+    "Chindan ketmoqchi bo'lsang, men bilan"
+   ],
+   [
+    9,
+    14,
+    "Jonim, seni unutolmayapman"
+   ],
+   [
+    15,
+    20,
+    "Unutolmayapman seni, jonim"
+   ],
+   [
+    21,
+    26,
+    "Qo'ng'iroq kutib, kanal almashtiraman",
+    "Waiting on calls, flipping through stations"
+   ],
+   [
+    27,
+    31,
+    "Men yengildim, bu aqlga sig'maydi"
+   ],
+   [
+    32,
+    38,
+    "Hammasini o'zimga olaman, jonim"
+   ],
+   [
+    39,
+    43,
+    "Seni nima ezayotgan bo'lsa ham",
+    "Whatever's been weighing you down"
+   ]
+  ]
+ },
+ "music2": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    2,
+    "Faqat uyga qayt"
+   ]
+  ]
+ },
+ "music8": {
+  "til": "ru",
+  "qatorlar": [
+   [
+    0,
+    2,
+    "O'zingni asra"
+   ],
+   [
+    3,
+    6,
+    "Ko'chada ehtiyot bo'lib yur"
+   ],
+   [
+    7,
+    10,
+    "Eng muhimi, asabiylashma"
+   ],
+   [
+    11,
+    16,
+    "Senda hammasi yaxshi bo'lsin"
+   ],
+   [
+    17,
+    20,
+    "Men seni sog'inyapman"
+   ]
+  ]
+ },
+ "music9": {
+  "til": "ru",
+  "tuzat": {
+   "От меня": "От меня"
+  },
+  "gacha": 31.0,
+  "qatorlar": [
+   [
+    0,
+    4,
+    "Yovuz o'zgarishlar shamoli mendan"
+   ],
+   [
+    5,
+    9,
+    "Seni olib ketyapti, menga esa"
+   ],
+   [
+    10,
+    12,
+    "Hatto soyangni ham qoldirmay"
+   ],
+   [
+    13,
+    16,
+    "Va u so'rab ham o'tirmaydi"
+   ],
+   [
+    17,
+    23,
+    "Balki men ortingdan uchib ketgim kelar"
+   ],
+   [
+    24,
+    26,
+    "Sariq kuz yaprog'i bo'lib"
+   ],
+   [
+    27,
+    30,
+    "Moviy orzu ortidan qush bo'lib"
+   ],
+   [
+    31,
+    34,
+    "Meni ham o'zing bilan chaqir"
+   ]
+  ]
+ },
+ "music10": {
+  "til": "tr",
+  "gacha": 29.8,
+  "qatorlar": [
+   [
+    5,
+    7,
+    "Oh jonim, sevgilim"
+   ],
+   [
+    8,
+    13,
+    "Tub bir okeandaman, hech kim kelmayapti"
+   ],
+   [
+    14,
+    19,
+    "Qo'y, gapiray, hech bo'lmasa bugun"
+   ],
+   [
+    20,
+    24,
+    "Bugun ham kuzdaman, agar so'rasang"
+   ],
+   [
+    25,
+    30,
+    "Men hozir uzoqlardaman, oh jonim"
+   ],
+   [
+    31,
+    36,
+    "Tub bir okeandaman, hech kim kelmayapti"
+   ],
+   [
+    37,
+    42,
+    "Qo'y, gapiray, hech bo'lmasa bugun"
+   ]
+  ]
+ },
+ "music11": {
+  "til": "en",
+  "tuzat": {
+   "However? ": "However "
+  },
+  "qatorlar": [
+   [
+    0,
+    8,
+    "Sen bilan yana o'zimni quvnoq his qilaman"
+   ],
+   [
+    9,
+    11,
+    "Qanchalik uzoqda bo'lsam ham"
+   ],
+   [
+    12,
+    16,
+    "Seni doim sevaman"
+   ],
+   [
+    17,
+    20,
+    "Qancha qolsam ham"
+   ],
+   [
+    21,
+    25,
+    "Seni doim sevaman"
+   ]
+  ]
+ },
+ "music12": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    7,
+    "Meni biz uchrashgan kechaga qaytar"
+   ],
+   [
+    8,
+    13,
+    "Bilmayman, endi nima qilishim kerak",
+    "I don't know what I'm…"
+   ]
+  ]
+ },
+ "music13": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    4,
+    "Sen haqingda hammasini bilaman"
+   ],
+   [
+    5,
+    7,
+    "Men haqimda hammasini"
+   ],
+   [
+    8,
+    11,
+    "Biz haqimizda hammasini bilaman"
+   ]
+  ]
+ },
+ "music20": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    7,
+    "Senga bir og'iz gapim bor edi"
+   ],
+   [
+    8,
+    13,
+    "Bezovta qilganim uchun uzr"
+   ],
+   [
+    14,
+    20,
+    "Balki meni ahmoq deb o'ylarsan"
+   ]
+  ]
+ },
+ "music21": {
+  "til": "ru",
+  "qatorlar": [
+   [
+    0,
+    2,
+    "Xayrli tong!",
+    "С добрым утром!"
+   ],
+   [
+    3,
+    7,
+    "Men seni juda qattiq sevaman"
+   ],
+   [
+    8,
+    10,
+    "Bu birinchidan"
+   ],
+   [
+    11,
+    15,
+    "Bugun kun shunchaki ajoyib bo'ladi"
+   ],
+   [
+    16,
+    21,
+    "Chunki yorqin voqealar ko'p bo'ladi"
+   ],
+   [
+    22,
+    24,
+    "Yorqin g'alabalar ko'p bo'ladi"
+   ],
+   [
+    25,
+    33,
+    "Chunki senda boshqacha bo'lishi mumkin emas",
+    "Потому что у тебя по-другому быть не может"
+   ],
+   [
+    34,
+    35,
+    "Men yoningdaman"
+   ],
+   [
+    36,
+    38,
+    "Doim, hamma narsada"
+   ],
+   [
+    39,
+    45,
+    "Seni juda qattiq sevaman, yana bir bor"
+   ],
+   [
+    46,
+    49,
+    "Shuning uchun hech narsadan qo'rqma"
+   ],
+   [
+    50,
+    55,
+    "Chunki hammasi zo'r bo'ladi"
+   ],
+   [
+    56,
+    62,
+    "Men senga juda qattiq ishonaman"
+   ],
+   [
+    63,
+    68,
+    "Men bizga juda qattiq ishonaman"
+   ]
+  ]
+ },
+ "music24": {
+  "til": "en",
+  "manba": "asl",
+  "tuzat": {
+   "Salvador": "Salvatore",
+   "Soft?": "soft",
+   "eat Soft": "eat soft"
+  },
+  "qatorlar": [
+   [
+    0,
+    7,
+    "Yozgi yomg'irda ismimni chaqirib"
+   ],
+   [
+    8,
+    9,
+    "Salom, muhabbatim"
+   ],
+   [
+    10,
+    12,
+    "Salvatore kutib turar"
+   ],
+   [
+    13,
+    20,
+    "Endi yumshoq muzqaymoq yeymiz"
+   ]
+  ]
+ },
+ "music25": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    6,
+    "Xudoga shukr, shunchalik go'zalsan"
+   ],
+   [
+    7,
+    13,
+    "Meni sevishingni aytganingda"
+   ],
+   [
+    14,
+    19,
+    "Qani endi aldab gapira olsam"
+   ],
+   [
+    20,
+    26,
+    "Lekin aqlim yo'l bermaydi"
+   ],
+   [
+    27,
+    31,
+    "Bilaman, sen o'ylaysan"
+   ],
+   [
+    32,
+    37,
+    "Men doim o'zimni haddan ortiq o'ylayman"
+   ]
+  ]
+ },
+ "music26": {
+  "til": "ru",
+  "gacha": 26.6,
+  "qatorlar": [
+   [
+    0,
+    6,
+    "Birovni sevsang, uzoq sevsang"
+   ],
+   [
+    7,
+    8,
+    "Ko'ngil erinadi"
+   ],
+   [
+    9,
+    14,
+    "O'ylaysan, hammasi shundoq ham ayon"
+   ],
+   [
+    15,
+    18,
+    "Iqror bo'lish, tushuntirish nega?"
+   ],
+   [
+    20,
+    26,
+    "Inson abadiy emasligini qayerdan bilasan?"
+   ],
+   [
+    27,
+    33,
+    "Shunchaki ulgurmay qolishing mumkin"
+   ],
+   [
+    34,
+    40,
+    "Xudoyim, u bilan gaplashasan, gaplashasan"
+   ],
+   [
+    41,
+    45,
+    "Va hech gapirib to'ymaysan"
+   ],
+   [
+    46,
+    50,
+    "Bekor boshladim bu suhbatni"
+   ]
+  ]
+ },
+ "music27": {
+  "til": "en",
+  "qatorlar": [
+   [
+    9,
+    16,
+    "Bunchalik go'zal qiz bo'lganmi hech?",
+    "Never was there ever a girl so pretty"
+   ],
+   [
+    17,
+    24,
+    "Nima deysan, umrbod sevishamizmi?"
+   ],
+   [
+    25,
+    31,
+    "Nima deysan, sevishamizmi?"
+   ]
+  ]
+ },
+ "music30": {
+  "til": "ru",
+  "tuzat": {
+   "испушке": "избушке",
+   "огромной -огромной": "огромной-огромной"
+  },
+  "qatorlar": [
+   [
+    0,
+    5,
+    "Balki qachondir shu sayyorada"
+   ],
+   [
+    6,
+    10,
+    "Eng katta, eng og'ir kulfatda"
+   ],
+   [
+    11,
+    15,
+    "Eng tashlandiq, eski kulbada"
+   ],
+   [
+    16,
+    21,
+    "Yonimda boshqa odamlar bo'ladi"
+   ],
+   [
+    22,
+    29,
+    "Va men o'sgan uyimni eslayman"
+   ],
+   [
+    30,
+    33,
+    "Hammasini eslayman…"
+   ]
+  ]
+ },
+ "music33": {
+  "til": "en",
+  "gacha": 11.8,
+  "qatorlar": [
+   [
+    0,
+    4,
+    "Ha, ha, seni sevaman"
+   ],
+   [
+    5,
+    12,
+    "Buni aytish ham, qilish ham juda oson"
+   ]
+  ]
+ },
+ "music34": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    5,
+    "Meni sevishingni bilaman"
+   ],
+   [
+    6,
+    11,
+    "Eslatishingga hojat yo'q"
+   ],
+   [
+    12,
+    19,
+    "Hammasini ortda qoldirgim kelar, lekin…",
+    "Wanna put it all behind me, but baby, I see…"
+   ]
+  ]
+ },
+ "music35": {
+  "til": "en",
+  "dan": 3.9,
+  "qatorlar": [
+   [
+    9,
+    15,
+    "Senga aytadigan gaplarim bor"
+   ],
+   [
+    16,
+    21,
+    "Lekin mayli, yashayver"
+   ]
+  ]
+ },
+ "music36": {
+  "til": "en",
+  "qatorlar": [
+   [
+    2,
+    7,
+    "O'sha kalta shortik, oh"
+   ],
+   [
+    8,
+    13,
+    "U nimani o'ylashimni biladi"
+   ],
+   [
+    14,
+    18,
+    "Nimani o'ylashimni"
+   ],
+   [
+    19,
+    22,
+    "Bitta sevgi, ikki lab"
+   ],
+   [
+    23,
+    25,
+    "Bitta sevgi, bitta uy",
+    "One love, one house"
+   ]
+  ]
+ },
+ "music38": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    9,
+    "Biz bo'lgan narsaning parchalarini asrayman"
+   ],
+   [
+    10,
+    14,
+    "Bilaman, biz allaqachon tugaganmiz"
+   ],
+   [
+    15,
+    18,
+    "Lekin ohista ayt"
+   ],
+   [
+    19,
+    25,
+    "Chunki og'riyapti, meni yiqitma"
+   ]
+  ]
+ },
+ "music42": {
+  "til": "es",
+  "tuzat": {
+   "primrosa": "primorosa"
+  },
+  "gacha": 52.4,
+  "qatorlar": [
+   [
+    0,
+    4,
+    "Seni qarshimda ko'rish hayajonli",
+    "Es escalofriante tenerte de frente"
+   ],
+   [
+    5,
+    6,
+    "Seni kuldirish"
+   ],
+   [
+    7,
+    12,
+    "Hammasini berardim, go'zalim"
+   ],
+   [
+    13,
+    16,
+    "Doim shu yerda bo'lish uchun"
+   ],
+   [
+    17,
+    21,
+    "Va shu hamma narsalar orasida"
+   ],
+   [
+    22,
+    26,
+    "Seni sevishimga qo'y, menga ishon"
+   ],
+   [
+    27,
+    29,
+    "Seni umidsiz qoldirmayman"
+   ],
+   [
+    30,
+    33,
+    "Sen bilan birga qarigim keladi"
+   ],
+   [
+    34,
+    37,
+    "Seni o'pgim keladi"
+   ],
+   [
+    38,
+    41,
+    "Vaqtimni sen bilan o'tkazgim"
+   ],
+   [
+    42,
+    44,
+    "Sirlaringni saqlagim"
+   ],
+   [
+    45,
+    47,
+    "Lahzalaringni asragim keladi"
+   ]
+  ]
+ },
+ "music48": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    6,
+    "Hozirgina bir tushdan uyg'ondim"
+   ],
+   [
+    7,
+    12,
+    "Unda ikkimiz xayrlashishimiz kerak edi",
+    "Where you and I had to say goodbye"
+   ],
+   [
+    13,
+    20,
+    "Bularning ma'nosini bilmayman",
+    "And I don't know what it all means"
+   ]
+  ]
+ },
+ "music49": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    2,
+    "Qanchalik uzoqda bo'lsam ham"
+   ],
+   [
+    3,
+    7,
+    "Seni doim sevaman"
+   ]
+  ]
+ },
+ "music50": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    5,
+    "Men bor-yo'g'i bir odamman"
+   ],
+   [
+    6,
+    12,
+    "Dunyo qo'limda bo'lishini istayman"
+   ],
+   [
+    13,
+    16,
+    "Sohilni yomon ko'raman"
+   ]
+  ]
+ },
+ "music51": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    3,
+    "Men qaytaman…",
+    "I go back to…"
+   ],
+   [
+    4,
+    9,
+    "Faqat so'z bilan xayrlashdik"
+   ],
+   [
+    10,
+    14,
+    "Men yuz marta o'ldim"
+   ],
+   [
+    15,
+    19,
+    "Sen uning yoniga qaytasan"
+   ],
+   [
+    20,
+    25,
+    "Men esa qorong'ilikka"
+   ]
+  ]
+ },
+ "music52": {
+  "til": "en",
+  "gacha": 37.9,
+  "qatorlar": [
+   [
+    0,
+    7,
+    "Yig'lama, qor odam, mening oldimda"
+   ],
+   [
+    8,
+    17,
+    "Meni tuta olmasang, yoshingni kim artadi?"
+   ],
+   [
+    18,
+    23,
+    "Meni tuta olmasang, jonim?"
+   ],
+   [
+    24,
+    31,
+    "Yig'lama, qor odam, meni bunday tashlab ketma"
+   ],
+   [
+    32,
+    40,
+    "Ko'lmak suv meni quchib turolmaydi"
+   ],
+   [
+    41,
+    45,
+    "Quchib turolmaydi, jonim"
+   ],
+   [
+    46,
+    54,
+    "Bilib qo'y, men hech qachon ketmayman"
+   ],
+   [
+    55,
+    64,
+    "Men qor xonimman, o'lguncha muzlab yuramiz",
+    "'Cause I'm Mrs. Snow, till death we'll be freezing"
+   ],
+   [
+    65,
+    74,
+    "Sen mening uyimsan, hamma faslda"
+   ],
+   [
+    75,
+    79,
+    "Qani, yur, ketdik"
+   ],
+   [
+    80,
+    88,
+    "Noldan pastga tushib, quyoshdan yashirinamiz"
+   ]
+  ]
+ },
+ "music53": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    5,
+    "Qayta-qayta eslayveraman"
+   ],
+   [
+    6,
+    10,
+    "Biz bilgan dunyoni"
+   ],
+   [
+    11,
+    16,
+    "Bir paytlar yonimda yurganingda"
+   ],
+   [
+    17,
+    18,
+    "O'sha aql bovar qilmas"
+   ],
+   [
+    19,
+    23,
+    "Ishonib bo'lmas dunyomizni"
+   ]
+  ]
+ },
+ "music56": {
+  "til": "en",
+  "gacha": 21.2,
+  "qatorlar": [
+   [
+    0,
+    3,
+    "Yo'lga tush, Jek"
+   ],
+   [
+    4,
+    15,
+    "Va boshqa qaytib kelma",
+    "And don't you come back no more, no more"
+   ],
+   [
+    16,
+    19,
+    "Yo'lga tush, Jek"
+   ],
+   [
+    20,
+    25,
+    "Va boshqa qaytib kelma"
+   ],
+   [
+    26,
+    28,
+    "Nima deding?",
+    "What you say?"
+   ],
+   [
+    29,
+    32,
+    "Yo'lga tush, Jek"
+   ],
+   [
+    33,
+    44,
+    "Va boshqa qaytib kelma",
+    "And don't you come back no more, no more"
+   ],
+   [
+    45,
+    48,
+    "Yo'lga tush, Jek"
+   ],
+   [
+    49,
+    54,
+    "Va boshqa qaytib kelma"
+   ]
+  ]
+ },
+ "music59": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    4,
+    "Haroratimni his qilganingda"
+   ],
+   [
+    5,
+    8,
+    "Ko'zlarimga qara"
+   ],
+   [
+    9,
+    13,
+    "Iblislarim o'sha yerda yashirinadi"
+   ],
+   [
+    14,
+    17,
+    "Juda yaqin kelma"
+   ],
+   [
+    18,
+    20,
+    "Ichim qorong'i"
+   ],
+   [
+    21,
+    25,
+    "Iblislarim o'sha yerda yashirinadi"
+   ],
+   [
+    26,
+    30,
+    "Iblislarim o'sha yerda yashirinadi"
+   ]
+  ]
+ },
+ "music60": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    4,
+    "Kunlar sovib ketganda"
+   ],
+   [
+    5,
+    9,
+    "Qartalar yopilganda"
+   ],
+   [
+    10,
+    19,
+    "Ko'rgan avliyolarimiz tilladan bo'lsa"
+   ],
+   [
+    20,
+    24,
+    "Hamma orzularing puchga chiqsa"
+   ],
+   [
+    25,
+    29,
+    "Biz ulug'laganlar"
+   ],
+   [
+    30,
+    34,
+    "Eng yomoni bo'lib chiqsa"
+   ],
+   [
+    35,
+    39,
+    "Va qon ham eskirsa",
+    "And the blood's run stale"
+   ]
+  ]
+ },
+ "music61": {
+  "til": "en",
+  "tuzat": {
+   "looser": "loser"
+  },
+  "qatorlar": [
+   [
+    0,
+    2,
+    "Kimdir yaqinini yo'qotadi",
+    "Loses someone dear"
+   ],
+   [
+    3,
+    7,
+    "G'olib hammasini oladi"
+   ],
+   [
+    8,
+    12,
+    "Yutqazgan yiqilishi kerak"
+   ],
+   [
+    13,
+    17,
+    "Bu oddiy va ayon"
+   ],
+   [
+    18,
+    21,
+    "Nega nolishim kerak?"
+   ]
+  ]
+ },
+ "music62": {
+  "til": "ru",
+  "qatorlar": [
+   [
+    0,
+    5,
+    "Bilasanmi, odamlarda nima meni hayratlantiradi?"
+   ],
+   [
+    6,
+    11,
+    "Ular sevgi haqida chiroyli gapiradi"
+   ],
+   [
+    12,
+    15,
+    "Lekin xunuk sevadi"
+   ],
+   [
+    16,
+    17,
+    "Kulgili, to'g'rimi?"
+   ],
+   [
+    18,
+    20,
+    "Sog'indik deyishadi"
+   ],
+   [
+    21,
+    25,
+    "Lekin qo'ng'iroqqa bir daqiqa topishmaydi"
+   ],
+   [
+    26,
+    28,
+    "Qadrlaymiz deyishadi"
+   ],
+   [
+    29,
+    34,
+    "Lekin yig'laganingga tinch qarab turishadi"
+   ],
+   [
+    35,
+    38,
+    "Yo'qotishdan qo'rqamiz deyishadi"
+   ],
+   [
+    39,
+    45,
+    "O'zlari esa ketishing uchun hammasini qilishadi"
+   ],
+   [
+    46,
+    50,
+    "Eng kulgilisi nima, bilasanmi?"
+   ],
+   [
+    51,
+    56,
+    "Nihoyat charchab ketganingda"
+   ],
+   [
+    57,
+    64,
+    "Nega bunchalik o'zgarding, deb so'rashadi"
+   ],
+   [
+    65,
+    68,
+    "Ajoyib-a?"
+   ],
+   [
+    69,
+    73,
+    "Axir sen shunchaki istagan eding"
+   ],
+   [
+    74,
+    80,
+    "Seni faqat so'zda sevishmasin deb"
+   ]
+  ]
+ },
+ "music63": {
+  "til": "ru",
+  "qatorlar": [
+   [
+    0,
+    3,
+    "O'p meni, o'p meni"
+   ],
+   [
+    4,
+    7,
+    "O'p meni, o'p meni"
+   ],
+   [
+    8,
+    13,
+    "Nurlar bizni nishonga olmasdan"
+   ],
+   [
+    14,
+    18,
+    "Hali nimadir his qilayotganimda"
+   ]
+  ]
+ },
+ "music66": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    4,
+    "G'olib hammasini oladi"
+   ],
+   [
+    5,
+    13,
+    "Ishon, yakuni doim bir xil"
+   ],
+   [
+    14,
+    21,
+    "O'zni aldashga sabab ham yo'q"
+   ]
+  ]
+ },
+ "music67": {
+  "til": "tr",
+  "qatorlar": [
+   [
+    0,
+    5,
+    "Devorlaring qancha bo'lsa, qanotim shuncha"
+   ],
+   [
+    6,
+    11,
+    "Tik yo'llaring qancha, sirpanchig'im shuncha"
+   ],
+   [
+    12,
+    17,
+    "Qulupnay hidli orzularim, quyoshli kunlarim bor"
+   ],
+   [
+    18,
+    23,
+    "Qara, ahvol ko'ringanichalik yomon emas"
+   ],
+   [
+    24,
+    28,
+    "Sevgi, meni bir martagina aldaysan"
+   ],
+   [
+    29,
+    32,
+    "U ham o'zim istasam"
+   ]
+  ]
+ },
+ "music74": {
+  "til": "ru",
+  "tuzat": {
+   "Кавка": "Кафка"
+  },
+  "qatorlar": [
+   [
+    0,
+    7,
+    "Frans Kafka naqadar haq edi"
+   ],
+   [
+    8,
+    12,
+    "Haqiqat odamlarga juda og'ir, degandi"
+   ],
+   [
+    13,
+    18,
+    "Shuning uchun xayolni ijaraga olishadi"
+   ],
+   [
+    19,
+    22,
+    "Va uni baxt deb atashadi"
+   ],
+   [
+    23,
+    26,
+    "Bu hamma joyda ko'rinadi"
+   ],
+   [
+    27,
+    31,
+    "Odamlar o'zini shovqin bilan bo'g'adi"
+   ],
+   [
+    32,
+    36,
+    "Nima bilan bo'lsa ham, qutulish uchun"
+   ],
+   [
+    37,
+    44,
+    "Haqiqat bilan yolg'iz qolishdan"
+   ],
+   [
+    45,
+    47,
+    "Bu ojizlik emas"
+   ],
+   [
+    48,
+    49,
+    "Bu omon qolish"
+   ]
+  ]
+ }
+}

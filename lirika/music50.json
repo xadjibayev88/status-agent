@@ -1,0 +1,23 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 2.16,
+   "b": 5.54,
+   "asl": "All I am is a man",
+   "uz": "Men bor-yo'g'i bir odamman"
+  },
+  {
+   "a": 5.82,
+   "b": 9.56,
+   "asl": "I want the world in my hands",
+   "uz": "Dunyo qo'limda bo'lishini istayman"
+  },
+  {
+   "a": 9.74,
+   "b": 11.38,
+   "asl": "I hate the beach",
+   "uz": "Sohilni yomon ko'raman"
+  }
+ ]
+}

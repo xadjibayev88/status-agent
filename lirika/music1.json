@@ -1,0 +1,48 @@
+{
+ "til": "en",
+ "gacha": 27.6,
+ "qatorlar": [
+  {
+   "a": 0.24,
+   "b": 2.58,
+   "asl": "Take you with me if you really wanna go",
+   "uz": "Chindan ketmoqchi bo'lsang, men bilan"
+  },
+  {
+   "a": 2.58,
+   "b": 8.24,
+   "asl": "Baby doll, I can't move on",
+   "uz": "Jonim, seni unutolmayapman"
+  },
+  {
+   "a": 8.24,
+   "b": 11.2,
+   "asl": "I can't move on, baby doll",
+   "uz": "Unutolmayapman seni, jonim"
+  },
+  {
+   "a": 11.2,
+   "b": 14.06,
+   "asl": "Waiting on calls, flipping through stations",
+   "uz": "Qo'ng'iroq kutib, kanal almashtiraman"
+  },
+  {
+   "a": 14.06,
+   "b": 16.54,
+   "asl": "I'm outclassed and it's outrageous",
+   "uz": "Men yengildim, bu aqlga sig'maydi"
+  },
+  {
+   "a": 18.4,
+   "b": 22.42,
+   "asl": "And I'll take it all, baby doll",
+   "uz": "Hammasini o'zimga olaman, jonim"
+  },
+  {
+   "a": 22.42,
+   "b": 25.76,
+   "asl": "Whatever's been weighing you down",
+   "uz": "Seni nima ezayotgan bo'lsa ham"
+  }
+ ]
+}

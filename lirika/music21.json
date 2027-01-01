@@ -1,0 +1,89 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 1.74,
+   "b": 3.46,
+   "asl": "С добрым утром!",
+   "uz": "Xayrli tong!"
+  },
+  {
+   "a": 4.02,
+   "b": 5.92,
+   "asl": "Я тебя очень сильно люблю",
+   "uz": "Men seni juda qattiq sevaman"
+  },
+  {
+   "a": 6.1,
+   "b": 6.88,
+   "asl": "Это во-первых",
+   "uz": "Bu birinchidan"
+  },
+  {
+   "a": 7.3,
+   "b": 10.0,
+   "asl": "Сегодня день будет просто великолепнейший",
+   "uz": "Bugun kun shunchaki ajoyib bo'ladi"
+  },
+  {
+   "a": 10.0,
+   "b": 12.24,
+   "asl": "Потому что будет много ярких событий",
+   "uz": "Chunki yorqin voqealar ko'p bo'ladi"
+  },
+  {
+   "a": 12.24,
+   "b": 14.04,
+   "asl": "Много ярких побед",
+   "uz": "Yorqin g'alabalar ko'p bo'ladi"
+  },
+  {
+   "a": 14.22,
+   "b": 16.6,
+   "asl": "Потому что у тебя по-другому быть не может",
+   "uz": "Chunki senda boshqacha bo'lishi mumkin emas"
+  },
+  {
+   "a": 16.6,
+   "b": 17.96,
+   "asl": "Я рядышком",
+   "uz": "Men yoningdaman"
+  },
+  {
+   "a": 18.2,
+   "b": 19.28,
+   "asl": "Всегда во всем",
+   "uz": "Doim, hamma narsada"
+  },
+  {
+   "a": 19.64,
+   "b": 22.12,
+   "asl": "Я тебя очень сильно люблю еще раз",
+   "uz": "Seni juda qattiq sevaman, yana bir bor"
+  },
+  {
+   "a": 23.02,
+   "b": 24.92,
+   "asl": "Поэтому ничего не бойся",
+   "uz": "Shuning uchun hech narsadan qo'rqma"
+  },
+  {
+   "a": 25.64,
+   "b": 28.28,
+   "asl": "Потому что все будет нереально круто",
+   "uz": "Chunki hammasi zo'r bo'ladi"
+  },
+  {
+   "a": 28.3,
+   "b": 30.8,
+   "asl": "Вообще я очень сильно в тебя верю",
+   "uz": "Men senga juda qattiq ishonaman"
+  },
+  {
+   "a": 30.84,
+   "b": 32.7,
+   "asl": "Я верю очень сильно в нас",
+   "uz": "Men bizga juda qattiq ishonaman"
+  }
+ ]
+}

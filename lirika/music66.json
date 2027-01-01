@@ -1,0 +1,23 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 1.7,
+   "asl": "The winner takes it all",
+   "uz": "G'olib hammasini oladi"
+  },
+  {
+   "a": 1.7,
+   "b": 4.78,
+   "asl": "I promise that the ending always stays the same",
+   "uz": "Ishon, yakuni doim bir xil"
+  },
+  {
+   "a": 4.78,
+   "b": 8.52,
+   "asl": "So there's no good reason to make believe",
+   "uz": "O'zni aldashga sabab ham yo'q"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.24,
+   "b": 2.86,
+   "asl": "I go back to…",
+   "uz": "Men qaytaman…"
+  },
+  {
+   "a": 2.88,
+   "b": 7.6,
+   "asl": "We only said goodbye with words",
+   "uz": "Faqat so'z bilan xayrlashdik"
+  },
+  {
+   "a": 7.78,
+   "b": 10.96,
+   "asl": "I died a hundred times",
+   "uz": "Men yuz marta o'ldim"
+  },
+  {
+   "a": 11.04,
+   "b": 14.28,
+   "asl": "You go back to her",
+   "uz": "Sen uning yoniga qaytasan"
+  },
+  {
+   "a": 14.28,
+   "b": 19.4,
+   "asl": "And I go back to black",
+   "uz": "Men esa qorong'ilikka"
+  }
+ ]
+}

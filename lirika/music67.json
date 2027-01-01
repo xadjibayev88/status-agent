@@ -1,0 +1,41 @@
+{
+ "til": "tr",
+ "qatorlar": [
+  {
+   "a": 0.05,
+   "b": 3.79,
+   "asl": "Senin duvarların kadar benim kanatlarım var",
+   "uz": "Devorlaring qancha bo'lsa, qanotim shuncha"
+  },
+  {
+   "a": 3.79,
+   "b": 7.43,
+   "asl": "Dik yokuşların kadar su kaydıraklarım var",
+   "uz": "Tik yo'llaring qancha, sirpanchig'im shuncha"
+  },
+  {
+   "a": 7.43,
+   "b": 10.99,
+   "asl": "Çilek kokan hayallerim, güneşli günlerim var",
+   "uz": "Qulupnay hidli orzularim, quyoshli kunlarim bor"
+  },
+  {
+   "a": 10.99,
+   "b": 14.57,
+   "asl": "Bak göründüğü kadar vahim değil durumlar",
+   "uz": "Qara, ahvol ko'ringanichalik yomon emas"
+  },
+  {
+   "a": 14.57,
+   "b": 18.21,
+   "asl": "Aşk beni bir kerecik kandırırsın",
+   "uz": "Sevgi, meni bir martagina aldaysan"
+  },
+  {
+   "a": 18.21,
+   "b": 20.51,
+   "asl": "O da ben istersem",
+   "uz": "U ham o'zim istasam"
+  }
+ ]
+}
