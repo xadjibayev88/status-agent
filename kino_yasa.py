@@ -28,6 +28,7 @@ OLAMLAR = {
     "qogoz": ["samarqand", "anor", "bahor", "chinor"],
     "deraza": ["kecha", "neon", "ormon", "qor"],
     "qum": ["oltin", "oqshom", "kunduz"],
+    "osmon": ["tong", "shom", "tun"],
 }
 ENG_UZUN = 34.0        # bundan uzun qo'shiqdan eng kuchli bo'lagi olinadi
 RENDER_MUDDATI = 28 * 60
