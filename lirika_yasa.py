@@ -5,7 +5,7 @@ Egasi 2027-01-02: «hikmatli so'zlar va status o'rniga musiqa va uning subtitri 
 Fon (egasi 2027-01-02: «tashlagan kanaldagidek ko'rinishlar, shaharlar, tabiat va boshqa»): bitta uzluksiz haqiqiy kadr — shahar, tabiat, yo'l, osmon —
 Pixabay'dan (bepul litsenziya), kinodagidek bir rangga moyil. Birovning videosi olinmaydi. Kadr topilmasa zaxira — kino/olam/klip.js sahnalari. Yozuv tepadan ~31% da, kichik va ingichka; asl qator ustida,
 tarjimasi tagida; qo'shiq darrov boshlanadi, 10–32 soniya. Ekranda chaqiriq yo'q, faqat xira kanal nomi.
-Matn faqat tekshirilgan lirika/musicN.json dan olinadi (lirika/README.md). Fon — Pexels (bepul litsenziya), birovning videosi olinmaydi.
+Matn faqat tekshirilgan lirika/musicN.json dan olinadi (lirika/README.md).
 
   python lirika_yasa.py --usul            -> shu ishga tushishda qaysi usul: lirika | kino
   python lirika_yasa.py --bolak 2 --jami 6 -> fonning bir bo'lagi (joyla.yml → chiz)
@@ -236,6 +236,19 @@ def rang_tanla(fon, run):
     return v[run % len(v)]
 
 
+def soya(yol):
+    """Yozuv zonasi ostiga butun kenglikda, video davomida o'zgarmaydigan yumshoq soya (to'rtburchak bo'lib ko'rinmaydi)."""
+    import math
+
+    from PIL import Image
+    ust = Image.new("L", (1, H))
+    ust.putdata([int(105 * math.exp(-((y / H - 0.325) / 0.13) ** 2)) for y in range(H)])
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    im.putalpha(ust.resize((W, H)))
+    im.save(yol)
+    return yol
+
+
 def chiz(stem, d, fon, chiqish, rang, kanal, aylanish=0, log=print):
     """Tayyor MP4. Qaytaradi: (davomiylik, muqova soniyasi, qatorlar)."""
     import agent
@@ -243,7 +256,7 @@ def chiz(stem, d, fon, chiqish, rang, kanal, aylanish=0, log=print):
     boshi, oxir, qator = oyna(d, agent.media_duration(mp3), aylanish)
     dav = round(oxir - boshi, 2)
     af = Path(str(chiqish) + ".ass")
-    af.write_text(ass(qator, boshi, dav, kanal, parda=True), encoding="utf-8")
+    af.write_text(ass(qator, boshi, dav, kanal), encoding="utf-8")
     yor, uz = agent.parlaqlik(fon), agent.media_duration(fon)
     gam = min(2.3, max(0.75, 0.75 + (yor - 45) / 75))  # yorug' kadr qattiqroq to'qlashtiriladi, qorong'isi o'z holida
     sek = max(1.0, (dav + 0.4) / uz) if uz else 1.0
@@ -251,15 +264,17 @@ def chiz(stem, d, fon, chiqish, rang, kanal, aylanish=0, log=print):
     lut = ":".join(f"{c}='{a}+({b}-{a})*pow(val/255,{gam:.2f})*0.95'" for c, a, b in zip("rgb", s0, s1))
     esc = lambda p: str(p).replace("\\", "/").replace(":", r"\:").replace("'", r"\'")  # noqa: E731
     vf = (f"[0:v]setpts={sek:.4f}*(PTS-STARTPTS),scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},"
-          f"format=gbrp,split[x][y];[x]eq=contrast=1.06:saturation=0.85:gamma={min(1.0, 1.25 / gam):.2f},format=gbrp[x1];[y]hue=s=0,format=gbrp,lutrgb={lut}[y1];[x1][y1]blend=all_mode=normal:all_opacity=0.66,format=gbrp,vignette=PI/4.6,noise=alls=4:allf=t,"
+          f"format=gbrp,split[x][y];[x]eq=contrast=1.06:saturation=0.85:gamma={min(1.12, 1.35 / gam):.2f},format=gbrp[x1];[y]hue=s=0,format=gbrp,lutrgb={lut}[y1];[x1][y1]blend=all_mode=normal:all_opacity=0.74,format=gbrp,vignette=PI/5.4[g];[g][2:v]overlay=format=gbrp,noise=alls=4:allf=t,"
           f"fade=t=out:st={dav - 0.9:.2f}:d=0.9,ass='{esc(af)}':fontsdir='{esc(BASE / 'lirika' / 'shrift')}',format=yuv420p[v]")
     au = f"afade=t=in:d={0.05 if boshi == 0 else 0.35},loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={max(0, dav - 0.9):.2f}:d=0.9"
     kir = ["-stream_loop", "-1", "-i", str(fon)] if fon.suffix.lower() in (".mp4", ".mov", ".webm") else ["-loop", "1", "-framerate", str(FPS), "-i", str(fon)]
-    r = subprocess.run([ff, "-y", "-v", "error", *kir, "-ss", f"{boshi:.3f}", "-t", f"{dav:.3f}", "-i", str(mp3), "-filter_complex", vf, "-map", "[v]", "-map", "1:a", "-af", au,
+    parda = soya(Path(str(chiqish) + ".soya.png"))
+    r = subprocess.run([ff, "-y", "-v", "error", *kir, "-ss", f"{boshi:.3f}", "-t", f"{dav:.3f}", "-i", str(mp3), "-loop", "1", "-framerate", str(FPS), "-i", str(parda), "-filter_complex", vf, "-map", "[v]", "-map", "1:a", "-af", au,
                         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-r", str(FPS),
                         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-t", f"{dav:.3f}", "-movflags", "+faststart", str(chiqish)],
                        capture_output=True, text=True, timeout=1200)
     af.unlink(missing_ok=True)
+    parda.unlink(missing_ok=True)
     if r.returncode:
         raise RuntimeError("lirika: " + r.stderr.strip()[-400:])
     z = max(qator[:3], key=lambda x: x["b"] - x["a"])
