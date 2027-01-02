@@ -2,6 +2,7 @@
 Har qo'shiq ikki marta eshitiladi (ajratilgan vokal va asl yozuv), ikkalasi ham lirika/xom/<nom>.json ga yoziladi.
 Bu xom natija: videoga faqat tekshirilgan lirika/<nom>.json chiqadi (lirika/README.md)."""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -36,7 +37,8 @@ def main():
     from faster_whisper import WhisperModel
     model = WhisperModel("large-v3", device="cpu", compute_type="int8")
     XOM.mkdir(parents=True, exist_ok=True)
-    for song in sorted(BASE.glob("music*.mp3"), key=raqam)[i::n]:
+    faqat = {int(x) for x in re.findall(r"\d+", os.environ.get("RAQAMLAR", ""))}
+    for song in [p for p in sorted(BASE.glob("music*.mp3"), key=raqam) if not faqat or raqam(p) in faqat][i::n]:
         chiq = XOM / f"{song.stem}.json"
         if chiq.exists():
             continue

@@ -2,6 +2,10 @@ name: Qo'shiq matnini eshitish
 
 on:
   workflow_dispatch:
+    inputs:
+      raqamlar:
+        description: "Faqat shu qo'shiqlar, masalan 75,76 (bo'sh: hali eshitilmaganlarning hammasi)"
+        default: ""
 
 permissions:
   contents: write
@@ -28,6 +32,8 @@ jobs:
       - run: command -v ffmpeg || { sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; }
       - run: pip install -q "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs==4.0.1 soundfile faster-whisper
       - run: python lirika/tingla.py ${{ matrix.bolak }} 10
+        env:
+          RAQAMLAR: ${{ inputs.raqamlar }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
