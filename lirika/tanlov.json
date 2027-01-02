@@ -2242,6 +2242,31 @@
    ]
   ]
  },
+ "music105": {
+  "til": "uz",
+  "fayl": "uz/music105.rubai.json",
+  "dan": 10.6,
+  "qatorlar": [
+   [
+    12,
+    17,
+    "",
+    "Uzat o'ng qo'ling menga"
+   ],
+   [
+    18,
+    23,
+    "",
+    "Sevgi timsoli uzuk taqay unga"
+   ],
+   [
+    24,
+    25,
+    "",
+    "Bir umrga"
+   ]
+  ]
+ },
  "music106": {
   "til": "ru",
   "qatorlar": [
@@ -2274,7 +2299,8 @@
    [
     27,
     31,
-    "Shubhalanma, men sen bilanman"
+    "Shubhalanma, men sen bilanman",
+    "Не сомневайся, я с тобой"
    ],
    [
     32,
