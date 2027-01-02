@@ -1,0 +1,41 @@
+{
+ "til": "uz",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 3.02,
+   "asl": "Qimmatli nimagadir erishish uchun",
+   "uz": ""
+  },
+  {
+   "a": 3.02,
+   "b": 5.38,
+   "asl": "Biror narsadan voz kechishing zarur",
+   "uz": ""
+  },
+  {
+   "a": 5.62,
+   "b": 7.52,
+   "asl": "Hayot menga kutganimdan",
+   "uz": ""
+  },
+  {
+   "a": 7.52,
+   "b": 9.36,
+   "asl": "O'zgacharoq saboq berdi",
+   "uz": ""
+  },
+  {
+   "a": 10.26,
+   "b": 12.24,
+   "asl": "Baxtli xotima",
+   "uz": ""
+  },
+  {
+   "a": 12.24,
+   "b": 15.42,
+   "asl": "Faqat kinolarda bo'larkan",
+   "uz": ""
+  }
+ ]
+}

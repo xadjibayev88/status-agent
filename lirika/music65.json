@@ -1,0 +1,35 @@
+{
+ "til": "uz",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 1.64,
+   "asl": "Dostoyevskiy",
+   "uz": ""
+  },
+  {
+   "a": 2.4,
+   "b": 4.26,
+   "asl": "Menga tinchlik kerak",
+   "uz": ""
+  },
+  {
+   "a": 5.12,
+   "b": 6.84,
+   "asl": "Meni tinch qo'yishlari uchun esa",
+   "uz": ""
+  },
+  {
+   "a": 6.84,
+   "b": 9.36,
+   "asl": "Butun dunyoni bir tiyinga",
+   "uz": ""
+  },
+  {
+   "a": 9.36,
+   "b": 10.82,
+   "asl": "Sotib yuborgan bo'lardim",
+   "uz": ""
+  }
+ ]
+}

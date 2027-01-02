@@ -1,0 +1,29 @@
+{
+ "til": "uz",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.9,
+   "asl": "Odam o'z taqdirini o'zgartirishiga ishonasizmi?",
+   "uz": ""
+  },
+  {
+   "a": 5.0,
+   "b": 6.58,
+   "asl": "Men agar odam istasa",
+   "uz": ""
+  },
+  {
+   "a": 6.7,
+   "b": 8.66,
+   "asl": "Nimaiki bo'lsa, qurbi yetguncha",
+   "uz": ""
+  },
+  {
+   "a": 8.66,
+   "b": 10.46,
+   "asl": "O'zgara olishiga ishonaman",
+   "uz": ""
+  }
+ ]
+}

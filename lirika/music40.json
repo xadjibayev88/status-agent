@@ -1,0 +1,36 @@
+{
+ "til": "uz",
+ "dan": 4.6,
+ "qatorlar": [
+  {
+   "a": 5.24,
+   "b": 7.3,
+   "asl": "Yetisholmay qiynalar",
+   "uz": ""
+  },
+  {
+   "a": 7.48,
+   "b": 9.4,
+   "asl": "Qalbing, yuraging",
+   "uz": ""
+  },
+  {
+   "a": 10.38,
+   "b": 15.1,
+   "asl": "Ishonib bo'lmaydigan sendek bir qizga",
+   "uz": ""
+  },
+  {
+   "a": 15.74,
+   "b": 17.54,
+   "asl": "Qanday men yo'liqdim",
+   "uz": ""
+  },
+  {
+   "a": 17.86,
+   "b": 20.14,
+   "asl": "Xafaman o'zimdan",
+   "uz": ""
+  }
+ ]
+}

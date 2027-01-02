@@ -1,0 +1,35 @@
+{
+ "til": "uz",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 1.42,
+   "asl": "O'sha osmon",
+   "uz": ""
+  },
+  {
+   "a": 2.16,
+   "b": 3.58,
+   "asl": "O'sha yurak",
+   "uz": ""
+  },
+  {
+   "a": 5.04,
+   "b": 7.68,
+   "asl": "O'sha orzular",
+   "uz": ""
+  },
+  {
+   "a": 8.16,
+   "b": 11.18,
+   "asl": "Lekin seni yuragingda",
+   "uz": ""
+  },
+  {
+   "a": 11.18,
+   "b": 13.42,
+   "asl": "Men emasman, men emasman",
+   "uz": ""
+  }
+ ]
+}

@@ -1274,5 +1274,246 @@
     "Bu omon qolish"
    ]
   ]
+ },
+ "music31": {
+  "til": "uz",
+  "fayl": "uz/music31.kotib.json",
+  "qatorlar": [
+   [
+    0,
+    3,
+    "",
+    "Qimmatli nimagadir erishish uchun"
+   ],
+   [
+    4,
+    8,
+    "",
+    "Biror narsadan voz kechishing zarur"
+   ],
+   [
+    9,
+    11,
+    "",
+    "Hayot menga kutganimdan"
+   ],
+   [
+    12,
+    15,
+    "",
+    "O'zgacharoq saboq berdi"
+   ],
+   [
+    16,
+    17,
+    "",
+    "Baxtli xotima"
+   ],
+   [
+    18,
+    22,
+    "",
+    "Faqat kinolarda bo'larkan"
+   ]
+  ]
+ },
+ "music40": {
+  "til": "uz",
+  "fayl": "uz/music40.rubai.json",
+  "dan": 4.6,
+  "qatorlar": [
+   [
+    5,
+    6,
+    "",
+    "Yetisholmay qiynalar"
+   ],
+   [
+    7,
+    8,
+    "",
+    "Qalbing, yuraging"
+   ],
+   [
+    9,
+    14,
+    "",
+    "Ishonib bo'lmaydigan sendek bir qizga"
+   ],
+   [
+    15,
+    18,
+    "",
+    "Qanday men yo'liqdim"
+   ],
+   [
+    19,
+    21,
+    "",
+    "Xafaman o'zimdan"
+   ]
+  ]
+ },
+ "music46": {
+  "til": "uz",
+  "fayl": "uz/music46.kotib.json",
+  "qatorlar": [
+   [
+    0,
+    1,
+    "",
+    "O'sha osmon"
+   ],
+   [
+    2,
+    3,
+    "",
+    "O'sha yurak"
+   ],
+   [
+    4,
+    5,
+    "",
+    "O'sha orzular"
+   ],
+   [
+    6,
+    8,
+    "",
+    "Lekin seni yuragingda"
+   ],
+   [
+    9,
+    12,
+    "",
+    "Men emasman, men emasman"
+   ]
+  ]
+ },
+ "music55": {
+  "til": "uz",
+  "fayl": "uz/music55.rubai.json",
+  "qatorlar": [
+   [
+    0,
+    5,
+    "",
+    "Agar kelajakka mo'ralamoqchi bo'lsang"
+   ],
+   [
+    6,
+    11,
+    "",
+    "Atrofga qarashning o'zi kifoya, deyishadi"
+   ],
+   [
+    12,
+    17,
+    "",
+    "Men buni safsata deb o'ylardim"
+   ],
+   [
+    18,
+    20,
+    "",
+    "Ammo endi bilsam"
+   ],
+   [
+    21,
+    24,
+    "",
+    "O'tmishdan qochib qutulolmas ekansan"
+   ]
+  ]
+ },
+ "music65": {
+  "til": "uz",
+  "fayl": "uz/music65.rubai.json",
+  "qatorlar": [
+   [
+    0,
+    0,
+    "",
+    "Dostoyevskiy"
+   ],
+   [
+    1,
+    3,
+    "",
+    "Menga tinchlik kerak"
+   ],
+   [
+    4,
+    9,
+    "",
+    "Meni tinch qo'yishlari uchun esa"
+   ],
+   [
+    10,
+    13,
+    "",
+    "Butun dunyoni bir tiyinga"
+   ],
+   [
+    14,
+    17,
+    "",
+    "Sotib yuborgan bo'lardim"
+   ]
+  ]
+ },
+ "music68": {
+  "til": "uz",
+  "fayl": "uz/music68.kotib.json",
+  "qatorlar": [
+   [
+    0,
+    6,
+    "",
+    "Odam o'z taqdirini o'zgartirishiga ishonasizmi?"
+   ],
+   [
+    7,
+    10,
+    "",
+    "Men agar odam istasa"
+   ],
+   [
+    11,
+    15,
+    "",
+    "Nimaiki bo'lsa, qurbi yetguncha"
+   ],
+   [
+    16,
+    19,
+    "",
+    "O'zgara olishiga ishonaman"
+   ]
+  ]
+ },
+ "music72": {
+  "til": "uz",
+  "fayl": "uz/music72.kotib.json",
+  "qatorlar": [
+   [
+    0,
+    4,
+    "",
+    "Ehtimol nimanidir qadriga yetish uchun"
+   ],
+   [
+    5,
+    10,
+    "",
+    "Avval undan mahrum bo'lish kerakdir"
+   ],
+   [
+    11,
+    11,
+    "",
+    "Bilmadim"
+   ]
+  ]
  }
 }

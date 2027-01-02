@@ -1,0 +1,35 @@
+{
+ "til": "uz",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 3.36,
+   "asl": "Agar kelajakka mo'ralamoqchi bo'lsang",
+   "uz": ""
+  },
+  {
+   "a": 4.0,
+   "b": 5.96,
+   "asl": "Atrofga qarashning o'zi kifoya, deyishadi",
+   "uz": ""
+  },
+  {
+   "a": 7.22,
+   "b": 9.18,
+   "asl": "Men buni safsata deb o'ylardim",
+   "uz": ""
+  },
+  {
+   "a": 11.48,
+   "b": 14.44,
+   "asl": "Ammo endi bilsam",
+   "uz": ""
+  },
+  {
+   "a": 15.5,
+   "b": 17.54,
+   "asl": "O'tmishdan qochib qutulolmas ekansan",
+   "uz": ""
+  }
+ ]
+}
