@@ -1,0 +1,366 @@
+{
+ "vokal": [
+  {
+   "a": 0.0,
+   "b": 20.06,
+   "matn": "Agar menga bo’lgan sevginchim bo’lsa, agar tanlaganing jo’ni men bo’lsam, uzatom qo’ling menga, sevgim tin soli uzuk taqa yo’lga bir umrga",
+   "jim": 0.0,
+   "ishonch": -0.23,
+   "soz": [
+    [
+     0.0,
+     0.4,
+     "Agar",
+     0.97
+    ],
+    [
+     0.4,
+     1.12,
+     "menga",
+     0.93
+    ],
+    [
+     1.12,
+     1.7,
+     "bo’lgan",
+     0.82
+    ],
+    [
+     1.7,
+     2.8,
+     "sevginchim",
+     0.85
+    ],
+    [
+     2.8,
+     3.76,
+     "bo’lsa,",
+     0.95
+    ],
+    [
+     4.16,
+     6.02,
+     "agar",
+     0.95
+    ],
+    [
+     6.02,
+     7.32,
+     "tanlaganing",
+     0.94
+    ],
+    [
+     7.32,
+     8.06,
+     "jo’ni",
+     0.72
+    ],
+    [
+     8.06,
+     8.36,
+     "men",
+     0.94
+    ],
+    [
+     8.36,
+     9.6,
+     "bo’lsam,",
+     0.91
+    ],
+    [
+     11.18,
+     11.94,
+     "uzatom",
+     0.66
+    ],
+    [
+     11.94,
+     12.5,
+     "qo’ling",
+     0.96
+    ],
+    [
+     12.5,
+     13.36,
+     "menga,",
+     0.99
+    ],
+    [
+     13.78,
+     14.24,
+     "sevgim",
+     0.94
+    ],
+    [
+     14.24,
+     14.46,
+     "tin",
+     0.67
+    ],
+    [
+     14.46,
+     15.32,
+     "soli",
+     0.74
+    ],
+    [
+     15.32,
+     15.98,
+     "uzuk",
+     0.76
+    ],
+    [
+     15.98,
+     16.76,
+     "taqa",
+     0.72
+    ],
+    [
+     16.76,
+     17.44,
+     "yo’lga",
+     0.81
+    ],
+    [
+     17.44,
+     19.16,
+     "bir",
+     0.47
+    ],
+    [
+     19.16,
+     20.06,
+     "umrga",
+     0.81
+    ]
+   ]
+  },
+  {
+   "a": 20.06,
+   "b": 20.08,
+   "matn": "Azirg’izni",
+   "jim": 0.0,
+   "ishonch": -1.47,
+   "soz": [
+    [
+     20.06,
+     20.76,
+     "Azirg’izni",
+     0.36
+    ]
+   ]
+  },
+  {
+   "a": 20.76,
+   "b": 20.78,
+   "matn": "Azirg’o’zirg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’",
+   "jim": 0.0,
+   "ishonch": -0.34,
+   "soz": [
+    [
+     20.76,
+     21.46,
+     "Azirg’o’zirg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’o’rg’",
+     0.86
+    ]
+   ]
+  },
+  {
+   "a": 21.46,
+   "b": 21.54,
+   "matn": "Yozlari qoqqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqa",
+   "jim": 0.0,
+   "ishonch": -0.19,
+   "soz": [
+    [
+     21.46,
+     21.5,
+     "Yozlari",
+     0.12
+    ],
+    [
+     21.5,
+     21.54,
+     "qoqqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqaqa",
+     0.93
+    ]
+   ]
+  }
+ ],
+ "asl": [
+  {
+   "a": 0.0,
+   "b": 20.0,
+   "matn": "Agar menga bo’lgan sevginchim bo’lsa, agar tanlaganing jo’ngli men bo’lsam, uzatom qo’ling menga, sevgim tim solib uzuk taqa yo’lga, bir umrga",
+   "jim": 0.0,
+   "ishonch": -0.21,
+   "soz": [
+    [
+     0.0,
+     0.4,
+     "Agar",
+     0.97
+    ],
+    [
+     0.4,
+     1.12,
+     "menga",
+     0.93
+    ],
+    [
+     1.12,
+     1.7,
+     "bo’lgan",
+     0.82
+    ],
+    [
+     1.7,
+     2.8,
+     "sevginchim",
+     0.87
+    ],
+    [
+     2.8,
+     3.74,
+     "bo’lsa,",
+     0.96
+    ],
+    [
+     4.22,
+     6.0,
+     "agar",
+     0.95
+    ],
+    [
+     6.0,
+     7.32,
+     "tanlaganing",
+     0.94
+    ],
+    [
+     7.32,
+     8.1,
+     "jo’ngli",
+     0.7
+    ],
+    [
+     8.1,
+     8.36,
+     "men",
+     0.96
+    ],
+    [
+     8.36,
+     9.62,
+     "bo’lsam,",
+     0.95
+    ],
+    [
+     11.18,
+     11.94,
+     "uzatom",
+     0.76
+    ],
+    [
+     11.94,
+     12.5,
+     "qo’ling",
+     0.96
+    ],
+    [
+     12.5,
+     13.34,
+     "menga,",
+     0.99
+    ],
+    [
+     13.74,
+     14.26,
+     "sevgim",
+     0.96
+    ],
+    [
+     14.26,
+     14.46,
+     "tim",
+     0.56
+    ],
+    [
+     14.46,
+     15.26,
+     "solib",
+     0.98
+    ],
+    [
+     15.26,
+     15.98,
+     "uzuk",
+     0.64
+    ],
+    [
+     15.98,
+     16.76,
+     "taqa",
+     0.63
+    ],
+    [
+     16.76,
+     17.42,
+     "yo’lga,",
+     0.83
+    ],
+    [
+     18.96,
+     19.16,
+     "bir",
+     0.91
+    ],
+    [
+     19.16,
+     20.0,
+     "umrga",
+     0.7
+    ]
+   ]
+  },
+  {
+   "a": 21.16,
+   "b": 21.54,
+   "matn": "Aman, aynan-aynan-aynan-aynan",
+   "jim": 0.0,
+   "ishonch": -1.33,
+   "soz": [
+    [
+     21.16,
+     21.4,
+     "Aman,",
+     0.07
+    ],
+    [
+     21.4,
+     21.52,
+     "aynan",
+     0.13
+    ],
+    [
+     21.52,
+     21.54,
+     "-aynan",
+     0.29
+    ],
+    [
+     21.54,
+     21.54,
+     "-aynan",
+     0.58
+    ],
+    [
+     21.54,
+     21.54,
+     "-aynan",
+     0.7
+    ]
+   ]
+  }
+ ]
+}

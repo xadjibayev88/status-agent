@@ -1,0 +1,360 @@
+{
+ "vokal": [
+  {
+   "a": 0.0,
+   "b": 12.54,
+   "matn": "Bir umr faqat sizni sevaman ber, siz uchun hatto jonim beraman ber, yuragimni har bir zarbada sizni yolgʻolaringga choʻqtirib ketdi.",
+   "jim": 0.0,
+   "ishonch": -0.3,
+   "soz": [
+    [
+     0.0,
+     0.24,
+     "Bir",
+     0.74
+    ],
+    [
+     0.24,
+     0.68,
+     "umr",
+     0.87
+    ],
+    [
+     0.68,
+     1.12,
+     "faqat",
+     0.67
+    ],
+    [
+     1.12,
+     1.5,
+     "sizni",
+     0.74
+    ],
+    [
+     1.5,
+     2.3,
+     "sevaman",
+     0.87
+    ],
+    [
+     2.3,
+     2.68,
+     "ber,",
+     0.2
+    ],
+    [
+     3.5,
+     3.72,
+     "siz",
+     0.66
+    ],
+    [
+     3.72,
+     4.1,
+     "uchun",
+     0.99
+    ],
+    [
+     4.1,
+     4.58,
+     "hatto",
+     0.91
+    ],
+    [
+     4.58,
+     5.0,
+     "jonim",
+     0.9
+    ],
+    [
+     5.0,
+     5.68,
+     "beraman",
+     0.99
+    ],
+    [
+     5.68,
+     6.44,
+     "ber,",
+     0.97
+    ],
+    [
+     6.92,
+     7.72,
+     "yuragimni",
+     0.96
+    ],
+    [
+     7.72,
+     7.96,
+     "har",
+     0.98
+    ],
+    [
+     7.96,
+     8.18,
+     "bir",
+     0.95
+    ],
+    [
+     8.18,
+     8.78,
+     "zarbada",
+     0.81
+    ],
+    [
+     8.78,
+     9.64,
+     "sizni",
+     0.56
+    ],
+    [
+     9.64,
+     11.34,
+     "yolgʻolaringga",
+     0.65
+    ],
+    [
+     11.34,
+     12.02,
+     "choʻqtirib",
+     0.87
+    ],
+    [
+     12.02,
+     12.54,
+     "ketdi.",
+     0.84
+    ]
+   ]
+  },
+  {
+   "a": 12.54,
+   "b": 12.56,
+   "matn": "Azirg’ir",
+   "jim": 0.0,
+   "ishonch": -1.72,
+   "soz": [
+    [
+     12.54,
+     13.24,
+     "Azirg’ir",
+     0.34
+    ]
+   ]
+  },
+  {
+   "a": 13.24,
+   "b": 13.76,
+   "matn": "Azirg’irg’",
+   "jim": 0.0,
+   "ishonch": -1.61,
+   "soz": [
+    [
+     13.24,
+     13.76,
+     "Azirg’irg’",
+     0.44
+    ]
+   ]
+  },
+  {
+   "a": 13.76,
+   "b": 13.8,
+   "matn": "Azirg’irg’irg’irg’irg’irg’irgi.",
+   "jim": 0.0,
+   "ishonch": -1.08,
+   "soz": [
+    [
+     13.76,
+     13.8,
+     "Azirg’irg’irg’irg’irg’irg’irgi.",
+     0.55
+    ]
+   ]
+  }
+ ],
+ "asl": [
+  {
+   "a": 0.0,
+   "b": 12.54,
+   "matn": "Bir umr faqat sizni sevaman-mi, siz uchun hatto jonim beraman-mi, yuragimni har bir zarbada sizni yolg’olaringga cho’ptirib ketdi.",
+   "jim": 0.0,
+   "ishonch": -0.28,
+   "soz": [
+    [
+     0.0,
+     0.24,
+     "Bir",
+     0.66
+    ],
+    [
+     0.24,
+     0.68,
+     "umr",
+     0.8
+    ],
+    [
+     0.68,
+     1.12,
+     "faqat",
+     0.69
+    ],
+    [
+     1.12,
+     1.52,
+     "sizni",
+     0.78
+    ],
+    [
+     1.52,
+     2.28,
+     "sevaman",
+     0.88
+    ],
+    [
+     2.28,
+     2.58,
+     "-mi,",
+     0.45
+    ],
+    [
+     3.22,
+     3.72,
+     "siz",
+     0.72
+    ],
+    [
+     3.72,
+     4.1,
+     "uchun",
+     0.99
+    ],
+    [
+     4.1,
+     4.56,
+     "hatto",
+     0.91
+    ],
+    [
+     4.56,
+     5.0,
+     "jonim",
+     0.9
+    ],
+    [
+     5.0,
+     5.62,
+     "beraman",
+     0.99
+    ],
+    [
+     5.62,
+     6.06,
+     "-mi,",
+     0.94
+    ],
+    [
+     6.86,
+     7.72,
+     "yuragimni",
+     0.95
+    ],
+    [
+     7.72,
+     7.96,
+     "har",
+     0.96
+    ],
+    [
+     7.96,
+     8.18,
+     "bir",
+     0.93
+    ],
+    [
+     8.18,
+     8.78,
+     "zarbada",
+     0.82
+    ],
+    [
+     8.78,
+     9.64,
+     "sizni",
+     0.64
+    ],
+    [
+     9.64,
+     11.34,
+     "yolg’olaringga",
+     0.72
+    ],
+    [
+     11.34,
+     12.02,
+     "cho’ptirib",
+     0.91
+    ],
+    [
+     12.02,
+     12.54,
+     "ketdi.",
+     0.62
+    ]
+   ]
+  },
+  {
+   "a": 12.54,
+   "b": 12.56,
+   "matn": "Azirg’irg’ir",
+   "jim": 0.0,
+   "ishonch": -1.47,
+   "soz": [
+    [
+     12.54,
+     13.24,
+     "Azirg’irg’ir",
+     0.42
+    ]
+   ]
+  },
+  {
+   "a": 13.24,
+   "b": 13.76,
+   "matn": "Yongirg’irga qolg’iydi",
+   "jim": 0.0,
+   "ishonch": -1.79,
+   "soz": [
+    [
+     13.24,
+     13.76,
+     "Yongirg’irga",
+     0.22
+    ],
+    [
+     13.76,
+     13.76,
+     "qolg’iydi",
+     0.36
+    ]
+   ]
+  },
+  {
+   "a": 13.76,
+   "b": 13.8,
+   "matn": "Yoriyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiy",
+   "jim": 0.0,
+   "ishonch": -0.13,
+   "soz": [
+    [
+     13.76,
+     13.8,
+     "Yoriyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiyotiy",
+     0.94
+    ]
+   ]
+  }
+ ]
+}
