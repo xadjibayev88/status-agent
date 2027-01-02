@@ -1,0 +1,29 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 3.28,
+   "asl": "I'm in love with a fairytale",
+   "uz": "Men ertakka oshiqman"
+  },
+  {
+   "a": 3.8,
+   "b": 7.14,
+   "asl": "Even though it hurts",
+   "uz": "Garchi og'ritsa ham"
+  },
+  {
+   "a": 7.86,
+   "b": 12.3,
+   "asl": "'Cause I don't care if I lose my mind",
+   "uz": "Aqldan ozsam ham menga baribir"
+  },
+  {
+   "a": 12.88,
+   "b": 15.48,
+   "asl": "I'm already cursed",
+   "uz": "Men allaqachon la'natlanganman"
+  }
+ ]
+}

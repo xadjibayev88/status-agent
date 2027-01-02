@@ -1,0 +1,53 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.14,
+   "asl": "Прошу, моя маленькая",
+   "uz": "O'tinaman, kichkinam"
+  },
+  {
+   "a": 2.14,
+   "b": 4.22,
+   "asl": "Не беги так далече",
+   "uz": "Bunchalik uzoqqa qochma"
+  },
+  {
+   "a": 4.22,
+   "b": 6.84,
+   "asl": "Ты знаешь, место не сыщешь себе",
+   "uz": "Bilasan, o'zingga joy topolmaysan"
+  },
+  {
+   "a": 6.84,
+   "b": 9.4,
+   "asl": "Среди всех этих пьяных встреч",
+   "uz": "Shu mast uchrashuvlar orasida"
+  },
+  {
+   "a": 9.48,
+   "b": 11.98,
+   "asl": "Я буду беречь тебя чаще",
+   "uz": "Seni ko'proq asrayman"
+  },
+  {
+   "a": 12.02,
+   "b": 14.3,
+   "asl": "Буду беречь тебя дольше",
+   "uz": "Seni uzoqroq asrayman"
+  },
+  {
+   "a": 14.42,
+   "b": 16.96,
+   "asl": "Думай лишь о настоящем",
+   "uz": "Faqat bugunni o'yla"
+  },
+  {
+   "a": 16.96,
+   "b": 19.16,
+   "asl": "И не пытайся прощаться",
+   "uz": "Va xayrlashishga urinma"
+  }
+ ]
+}

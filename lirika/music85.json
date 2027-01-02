@@ -1,0 +1,24 @@
+{
+ "til": "ru",
+ "dan": 8.0,
+ "qatorlar": [
+  {
+   "a": 8.06,
+   "b": 10.84,
+   "asl": "Лишь тогда я смогу позабыть тебя",
+   "uz": "Faqat o'shanda seni unuta olaman"
+  },
+  {
+   "a": 12.54,
+   "b": 17.02,
+   "asl": "Твой голос, твой образ",
+   "uz": "Ovozing, siymong"
+  },
+  {
+   "a": 17.32,
+   "b": 22.45,
+   "asl": "Лишь тогда я смогу позабыть тебя",
+   "uz": "Faqat o'shanda seni unuta olaman"
+  }
+ ]
+}

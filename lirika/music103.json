@@ -1,0 +1,47 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 1.6,
+   "asl": "I know that the spades",
+   "uz": "Bilaman, qarg'a"
+  },
+  {
+   "a": 1.6,
+   "b": 3.92,
+   "asl": "Are the swords of a soldier",
+   "uz": "Askarning qilichi"
+  },
+  {
+   "a": 4.24,
+   "b": 6.92,
+   "asl": "I know that the clubs",
+   "uz": "Bilaman, chillak"
+  },
+  {
+   "a": 6.92,
+   "b": 8.5,
+   "asl": "Are weapons of war",
+   "uz": "Urush quroli"
+  },
+  {
+   "a": 8.9,
+   "b": 12.62,
+   "asl": "I know that diamonds",
+   "uz": "Bilaman, g'isht"
+  },
+  {
+   "a": 12.62,
+   "b": 15.38,
+   "asl": "Mean money for this art",
+   "uz": "Bu san'atda pul degani"
+  },
+  {
+   "a": 16.02,
+   "b": 19.86,
+   "asl": "But that's not the shape of my heart",
+   "uz": "Lekin yuragimning shakli bu emas"
+  }
+ ]
+}

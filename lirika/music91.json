@@ -1,0 +1,53 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.1,
+   "asl": "Как сюжеты старой киноленты",
+   "uz": "Eski kino lavhalaridek"
+  },
+  {
+   "a": 2.14,
+   "b": 4.8,
+   "asl": "Разговор вдвоём о сокровенном",
+   "uz": "Ikkimizning dil suhbatimiz"
+  },
+  {
+   "a": 4.86,
+   "b": 7.36,
+   "asl": "Я прошу тебя лишь на мгновенье",
+   "uz": "Sendan bir lahzagina so'rayman"
+  },
+  {
+   "a": 7.36,
+   "b": 9.6,
+   "asl": "Раздели со мной мои мечты",
+   "uz": "Orzularimni men bilan bo'lish"
+  },
+  {
+   "a": 10.12,
+   "b": 12.36,
+   "asl": "Этими стихами на рассвете",
+   "uz": "Tongda shu she'rlar bilan"
+  },
+  {
+   "a": 12.46,
+   "b": 15.02,
+   "asl": "Я клянусь тебе в любви навеки",
+   "uz": "Senga abadiy sevgi qasam ichaman"
+  },
+  {
+   "a": 15.04,
+   "b": 17.56,
+   "asl": "Не найти на целом белом свете",
+   "uz": "Butun yorug' olamda topa olmayman"
+  },
+  {
+   "a": 17.6,
+   "b": 19.48,
+   "asl": "Мне такой, как ты",
+   "uz": "Sendeqasini"
+  }
+ ]
+}

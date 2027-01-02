@@ -1,0 +1,31 @@
+{
+ "til": "ru",
+ "dan": 1.2,
+ "gacha": 13.9,
+ "qatorlar": [
+  {
+   "a": 1.24,
+   "b": 4.14,
+   "asl": "Капли бьют по ладоням",
+   "uz": "Tomchilar kaftimga uriladi"
+  },
+  {
+   "a": 4.14,
+   "b": 6.88,
+   "asl": "Как ты до сих пор меня не понял",
+   "uz": "Hanuz meni tushunmading"
+  },
+  {
+   "a": 7.44,
+   "b": 10.52,
+   "asl": "Который раз за тобой поневоле",
+   "uz": "Nechanchi bor ortingdan, beixtiyor"
+  },
+  {
+   "a": 10.52,
+   "b": 12.18,
+   "asl": "Поневоле",
+   "uz": "Beixtiyor"
+  }
+ ]
+}

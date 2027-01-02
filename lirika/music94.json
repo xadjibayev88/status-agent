@@ -1,0 +1,42 @@
+{
+ "til": "tr",
+ "gacha": 14.75,
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 1.9,
+   "asl": "Seni nereden gördüm",
+   "uz": "Seni qayerdan ko'rdim"
+  },
+  {
+   "a": 1.9,
+   "b": 3.08,
+   "asl": "Nereden sevdim",
+   "uz": "Qayerdan sevdim"
+  },
+  {
+   "a": 3.18,
+   "b": 4.74,
+   "asl": "Nereden tanıdım ben",
+   "uz": "Qayerdan tanidim men"
+  },
+  {
+   "a": 4.74,
+   "b": 6.78,
+   "asl": "Bu nereden çıktı",
+   "uz": "Bu qayerdan chiqdi"
+  },
+  {
+   "a": 6.98,
+   "b": 9.94,
+   "asl": "Tutulduk işte, bak durup dururken",
+   "uz": "Maftun bo'ldik, qara, kutilmaganda"
+  },
+  {
+   "a": 9.94,
+   "b": 14.68,
+   "asl": "Ne yapıyorsun mesela, ah mesela",
+   "uz": "Masalan, hozir nima qilyapsan?"
+  }
+ ]
+}

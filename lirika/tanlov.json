@@ -521,6 +521,48 @@
    ]
   ]
  },
+ "music31": {
+  "til": "uz",
+  "fayl": "uz/music31.kotib.json",
+  "qatorlar": [
+   [
+    0,
+    3,
+    "",
+    "Qimmatli nimagadir erishish uchun"
+   ],
+   [
+    4,
+    8,
+    "",
+    "Biror narsadan voz kechishing zarur"
+   ],
+   [
+    9,
+    11,
+    "",
+    "Hayot menga kutganimdan"
+   ],
+   [
+    12,
+    15,
+    "",
+    "O'zgacharoq saboq berdi"
+   ],
+   [
+    16,
+    17,
+    "",
+    "Baxtli xotima"
+   ],
+   [
+    18,
+    22,
+    "",
+    "Faqat kinolarda bo'larkan"
+   ]
+  ]
+ },
  "music33": {
   "til": "en",
   "gacha": 11.8,
@@ -631,6 +673,43 @@
    ]
   ]
  },
+ "music40": {
+  "til": "uz",
+  "fayl": "uz/music40.rubai.json",
+  "dan": 4.6,
+  "qatorlar": [
+   [
+    5,
+    6,
+    "",
+    "Yetisholmay qiynalar"
+   ],
+   [
+    7,
+    8,
+    "",
+    "Qalbing, yuraging"
+   ],
+   [
+    9,
+    14,
+    "",
+    "Ishonib bo'lmaydigan sendek bir qizga"
+   ],
+   [
+    15,
+    18,
+    "",
+    "Qanday men yo'liqdim"
+   ],
+   [
+    19,
+    21,
+    "",
+    "Xafaman o'zimdan"
+   ]
+  ]
+ },
  "music42": {
   "til": "es",
   "tuzat": {
@@ -698,6 +777,42 @@
     45,
     47,
     "Lahzalaringni asragim keladi"
+   ]
+  ]
+ },
+ "music46": {
+  "til": "uz",
+  "fayl": "uz/music46.kotib.json",
+  "qatorlar": [
+   [
+    0,
+    1,
+    "",
+    "O'sha osmon"
+   ],
+   [
+    2,
+    3,
+    "",
+    "O'sha yurak"
+   ],
+   [
+    4,
+    5,
+    "",
+    "O'sha orzular"
+   ],
+   [
+    6,
+    8,
+    "",
+    "Lekin seni yuragingda"
+   ],
+   [
+    9,
+    12,
+    "",
+    "Men emasman, men emasman"
    ]
   ]
  },
@@ -879,6 +994,42 @@
     19,
     23,
     "Ishonib bo'lmas dunyomizni"
+   ]
+  ]
+ },
+ "music55": {
+  "til": "uz",
+  "fayl": "uz/music55.rubai.json",
+  "qatorlar": [
+   [
+    0,
+    5,
+    "",
+    "Agar kelajakka mo'ralamoqchi bo'lsang"
+   ],
+   [
+    6,
+    11,
+    "",
+    "Atrofga qarashning o'zi kifoya, deyishadi"
+   ],
+   [
+    12,
+    17,
+    "",
+    "Men buni safsata deb o'ylardim"
+   ],
+   [
+    18,
+    20,
+    "",
+    "Ammo endi bilsam"
+   ],
+   [
+    21,
+    24,
+    "",
+    "O'tmishdan qochib qutulolmas ekansan"
    ]
   ]
  },
@@ -1162,6 +1313,42 @@
    ]
   ]
  },
+ "music65": {
+  "til": "uz",
+  "fayl": "uz/music65.rubai.json",
+  "qatorlar": [
+   [
+    0,
+    0,
+    "",
+    "Dostoyevskiy"
+   ],
+   [
+    1,
+    3,
+    "",
+    "Menga tinchlik kerak"
+   ],
+   [
+    4,
+    9,
+    "",
+    "Meni tinch qo'yishlari uchun esa"
+   ],
+   [
+    10,
+    13,
+    "",
+    "Butun dunyoni bir tiyinga"
+   ],
+   [
+    14,
+    17,
+    "",
+    "Sotib yuborgan bo'lardim"
+   ]
+  ]
+ },
  "music66": {
   "til": "en",
   "qatorlar": [
@@ -1214,6 +1401,60 @@
     29,
     32,
     "U ham o'zim istasam"
+   ]
+  ]
+ },
+ "music68": {
+  "til": "uz",
+  "fayl": "uz/music68.kotib.json",
+  "qatorlar": [
+   [
+    0,
+    6,
+    "",
+    "Odam o'z taqdirini o'zgartirishiga ishonasizmi?"
+   ],
+   [
+    7,
+    10,
+    "",
+    "Men agar odam istasa"
+   ],
+   [
+    11,
+    15,
+    "",
+    "Nimaiki bo'lsa, qurbi yetguncha"
+   ],
+   [
+    16,
+    19,
+    "",
+    "O'zgara olishiga ishonaman"
+   ]
+  ]
+ },
+ "music72": {
+  "til": "uz",
+  "fayl": "uz/music72.kotib.json",
+  "qatorlar": [
+   [
+    0,
+    4,
+    "",
+    "Ehtimol nimanidir qadriga yetish uchun"
+   ],
+   [
+    5,
+    10,
+    "",
+    "Avval undan mahrum bo'lish kerakdir"
+   ],
+   [
+    11,
+    11,
+    "",
+    "Bilmadim"
    ]
   ]
  },
@@ -1275,244 +1516,776 @@
    ]
   ]
  },
- "music31": {
-  "til": "uz",
-  "fayl": "uz/music31.kotib.json",
+ "music77": {
+  "til": "ru",
+  "manba": "asl",
+  "dan": 1.2,
+  "gacha": 13.9,
+  "qatorlar": [
+   [
+    1,
+    4,
+    "Tomchilar kaftimga uriladi"
+   ],
+   [
+    5,
+    12,
+    "Hanuz meni tushunmading"
+   ],
+   [
+    13,
+    18,
+    "Nechanchi bor ortingdan, beixtiyor",
+    "Который раз за тобой поневоле"
+   ],
+   [
+    19,
+    20,
+    "Beixtiyor",
+    "Поневоле"
+   ]
+  ]
+ },
+ "music78": {
+  "til": "ru",
   "qatorlar": [
    [
     0,
     3,
-    "",
-    "Qimmatli nimagadir erishish uchun"
+    "Telefoningni tekshirib turardim"
    ],
    [
     4,
-    8,
-    "",
-    "Biror narsadan voz kechishing zarur"
+    6,
+    "O'tib ketishini kutardim"
    ],
    [
-    9,
+    7,
     11,
-    "",
-    "Hayot menga kutganimdan"
+    "Endigina tushundim, kechir",
+    "Я лишь сейчас поняла, прости"
    ],
    [
     12,
-    15,
-    "",
-    "O'zgacharoq saboq berdi"
+    14,
+    "Yozganlarimni o'qib"
    ],
    [
-    16,
+    15,
+    23,
+    "Ikkimiz haqimizda bir satr kutgansan"
+   ],
+   [
+    24,
+    27,
+    "Men esa yana xiyonatkorona"
+   ],
+   [
+    28,
+    31,
+    "Mehr va tekila bilan davolandim"
+   ],
+   [
+    32,
+    36,
+    "Yaralarga sevgingni quyib"
+   ]
+  ]
+ },
+ "music80": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    6,
+    "Yuragimda saqlagan sirlarim"
+   ],
+   [
+    7,
+    13,
+    "Yashirish o'ylaganimdan qiyin ekan"
+   ],
+   [
+    14,
+    19,
+    "Balki men shunchaki seniki bo'lishni istarman"
+   ],
+   [
+    20,
+    23,
+    "Seniki bo'lishni istayman"
+   ],
+   [
+    24,
+    27,
+    "Seniki bo'lishni istayman"
+   ],
+   [
+    28,
+    30,
+    "Seniki bo'lishni"
+   ]
+  ]
+ },
+ "music83": {
+  "til": "ru",
+  "qatorlar": [
+   [
+    0,
+    2,
+    "O'tinaman, kichkinam"
+   ],
+   [
+    3,
+    6,
+    "Bunchalik uzoqqa qochma"
+   ],
+   [
+    7,
+    12,
+    "Bilasan, o'zingga joy topolmaysan",
+    "Ты знаешь, место не сыщешь себе"
+   ],
+   [
+    13,
     17,
-    "",
-    "Baxtli xotima"
+    "Shu mast uchrashuvlar orasida"
    ],
    [
     18,
     22,
-    "",
-    "Faqat kinolarda bo'larkan"
+    "Seni ko'proq asrayman"
+   ],
+   [
+    23,
+    26,
+    "Seni uzoqroq asrayman"
+   ],
+   [
+    27,
+    30,
+    "Faqat bugunni o'yla"
+   ],
+   [
+    31,
+    34,
+    "Va xayrlashishga urinma"
    ]
   ]
  },
- "music40": {
-  "til": "uz",
-  "fayl": "uz/music40.rubai.json",
-  "dan": 4.6,
+ "music85": {
+  "til": "ru",
+  "dan": 8.0,
   "qatorlar": [
    [
-    5,
+    17,
+    22,
+    "Faqat o'shanda seni unuta olaman"
+   ],
+   [
+    23,
+    26,
+    "Ovozing, siymong",
+    "Твой голос, твой образ"
+   ],
+   [
+    27,
+    32,
+    "Faqat o'shanda seni unuta olaman"
+   ]
+  ]
+ },
+ "music86": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
     6,
-    "",
-    "Yetisholmay qiynalar"
+    "Qayerga borsang, ortingdan boraman"
    ],
    [
     7,
-    8,
-    "",
-    "Qalbing, yuraging"
-   ],
-   [
     9,
-    14,
-    "",
-    "Ishonib bo'lmaydigan sendek bir qizga"
+    "Ertangi kunni hech kimga va'da qilishmagan"
    ],
    [
+    10,
     15,
+    "Shuning uchun seni har tun sevaman",
+    "So I'ma love you every night"
+   ],
+   [
+    16,
+    20,
+    "Xuddi oxirgi tundek",
+    "Like it's the last night"
+   ],
+   [
+    21,
+    25,
+    "Xuddi oxirgi tundek"
+   ],
+   [
+    26,
+    30,
+    "Agar dunyo tugayotgan bo'lsa"
+   ],
+   [
+    31,
+    36,
+    "Yoningda bo'lishni istardim"
+   ]
+  ]
+ },
+ "music88": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    6,
+    "Meni bag'riga bosadigan kishi kerak"
+   ],
+   [
+    7,
+    11,
+    "Hech qachon bilmaganimdan chuqurroq",
+    "Deeper than I've ever known"
+   ],
+   [
+    12,
+    17,
+    "Sevgisi rodeoga o'xshasin"
+   ],
+   [
     18,
-    "",
-    "Qanday men yo'liqdim"
+    23,
+    "Boshqarishni yaxshi bilsin"
+   ],
+   [
+    24,
+    26,
+    "Men himoyasiz paytimda"
+   ],
+   [
+    27,
+    32,
+    "U to'g'ri qalbimga gapirsin"
+   ],
+   [
+    33,
+    40,
+    "Suhbatdan boshim aylansin",
+    "Conversation overload, got me feeling vertigo"
+   ]
+  ]
+ },
+ "music89": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    6,
+    "Men ertakka oshiqman",
+    "I'm in love with a fairytale"
+   ],
+   [
+    7,
+    10,
+    "Garchi og'ritsa ham"
+   ],
+   [
+    11,
+    19,
+    "Aqldan ozsam ham menga baribir",
+    "'Cause I don't care if I lose my mind"
+   ],
+   [
+    20,
+    22,
+    "Men allaqachon la'natlanganman"
+   ]
+  ]
+ },
+ "music90": {
+  "til": "ru",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    2,
+    "Oramizda masofa"
+   ],
+   [
+    3,
+    7,
+    "Lekin nafasingni eshitaman",
+    "Но я слышу твоё дыхание"
+   ],
+   [
+    8,
+    12,
+    "Tushlarimda nuringni ko'raman",
+    "Во снах вижу твоё сияние"
+   ],
+   [
+    13,
+    16,
+    "Nega bunday jazo?"
+   ],
+   [
+    17,
+    19,
+    "Oramizda masofa"
+   ],
+   [
+    20,
+    24,
+    "Lekin nafasingni eshitaman",
+    "Но я слышу твоё дыхание"
+   ],
+   [
+    25,
+    29,
+    "Tushlarimda nuringni ko'raman",
+    "Во снах вижу твоё сияние"
+   ],
+   [
+    30,
+    33,
+    "Nega bunday jazo?"
+   ]
+  ]
+ },
+ "music91": {
+  "til": "ru",
+  "qatorlar": [
+   [
+    0,
+    3,
+    "Eski kino lavhalaridek"
+   ],
+   [
+    4,
+    7,
+    "Ikkimizning dil suhbatimiz"
+   ],
+   [
+    8,
+    13,
+    "Sendan bir lahzagina so'rayman"
+   ],
+   [
+    14,
+    18,
+    "Orzularimni men bilan bo'lish"
    ],
    [
     19,
-    21,
-    "",
-    "Xafaman o'zimdan"
+    22,
+    "Tongda shu she'rlar bilan"
+   ],
+   [
+    23,
+    28,
+    "Senga abadiy sevgi qasam ichaman"
+   ],
+   [
+    29,
+    34,
+    "Butun yorug' olamda topa olmayman",
+    "Не найти на целом белом свете"
+   ],
+   [
+    35,
+    38,
+    "Sendeqasini"
    ]
   ]
  },
- "music46": {
-  "til": "uz",
-  "fayl": "uz/music46.kotib.json",
+ "music92": {
+  "til": "en",
+  "manba": "asl",
+  "gacha": 12.6,
   "qatorlar": [
-   [
-    0,
-    1,
-    "",
-    "O'sha osmon"
-   ],
-   [
-    2,
-    3,
-    "",
-    "O'sha yurak"
-   ],
-   [
-    4,
-    5,
-    "",
-    "O'sha orzular"
-   ],
-   [
-    6,
-    8,
-    "",
-    "Lekin seni yuragingda"
-   ],
-   [
-    9,
-    12,
-    "",
-    "Men emasman, men emasman"
-   ]
-  ]
- },
- "music55": {
-  "til": "uz",
-  "fayl": "uz/music55.rubai.json",
-  "qatorlar": [
-   [
-    0,
-    5,
-    "",
-    "Agar kelajakka mo'ralamoqchi bo'lsang"
-   ],
-   [
-    6,
-    11,
-    "",
-    "Atrofga qarashning o'zi kifoya, deyishadi"
-   ],
-   [
-    12,
-    17,
-    "",
-    "Men buni safsata deb o'ylardim"
-   ],
-   [
-    18,
-    20,
-    "",
-    "Ammo endi bilsam"
-   ],
-   [
-    21,
-    24,
-    "",
-    "O'tmishdan qochib qutulolmas ekansan"
-   ]
-  ]
- },
- "music65": {
-  "til": "uz",
-  "fayl": "uz/music65.rubai.json",
-  "qatorlar": [
-   [
-    0,
-    0,
-    "",
-    "Dostoyevskiy"
-   ],
    [
     1,
-    3,
-    "",
-    "Menga tinchlik kerak"
-   ],
-   [
-    4,
-    9,
-    "",
-    "Meni tinch qo'yishlari uchun esa"
-   ],
-   [
-    10,
-    13,
-    "",
-    "Butun dunyoni bir tiyinga"
-   ],
-   [
-    14,
-    17,
-    "",
-    "Sotib yuborgan bo'lardim"
-   ]
-  ]
- },
- "music68": {
-  "til": "uz",
-  "fayl": "uz/music68.kotib.json",
-  "qatorlar": [
-   [
-    0,
     6,
-    "",
-    "Odam o'z taqdirini o'zgartirishiga ishonasizmi?"
+    "Seni ko'rish og'ir",
+    "Oh, it's hard to see you"
    ],
    [
     7,
+    13,
+    "Lekin yonimda bo'lishingni istardim"
+   ],
+   [
+    14,
+    19,
+    "Seni tark etish og'ir"
+   ],
+   [
+    20,
+    24,
+    "Hamma joyda sen bo'lganingda"
+   ],
+   [
+    25,
+    29,
+    "Shuncha vaqt o'ylayman"
+   ],
+   [
+    30,
+    35,
+    "Biz hech qachon juft bo'lolmaymiz"
+   ]
+  ]
+ },
+ "music94": {
+  "til": "tr",
+  "gacha": 14.75,
+  "qatorlar": [
+   [
+    0,
+    2,
+    "Seni qayerdan ko'rdim"
+   ],
+   [
+    3,
+    4,
+    "Qayerdan sevdim"
+   ],
+   [
+    5,
+    7,
+    "Qayerdan tanidim men"
+   ],
+   [
+    8,
     10,
-    "",
-    "Men agar odam istasa"
+    "Bu qayerdan chiqdi"
    ],
    [
     11,
     15,
-    "",
-    "Nimaiki bo'lsa, qurbi yetguncha"
+    "Maftun bo'ldik, qara, kutilmaganda"
+   ],
+   [
+    16,
+    20,
+    "Masalan, hozir nima qilyapsan?",
+    "Ne yapıyorsun mesela, ah mesela"
+   ]
+  ]
+ },
+ "music95": {
+  "til": "ru",
+  "qatorlar": [
+   [
+    0,
+    5,
+    "Tushlaringda nima ko'ryapsan?"
+   ],
+   [
+    6,
+    8,
+    "U yerda bahordir, balki"
+   ],
+   [
+    9,
+    15,
+    "Yoqimtoy ko'zlaringda bulutlar suzadi"
+   ],
+   [
+    16,
+    20,
+    "Umid qilamanki, tushlaringda"
+   ],
+   [
+    21,
+    25,
+    "Yaqin joyda men ham borman",
+    "Где-то рядом есть я"
+   ],
+   [
+    26,
+    30,
+    "Va sabablardan biri menman",
+    "И я — одна из причин"
+   ],
+   [
+    31,
+    34,
+    "Jilmayishingning"
+   ]
+  ]
+ },
+ "music96": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    4,
+    "Seni abadiy sog'insam kerak"
+   ],
+   [
+    5,
+    14,
+    "Yulduzlar tongda quyoshni sog'inganidek",
+    "Like the stars miss the sun in the morning sky"
+   ],
+   [
+    15,
+    19,
+    "Hechdan ko'ra kech yaxshi",
+    "Later's better than never"
+   ],
+   [
+    20,
+    26,
+    "Ketgan bo'lsang ham, yo'lda davom etaman",
+    "Even if you're gone, I'm gonna drive"
+   ]
+  ]
+ },
+ "music97": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    6,
+    "Meni sevishingni bilaman"
+   ],
+   [
+    7,
+    12,
+    "Eslatishingga hojat yo'q"
+   ],
+   [
+    13,
+    19,
+    "Hammasini ortda qoldirgim keladi",
+    "Wanna put it all behind me"
+   ],
+   [
+    20,
+    24,
+    "Lekin jonim, uni ko'raman",
+    "But baby, I see her"
+   ],
+   [
+    25,
+    33,
+    "Doim xayolimning bir chetida"
+   ]
+  ]
+ },
+ "music98": {
+  "til": "ru",
+  "qatorlar": [
+   [
+    0,
+    6,
+    "Bir-birimizsiz kunni qanday yashaymiz?"
+   ],
+   [
+    7,
+    12,
+    "Tuzoq, men uchun eng xavflisi sensan"
+   ],
+   [
+    13,
+    19,
+    "Bir-birimizsiz kunni qanday yashaymiz?"
+   ],
+   [
+    20,
+    25,
+    "Tuzoq, men uchun eng xavflisi sensan"
+   ]
+  ]
+ },
+ "music102": {
+  "til": "en",
+  "manba": "asl",
+  "qatorlar": [
+   [
+    0,
+    5,
+    "Ont ichaman, o'lay agar yolg'on bo'lsa"
+   ],
+   [
+    6,
+    11,
+    "Sevganimga hech qachon yolg'on gapirmayman"
+   ],
+   [
+    12,
+    17,
+    "«Sodiq bo'l» dedi, harakat qilaman",
+    "He said, “Be true,” I swear I'll try"
+   ],
+   [
+    18,
+    24,
+    "Oxir-oqibat u va men"
+   ],
+   [
+    25,
+    32,
+    "U ham aqldan ozgan, men ham"
+   ],
+   [
+    33,
+    39,
+    "Bizniki o'sha telba sevgi",
+    "We got that love, the crazy kind"
+   ],
+   [
+    40,
+    46,
+    "Men unikiman, u esa meniki"
+   ],
+   [
+    47,
+    53,
+    "Oxir-oqibat u va men"
+   ]
+  ]
+ },
+ "music103": {
+  "til": "en",
+  "qatorlar": [
+   [
+    0,
+    4,
+    "Bilaman, qarg'a"
+   ],
+   [
+    5,
+    10,
+    "Askarning qilichi"
+   ],
+   [
+    11,
+    15,
+    "Bilaman, chillak"
    ],
    [
     16,
     19,
-    "",
-    "O'zgara olishiga ishonaman"
+    "Urush quroli"
+   ],
+   [
+    20,
+    23,
+    "Bilaman, g'isht"
+   ],
+   [
+    24,
+    28,
+    "Bu san'atda pul degani"
+   ],
+   [
+    29,
+    36,
+    "Lekin yuragimning shakli bu emas"
    ]
   ]
  },
- "music72": {
-  "til": "uz",
-  "fayl": "uz/music72.kotib.json",
+ "music104": {
+  "til": "ru",
   "qatorlar": [
    [
     0,
-    4,
-    "",
-    "Ehtimol nimanidir qadriga yetish uchun"
+    6,
+    "Bilasan, bulutlarda ucholmayman"
    ],
    [
-    5,
+    7,
+    12,
+    "Romantikka ham o'xshamayman"
+   ],
+   [
+    13,
+    20,
+    "Lekin sen uchun jonimni beraman"
+   ],
+   [
+    21,
+    27,
+    "Sen ham meni hech qachon sotmasding"
+   ],
+   [
+    28,
+    33,
+    "Uxla, kichkinam, u yerda nima ko'ryapsan?"
+   ],
+   [
+    34,
+    40,
+    "Yaxshilik va yovuzlik abadiy urushadigan joyda"
+   ],
+   [
+    41,
+    47,
+    "Vaqt hatto shaharlarni ham kukun qiladi"
+   ],
+   [
+    48,
+    53,
+    "Lekin daryolarimiz ummoningni davom ettiradi"
+   ]
+  ]
+ },
+ "music106": {
+  "til": "ru",
+  "qatorlar": [
+   [
+    0,
+    9,
+    "Attang, hammasini so'z bilan tushuntirolmayman"
+   ],
+   [
     10,
-    "",
-    "Avval undan mahrum bo'lish kerakdir"
+    13,
+    "Kuyda aytish osonroq"
    ],
    [
-    11,
-    11,
-    "",
-    "Bilmadim"
+    14,
+    18,
+    "Hamma tuyg'ularimni shu yerga to'kaman"
+   ],
+   [
+    19,
+    22,
+    "Sevgim haqidagi qo'shiqda",
+    "В песне о моей любви"
+   ],
+   [
+    23,
+    26,
+    "Qo'limdan mahkamroq ushla"
+   ],
+   [
+    27,
+    31,
+    "Shubhalanma, men sen bilanman"
+   ],
+   [
+    32,
+    38,
+    "Axir sen bilan menga yaxshi va yengil",
+    "Ведь мне с тобою хорошо и легко"
+   ],
+   [
+    39,
+    42,
+    "Bu tuyg'u shunchalik g'ayrioddiy"
    ]
   ]
  }

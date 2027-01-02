@@ -1,0 +1,53 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.08,
+   "asl": "Но проверяя свой гаджет",
+   "uz": "Telefoningni tekshirib turardim"
+  },
+  {
+   "a": 2.08,
+   "b": 4.22,
+   "asl": "Ждала, когда пройдет",
+   "uz": "O'tib ketishini kutardim"
+  },
+  {
+   "a": 4.22,
+   "b": 6.52,
+   "asl": "Я лишь сейчас поняла, прости",
+   "uz": "Endigina tushundim, kechir"
+  },
+  {
+   "a": 6.64,
+   "b": 8.74,
+   "asl": "Читая мои посты",
+   "uz": "Yozganlarimni o'qib"
+  },
+  {
+   "a": 8.74,
+   "b": 11.7,
+   "asl": "Ты ждал там хоть строчку про нас с тобой",
+   "uz": "Ikkimiz haqimizda bir satr kutgansan"
+  },
+  {
+   "a": 11.7,
+   "b": 14.42,
+   "asl": "Но я предательски снова",
+   "uz": "Men esa yana xiyonatkorona"
+  },
+  {
+   "a": 14.42,
+   "b": 17.38,
+   "asl": "Лечилась нежностью и текилой",
+   "uz": "Mehr va tekila bilan davolandim"
+  },
+  {
+   "a": 17.38,
+   "b": 20.0,
+   "asl": "Сливая на раны твою любовь",
+   "uz": "Yaralarga sevgingni quyib"
+  }
+ ]
+}

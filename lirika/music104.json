@@ -1,0 +1,53 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.34,
+   "asl": "Ты знаешь, в облаках не могу летать",
+   "uz": "Bilasan, bulutlarda ucholmayman"
+  },
+  {
+   "a": 2.34,
+   "b": 4.74,
+   "asl": "И точно не тяну на романтика",
+   "uz": "Romantikka ham o'xshamayman"
+  },
+  {
+   "a": 4.74,
+   "b": 7.9,
+   "asl": "Но за тебя могу я свою жизнь отдать",
+   "uz": "Lekin sen uchun jonimni beraman"
+  },
+  {
+   "a": 7.9,
+   "b": 10.3,
+   "asl": "И ты бы никогда не предала меня",
+   "uz": "Sen ham meni hech qachon sotmasding"
+  },
+  {
+   "a": 11.16,
+   "b": 13.32,
+   "asl": "Засыпай, малыш, что ты видишь там",
+   "uz": "Uxla, kichkinam, u yerda nima ko'ryapsan?"
+  },
+  {
+   "a": 13.32,
+   "b": 16.16,
+   "asl": "Где вечная война у добра и зла",
+   "uz": "Yaxshilik va yovuzlik abadiy urushadigan joyda"
+  },
+  {
+   "a": 16.16,
+   "b": 18.62,
+   "asl": "А время мелет в пыль даже города",
+   "uz": "Vaqt hatto shaharlarni ham kukun qiladi"
+  },
+  {
+   "a": 18.62,
+   "b": 21.82,
+   "asl": "Но наши реки продолжают твой океан",
+   "uz": "Lekin daryolarimiz ummoningni davom ettiradi"
+  }
+ ]
+}

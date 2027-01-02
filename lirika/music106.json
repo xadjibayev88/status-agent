@@ -1,0 +1,53 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.64,
+   "asl": "Жаль, что я не в силах объяснить все это вслух",
+   "uz": "Attang, hammasini so'z bilan tushuntirolmayman"
+  },
+  {
+   "a": 2.64,
+   "b": 4.78,
+   "asl": "Легче высказаться на мотиве",
+   "uz": "Kuyda aytish osonroq"
+  },
+  {
+   "a": 4.8,
+   "b": 7.92,
+   "asl": "Все мои эмоции выкладываю тут",
+   "uz": "Hamma tuyg'ularimni shu yerga to'kaman"
+  },
+  {
+   "a": 8.16,
+   "b": 9.74,
+   "asl": "В песне о моей любви",
+   "uz": "Sevgim haqidagi qo'shiqda"
+  },
+  {
+   "a": 9.74,
+   "b": 11.96,
+   "asl": "Держи меня крепче рукой",
+   "uz": "Qo'limdan mahkamroq ushla"
+  },
+  {
+   "a": 11.96,
+   "b": 14.56,
+   "asl": "Не сомневайся я с тобой",
+   "uz": "Shubhalanma, men sen bilanman"
+  },
+  {
+   "a": 14.84,
+   "b": 17.48,
+   "asl": "Ведь мне с тобою хорошо и легко",
+   "uz": "Axir sen bilan menga yaxshi va yengil"
+  },
+  {
+   "a": 17.68,
+   "b": 19.82,
+   "asl": "Это чувство так необыкновенно",
+   "uz": "Bu tuyg'u shunchalik g'ayrioddiy"
+  }
+ ]
+}

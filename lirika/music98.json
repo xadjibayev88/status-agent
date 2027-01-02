@@ -1,0 +1,29 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 4.92,
+   "asl": "Как нам друг без друга прожить дня?",
+   "uz": "Bir-birimizsiz kunni qanday yashaymiz?"
+  },
+  {
+   "a": 5.98,
+   "b": 10.6,
+   "asl": "Капкан, ты самый опасный для меня",
+   "uz": "Tuzoq, men uchun eng xavflisi sensan"
+  },
+  {
+   "a": 10.6,
+   "b": 16.4,
+   "asl": "Как нам друг без друга прожить дня?",
+   "uz": "Bir-birimizsiz kunni qanday yashaymiz?"
+  },
+  {
+   "a": 17.32,
+   "b": 22.06,
+   "asl": "Капкан, ты самый опасный для меня",
+   "uz": "Tuzoq, men uchun eng xavflisi sensan"
+  }
+ ]
+}

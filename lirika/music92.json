@@ -1,0 +1,42 @@
+{
+ "til": "en",
+ "gacha": 12.6,
+ "qatorlar": [
+  {
+   "a": 0.32,
+   "b": 2.2,
+   "asl": "Oh, it's hard to see you",
+   "uz": "Seni ko'rish og'ir"
+  },
+  {
+   "a": 2.2,
+   "b": 4.22,
+   "asl": "But I wish you were right here",
+   "uz": "Lekin yonimda bo'lishingni istardim"
+  },
+  {
+   "a": 4.22,
+   "b": 6.44,
+   "asl": "Oh, it's hard to leave you",
+   "uz": "Seni tark etish og'ir"
+  },
+  {
+   "a": 6.44,
+   "b": 8.16,
+   "asl": "When I get you everywhere",
+   "uz": "Hamma joyda sen bo'lganingda"
+  },
+  {
+   "a": 8.16,
+   "b": 10.42,
+   "asl": "All this time I'm thinking",
+   "uz": "Shuncha vaqt o'ylayman"
+  },
+  {
+   "a": 10.42,
+   "b": 12.5,
+   "asl": "We could never be a pair",
+   "uz": "Biz hech qachon juft bo'lolmaymiz"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 1.68,
+   "asl": "I need someone to hold me close",
+   "uz": "Meni bag'riga bosadigan kishi kerak"
+  },
+  {
+   "a": 1.76,
+   "b": 3.62,
+   "asl": "Deeper than I've ever known",
+   "uz": "Hech qachon bilmaganimdan chuqurroq"
+  },
+  {
+   "a": 3.62,
+   "b": 5.62,
+   "asl": "Whose love feels like a rodeo",
+   "uz": "Sevgisi rodeoga o'xshasin"
+  },
+  {
+   "a": 5.62,
+   "b": 7.9,
+   "asl": "Knows just how to take control",
+   "uz": "Boshqarishni yaxshi bilsin"
+  },
+  {
+   "a": 7.9,
+   "b": 9.34,
+   "asl": "When I'm vulnerable",
+   "uz": "Men himoyasiz paytimda"
+  },
+  {
+   "a": 9.52,
+   "b": 11.4,
+   "asl": "He's straight talking to my soul",
+   "uz": "U to'g'ri qalbimga gapirsin"
+  },
+  {
+   "a": 12.24,
+   "b": 15.66,
+   "asl": "Conversation overload, got me feeling vertigo",
+   "uz": "Suhbatdan boshim aylansin"
+  }
+ ]
+}

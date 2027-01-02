@@ -1,0 +1,53 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.5,
+   "asl": "Cross my heart, hope to die",
+   "uz": "Ont ichaman, o'lay agar yolg'on bo'lsa"
+  },
+  {
+   "a": 2.5,
+   "b": 5.16,
+   "asl": "To my lover, I'd never lie",
+   "uz": "Sevganimga hech qachon yolg'on gapirmayman"
+  },
+  {
+   "a": 5.65,
+   "b": 7.86,
+   "asl": "He said, “Be true,” I swear I'll try",
+   "uz": "«Sodiq bo'l» dedi, harakat qilaman"
+  },
+  {
+   "a": 7.86,
+   "b": 10.74,
+   "asl": "In the end, it's him and I",
+   "uz": "Oxir-oqibat u va men"
+  },
+  {
+   "a": 10.74,
+   "b": 13.56,
+   "asl": "He's out his head, I'm out my mind",
+   "uz": "U ham aqldan ozgan, men ham"
+  },
+  {
+   "a": 13.56,
+   "b": 16.08,
+   "asl": "We got that love, the crazy kind",
+   "uz": "Bizniki o'sha telba sevgi"
+  },
+  {
+   "a": 16.08,
+   "b": 18.8,
+   "asl": "I am his, and he is mine",
+   "uz": "Men unikiman, u esa meniki"
+  },
+  {
+   "a": 18.8,
+   "b": 21.56,
+   "asl": "In the end, it's him and I",
+   "uz": "Oxir-oqibat u va men"
+  }
+ ]
+}

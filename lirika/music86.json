@@ -1,0 +1,47 @@
+{
+ "til": "en",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 3.44,
+   "asl": "Wherever you go, that's where I'll follow",
+   "uz": "Qayerga borsang, ortingdan boraman"
+  },
+  {
+   "a": 5.14,
+   "b": 7.16,
+   "asl": "Nobody's promised tomorrow",
+   "uz": "Ertangi kunni hech kimga va'da qilishmagan"
+  },
+  {
+   "a": 8.54,
+   "b": 10.7,
+   "asl": "So I'ma love you every night",
+   "uz": "Shuning uchun seni har tun sevaman"
+  },
+  {
+   "a": 10.7,
+   "b": 12.44,
+   "asl": "Like it's the last night",
+   "uz": "Xuddi oxirgi tundek"
+  },
+  {
+   "a": 12.44,
+   "b": 14.62,
+   "asl": "Like it's the last night",
+   "uz": "Xuddi oxirgi tundek"
+  },
+  {
+   "a": 15.14,
+   "b": 17.88,
+   "asl": "If the world was ending",
+   "uz": "Agar dunyo tugayotgan bo'lsa"
+  },
+  {
+   "a": 18.4,
+   "b": 21.0,
+   "asl": "I'd wanna be next to you",
+   "uz": "Yoningda bo'lishni istardim"
+  }
+ ]
+}

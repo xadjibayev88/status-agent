@@ -1,0 +1,53 @@
+{
+ "til": "ru",
+ "qatorlar": [
+  {
+   "a": 0.0,
+   "b": 2.06,
+   "asl": "Между нами расстояние",
+   "uz": "Oramizda masofa"
+  },
+  {
+   "a": 2.06,
+   "b": 4.74,
+   "asl": "Но я слышу твоё дыхание",
+   "uz": "Lekin nafasingni eshitaman"
+  },
+  {
+   "a": 4.82,
+   "b": 7.52,
+   "asl": "Во снах вижу твоё сияние",
+   "uz": "Tushlarimda nuringni ko'raman"
+  },
+  {
+   "a": 7.66,
+   "b": 10.32,
+   "asl": "За что такое наказание?",
+   "uz": "Nega bunday jazo?"
+  },
+  {
+   "a": 11.18,
+   "b": 13.34,
+   "asl": "Между нами расстояние",
+   "uz": "Oramizda masofa"
+  },
+  {
+   "a": 13.34,
+   "b": 16.0,
+   "asl": "Но я слышу твоё дыхание",
+   "uz": "Lekin nafasingni eshitaman"
+  },
+  {
+   "a": 16.14,
+   "b": 18.78,
+   "asl": "Во снах вижу твоё сияние",
+   "uz": "Tushlarimda nuringni ko'raman"
+  },
+  {
+   "a": 18.94,
+   "b": 21.48,
+   "asl": "За что такое наказание?",
+   "uz": "Nega bunday jazo?"
+  }
+ ]
+}
